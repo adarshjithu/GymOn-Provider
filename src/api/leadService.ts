@@ -13,7 +13,11 @@ export const leadService = {
     search?: string;
     page?: number;
     limit?: number;
-  }): Promise<{ leads: CustomerLeadItem[]; pagination: PaginationMeta }> => {
+  }): Promise<{
+    leads: CustomerLeadItem[];
+    pagination: PaginationMeta;
+    stats?: { total: number; new: number; contacted: number; closed: number };
+  }> => {
     try {
       const response = await apiClient.get('/provider/leads', { params });
       const rawLeads = response.data?.data;
@@ -29,6 +33,7 @@ export const leadService = {
       return {
         leads,
         pagination,
+        stats: response.data?.stats,
       };
     } catch (error) {
       const msg = errorHandler(error);

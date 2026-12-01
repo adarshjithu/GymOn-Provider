@@ -62,6 +62,12 @@ export function CustomerLeadsPage({
     limit: 10,
     totalPages: 1,
   });
+  const [leadCounts, setLeadCounts] = useState({
+    total: 0,
+    new: 0,
+    contacted: 0,
+    closed: 0,
+  });
 
   // Sync selected gym if url search param changes
   useEffect(() => {
@@ -143,24 +149,72 @@ export function CustomerLeadsPage({
       });
 
       let fetchedLeads = Array.isArray(result.leads) ? result.leads : [];
-      if (
+      const isRestrictedSubProvider =
         user?.role === 'sub_provider' &&
         user?.hasAllGymsAccess === false &&
-        Array.isArray(user?.assignedGyms)
-      ) {
-        const allowedIds = new Set(
-          user.assignedGyms
-            .map((g: any) => (typeof g === 'object' && g ? g._id || g.id : g))
-            .filter(Boolean)
-        );
+        Array.isArray(user?.assignedGyms);
+
+      const allowedIds = isRestrictedSubProvider
+        ? new Set(
+            user.assignedGyms!
+              .map((g: any) => (typeof g === 'object' && g ? g._id || g.id : g))
+              .filter(Boolean)
+          )
+        : null;
+
+      if (allowedIds) {
         fetchedLeads = fetchedLeads.filter((lead) => {
-          const leadGymId = typeof lead.gym === 'object' && lead.gym ? (lead.gym as any)._id || (lead.gym as any).id : lead.gym;
+          const leadGymId =
+            typeof lead.gym === 'object' && lead.gym
+              ? (lead.gym as any)._id || (lead.gym as any).id
+              : lead.gym;
           return allowedIds.has(leadGymId);
         });
       }
 
       setLeads(fetchedLeads);
       setPaginationMeta(result.pagination);
+
+      // Keep KPI status counts independent of active status filter & pagination
+      const gymParam = selectedGym !== 'All' ? selectedGym : undefined;
+      const searchParam = debouncedSearch.trim() || undefined;
+
+      if (result.stats && !isRestrictedSubProvider) {
+        setLeadCounts(result.stats);
+      } else if (isRestrictedSubProvider) {
+        const allRes = await leadService.getLeads({
+          gymSlug: gymParam,
+          search: searchParam,
+          page: 1,
+          limit: 100,
+        });
+        const scopedLeads = (allRes.leads || []).filter((lead) => {
+          const leadGymId =
+            typeof lead.gym === 'object' && lead.gym
+              ? (lead.gym as any)._id || (lead.gym as any).id
+              : lead.gym;
+          return allowedIds!.has(leadGymId);
+        });
+        setLeadCounts({
+          total: scopedLeads.length,
+          new: scopedLeads.filter((l) => l.status === 'NEW').length,
+          contacted: scopedLeads.filter((l) => l.status === 'CONTACTED').length,
+          closed: scopedLeads.filter((l) => l.status === 'CLOSED').length,
+        });
+      } else {
+        const [allRes, newRes, contactedRes, closedRes] = await Promise.all([
+          leadService.getLeads({ gymSlug: gymParam, search: searchParam, page: 1, limit: 1 }),
+          leadService.getLeads({ gymSlug: gymParam, status: 'NEW', search: searchParam, page: 1, limit: 1 }),
+          leadService.getLeads({ gymSlug: gymParam, status: 'CONTACTED', search: searchParam, page: 1, limit: 1 }),
+          leadService.getLeads({ gymSlug: gymParam, status: 'CLOSED', search: searchParam, page: 1, limit: 1 }),
+        ]);
+        setLeadCounts({
+          total: allRes.pagination.total,
+          new: newRes.pagination.total,
+          contacted: contactedRes.pagination.total,
+          closed: closedRes.pagination.total,
+        });
+      }
     } catch (err: any) {
       console.error('Error fetching customer leads:', err);
       setError(err?.message || 'Unable to connect to the backend server.');
@@ -180,19 +234,36 @@ export function CustomerLeadsPage({
     fetchLeads();
   }, [selectedGym, selectedStatus, debouncedSearch, currentPage, itemsPerPage]);
 
-  // Stats calculation
-  const totalCount = paginationMeta.total;
-  const newCount = leads.filter((l) => l.status === 'NEW').length;
-  const contactedCount = leads.filter((l) => l.status === 'CONTACTED').length;
-  const closedCount = leads.filter((l) => l.status === 'CLOSED').length;
+  // Stats calculation (unfiltered by selectedStatus and pagination)
+  const totalCount = leadCounts.total;
+  const newCount = leadCounts.new;
+  const contactedCount = leadCounts.contacted;
+  const closedCount = leadCounts.closed;
 
   const handleQuickStatusChange = async (leadId: string, newStatus: LeadStatusType, e: React.MouseEvent) => {
     e.stopPropagation();
+    const existingLead = leads.find((l) => l.id === leadId);
+    const oldStatus = existingLead?.status;
     try {
       const updated = await leadService.updateLeadStatus(leadId, newStatus);
       setLeads((prev) =>
-        prev.map((item) => (item.id === leadId ? { ...item, status: updated.status } : item))
+        selectedStatus !== 'All' && updated.status !== selectedStatus
+          ? prev.filter((item) => item.id !== leadId)
+          : prev.map((item) => (item.id === leadId ? { ...item, status: updated.status } : item))
       );
+      if (oldStatus && oldStatus !== updated.status) {
+        setLeadCounts((prev) => {
+          const next = { ...prev };
+          if (oldStatus === 'NEW') next.new = Math.max(0, next.new - 1);
+          else if (oldStatus === 'CONTACTED') next.contacted = Math.max(0, next.contacted - 1);
+          else if (oldStatus === 'CLOSED') next.closed = Math.max(0, next.closed - 1);
+
+          if (updated.status === 'NEW') next.new += 1;
+          else if (updated.status === 'CONTACTED') next.contacted += 1;
+          else if (updated.status === 'CLOSED') next.closed += 1;
+          return next;
+        });
+      }
     } catch (err) {
       console.error('Failed to update status:', err);
     }
