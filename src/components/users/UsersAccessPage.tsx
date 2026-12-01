@@ -289,27 +289,21 @@ export function UsersAccessPage() {
   }
 
   return (
-    <div className="space-y-6 max-w-6xl mx-auto pb-12 font-sans">
-      {/* 1. TOP HEADER & SUMMARY BANNER */}
-      <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-6 lg:p-8 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4 sm:gap-6">
-        <div className="flex items-center space-x-3.5 sm:space-x-4 min-w-0">
-          <div className="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl bg-gradient-to-tr from-[#00A389] to-[#00C49F] text-white flex items-center justify-center font-black shadow-md shadow-[#00C49F]/20 shrink-0">
-            <ShieldCheck className="h-7 w-7 sm:h-8 sm:w-8 stroke-[2.2]" />
+    <div className="space-y-5 pb-12">
+      {/* 1. PAGE HEADER & ACTION BAR (Admin AdminUsers.tsx Pattern) */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <div className="flex items-center space-x-2.5">
+            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+              Users &amp; Access
+            </h1>
+            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#01E3E5]/12 text-[#008C8E] border border-[#01E3E5]/30 shrink-0">
+              Primary Portal
+            </span>
           </div>
-
-          <div className="min-w-0">
-            <div className="flex items-center space-x-2 sm:space-x-3">
-              <h1 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight truncate">
-                Users & Access Management
-              </h1>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 text-[#00A389] border border-teal-200 shrink-0">
-                Primary Portal
-              </span>
-            </div>
-            <p className="text-xs text-slate-500 font-medium mt-0.5 sm:mt-1 truncate">
-              Create sub-providers (staff, managers, trainers) and configure permissions.
-            </p>
-          </div>
+          <p className="text-xs text-slate-500 font-medium mt-0.5">
+            Create sub-providers (staff, managers, trainers) and configure role-based permissions.
+          </p>
         </div>
 
         <button
@@ -318,76 +312,70 @@ export function UsersAccessPage() {
             setErrorMsg(null);
             handleOpenAdd();
           }}
-          className="w-full md:w-auto px-5 py-2.5 bg-[#00A389] hover:bg-[#00917a] text-white text-xs font-bold rounded-xl transition-all shadow-md shadow-[#00A389]/20 flex items-center justify-center space-x-2 cursor-pointer shrink-0"
+          className="px-4 py-2 bg-[#01E3E5] hover:bg-[#00C8CB] text-[#060E1E] text-xs font-bold rounded-xl transition-colors shadow-xs flex items-center justify-center space-x-1.5 cursor-pointer shrink-0 self-start sm:self-auto"
         >
-          <UserPlus className="h-4 w-4" />
+          <UserPlus className="h-4 w-4 stroke-[2.2]" />
           <span>Add Sub-Provider</span>
         </button>
       </div>
 
       {/* 2. FEEDBACK NOTIFICATIONS */}
       {successMsg && (
-        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center space-x-2.5 shadow-xs animate-fadeIn">
+        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center space-x-2.5 shadow-xs animate-fadeIn">
           <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
           <span>{successMsg}</span>
         </div>
       )}
 
       {errorMsg && (
-        <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-center space-x-2.5 shadow-xs animate-fadeIn">
+        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-center space-x-2.5 shadow-xs animate-fadeIn">
           <AlertCircle className="h-4 w-4 text-rose-600 shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}
 
-      {/* 3. ROLES OVERVIEW CARDS */}
+      {/* 3. ROLES OVERVIEW KPI CARDS */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {/* Card 1: Primary Provider */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-              Primary Account
-            </span>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-100">
-              Admin
-            </span>
+        <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs flex items-center space-x-4">
+          <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+            <ShieldCheck className="w-5 h-5 stroke-[1.75]" />
           </div>
-          <p className="text-base font-bold text-slate-900">{user?.name || 'Alex Morgan'}</p>
-          <p className="text-xs text-slate-500 font-medium">
-            Full root privileges: gym creation, user provisioning & security controls.
-          </p>
+          <div className="min-w-0">
+            <div className="text-base font-bold text-slate-900 truncate">
+              {user?.name || 'Primary Admin'}
+            </div>
+            <p className="text-xs font-bold text-slate-700 mt-0.5">Primary Account</p>
+            <p className="text-[11px] text-slate-400 truncate">Full root access</p>
+          </div>
         </div>
 
         {/* Card 2: Sub-Providers Count */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-              Sub-Providers
-            </span>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 text-[#00A389] border border-teal-100">
-              Staff / Team
-            </span>
+        <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs flex items-center space-x-4">
+          <div className="w-12 h-12 rounded-xl bg-[#01E3E5]/12 border border-[#01E3E5]/30 text-[#008C8E] flex items-center justify-center shrink-0">
+            <UserPlus className="w-5 h-5 stroke-[1.75]" />
           </div>
-          <p className="text-2xl font-black text-slate-900">{subProviders.length}</p>
-          <p className="text-xs text-slate-500 font-medium">
-            Authorized accounts with restricted role-based privileges.
-          </p>
+          <div className="min-w-0">
+            <div className="text-2xl font-black text-slate-900 leading-none">
+              {subProviders.length}
+            </div>
+            <p className="text-xs font-bold text-slate-700 mt-1">Sub-Providers</p>
+            <p className="text-[11px] text-slate-400">Staff &amp; managers</p>
+          </div>
         </div>
 
         {/* Card 3: Active Status */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-              Active Access
-            </span>
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+        <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs flex items-center space-x-4">
+          <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700 flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-5 h-5 stroke-[1.75]" />
           </div>
-          <p className="text-2xl font-black text-emerald-600">
-            {subProviders.filter((s) => s.isActive).length}
-          </p>
-          <p className="text-xs text-slate-500 font-medium">
-            Currently active sub-providers able to log in to GYMON portal.
-          </p>
+          <div className="min-w-0">
+            <div className="text-2xl font-black text-emerald-600 leading-none">
+              {subProviders.filter((s) => s.isActive).length}
+            </div>
+            <p className="text-xs font-bold text-slate-700 mt-1">Active Access</p>
+            <p className="text-[11px] text-slate-400">Enabled portal logins</p>
+          </div>
         </div>
       </div>
 
@@ -396,7 +384,7 @@ export function UsersAccessPage() {
         {/* Table Header Action Bar */}
         <div className="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
           <div className="flex items-center space-x-2">
-            <Shield className="h-4 w-4 text-[#00A389]" />
+            <Shield className="h-4 w-4 text-[#008C8E]" />
             <h2 className="text-sm font-bold text-slate-900">Registered Sub-Providers</h2>
             <span className="text-xs text-slate-400">({filteredUsers.length})</span>
           </div>
@@ -410,7 +398,7 @@ export function UsersAccessPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by name, email, phone..."
-                className="w-full pl-9 pr-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A389]/20 focus:border-[#00A389]"
+                className="w-full pl-9 pr-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#01E3E5]/25 focus:border-[#01E3E5]"
               />
             </div>
 
@@ -430,7 +418,7 @@ export function UsersAccessPage() {
           <UsersAccessTableSkeleton />
         ) : filteredUsers.length === 0 ? (
           <div className="p-12 sm:p-16 text-center space-y-3">
-            <div className="h-12 w-12 rounded-2xl bg-teal-50 text-[#00A389] flex items-center justify-center mx-auto">
+            <div className="h-12 w-12 rounded-2xl bg-[#01E3E5]/10 text-[#008C8E] flex items-center justify-center mx-auto">
               <UserPlus className="h-6 w-6" />
             </div>
             <h3 className="text-sm font-bold text-slate-900">No Sub-Providers Found</h3>
@@ -443,7 +431,7 @@ export function UsersAccessPage() {
               <button
                 type="button"
                 onClick={handleOpenAdd}
-                className="px-4 py-2 bg-[#00A389] text-white text-xs font-bold rounded-xl hover:bg-[#00917a] transition-all cursor-pointer"
+                className="px-4 py-2 bg-[#01E3E5] text-[#060E1E] text-xs font-bold rounded-xl hover:bg-[#00C8CB] transition-all cursor-pointer"
               >
                 Add First Sub-Provider
               </button>
@@ -452,7 +440,7 @@ export function UsersAccessPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#F8FAFC] border-b border-slate-200/80 text-slate-500 font-semibold uppercase tracking-wider text-[10px]">
+              <thead className="bg-slate-50/70 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider text-[11px]">
                 <tr>
                   <th className="px-3.5 sm:px-6 py-3 sm:py-4">Sub-Provider</th>
                   <th className="px-3.5 sm:px-6 py-3 sm:py-4">Contact</th>
@@ -478,7 +466,7 @@ export function UsersAccessPage() {
                       {/* Name & Avatar */}
                       <td className="px-3.5 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
                         <div className="flex items-center space-x-3">
-                          <div className="h-10 w-10 rounded-xl bg-slate-900 text-teal-400 font-bold text-xs flex items-center justify-center shrink-0 shadow-xs border border-slate-800">
+                          <div className="h-10 w-10 rounded-xl bg-[#060E1E] text-[#01E3E5] font-bold text-xs flex items-center justify-center shrink-0 shadow-xs border border-slate-800">
                             {initials}
                           </div>
                           <div>
@@ -523,7 +511,7 @@ export function UsersAccessPage() {
                               return (
                                 <span
                                   key={idx}
-                                  className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-md bg-teal-50 border border-teal-200/80 text-[#00A389] text-[10px] font-semibold"
+                                  className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-md bg-[#01E3E5]/10 border border-[#01E3E5]/30 text-[#007678] text-[10px] font-semibold"
                                 >
                                   <Building2 className="h-2.5 w-2.5 shrink-0" />
                                   <span className="truncate max-w-[120px]">{gymName}</span>
@@ -571,7 +559,7 @@ export function UsersAccessPage() {
                       <td className="px-3.5 sm:px-6 py-3 sm:py-4">
                         <div className="flex flex-wrap gap-1.5 max-w-md">
                           {perms.canEditGym && (
-                            <span className="px-2 py-0.5 rounded-md bg-teal-50 border border-teal-100 text-[#00A389] text-[10px] font-semibold">
+                            <span className="px-2 py-0.5 rounded-md bg-[#01E3E5]/10 border border-[#01E3E5]/25 text-[#007678] text-[10px] font-semibold">
                               Edit Gyms
                             </span>
                           )}
@@ -609,7 +597,7 @@ export function UsersAccessPage() {
                           <button
                             type="button"
                             onClick={() => handleOpenEdit(sub)}
-                            className="p-1.5 rounded-lg bg-slate-50 hover:bg-teal-50 text-slate-600 hover:text-[#00A389] border border-slate-200 hover:border-teal-200 transition-colors cursor-pointer"
+                            className="p-1.5 rounded-lg bg-slate-50 hover:bg-[#01E3E5]/15 text-slate-600 hover:text-[#008C8E] border border-slate-200 hover:border-[#01E3E5]/40 transition-colors cursor-pointer"
                             title="Edit Sub-Provider & Permissions"
                           >
                             <Pencil className="h-4 w-4" />
@@ -650,7 +638,7 @@ export function UsersAccessPage() {
             {/* Modal Header */}
             <div className="px-5 sm:px-6 py-4 sm:py-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50 shrink-0">
               <div className="flex items-center space-x-3">
-                <div className="p-2 rounded-xl bg-teal-50 text-[#00A389]">
+                <div className="p-2 rounded-xl bg-[#01E3E5]/10 text-[#008C8E]">
                   <UserPlus className="h-5 w-5" />
                 </div>
                 <div>
@@ -682,7 +670,7 @@ export function UsersAccessPage() {
                     value={addName}
                     onChange={(e) => setAddName(e.target.value)}
                     placeholder="e.g. David Miller"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A389]/20 focus:border-[#00A389]"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#01E3E5]/25 focus:border-[#01E3E5]"
                   />
                 </div>
 
@@ -696,7 +684,7 @@ export function UsersAccessPage() {
                     value={addPhone}
                     onChange={(e) => setAddPhone(e.target.value)}
                     placeholder="e.g. +91 98765 43210"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A389]/20 focus:border-[#00A389]"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#01E3E5]/25 focus:border-[#01E3E5]"
                   />
                 </div>
 
@@ -710,7 +698,7 @@ export function UsersAccessPage() {
                     value={addEmail}
                     onChange={(e) => setAddEmail(e.target.value)}
                     placeholder="e.g. david.sub@fitlife.com"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A389]/20 focus:border-[#00A389]"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#01E3E5]/25 focus:border-[#01E3E5]"
                   />
                 </div>
 
@@ -726,7 +714,7 @@ export function UsersAccessPage() {
                       value={addPassword}
                       onChange={(e) => setAddPassword(e.target.value)}
                       placeholder="Minimum 6 characters"
-                      className="w-full pl-3.5 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A389]/20 focus:border-[#00A389]"
+                      className="w-full pl-3.5 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#01E3E5]/25 focus:border-[#01E3E5]"
                     />
                     <button
                       type="button"
@@ -743,7 +731,7 @@ export function UsersAccessPage() {
               <div className="pt-3 border-t border-slate-100 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <label className="block text-xs font-bold text-slate-800 flex items-center space-x-1.5">
-                    <Building2 className="h-3.5 w-3.5 text-[#00A389]" />
+                    <Building2 className="h-3.5 w-3.5 text-[#008C8E]" />
                     <span>Assign to Gym(s)</span>
                   </label>
                   <span className="text-[11px] text-slate-400 font-medium">
@@ -757,7 +745,7 @@ export function UsersAccessPage() {
                     onClick={() => setAddHasAllGyms(true)}
                     className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex items-start space-x-2.5 ${
                       addHasAllGyms
-                        ? 'bg-teal-50/70 border-[#00A389] text-[#00A389] ring-1 ring-[#00A389]/30'
+                        ? 'bg-[#01E3E5]/10 border-[#01E3E5] text-[#008C8E] ring-1 ring-[#01E3E5]/35'
                         : 'bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-700'
                     }`}
                   >
@@ -766,7 +754,7 @@ export function UsersAccessPage() {
                       name="addGymAccessMode"
                       checked={addHasAllGyms}
                       onChange={() => setAddHasAllGyms(true)}
-                      className="mt-0.5 text-[#00A389] focus:ring-[#00A389]"
+                      className="mt-0.5 text-[#01E3E5] accent-[#01E3E5] focus:ring-[#01E3E5]"
                     />
                     <div>
                       <span className="text-xs font-bold block text-slate-900">All Gyms</span>
@@ -780,7 +768,7 @@ export function UsersAccessPage() {
                     onClick={() => setAddHasAllGyms(false)}
                     className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex items-start space-x-2.5 ${
                       !addHasAllGyms
-                        ? 'bg-teal-50/70 border-[#00A389] text-[#00A389] ring-1 ring-[#00A389]/30'
+                        ? 'bg-[#01E3E5]/10 border-[#01E3E5] text-[#008C8E] ring-1 ring-[#01E3E5]/35'
                         : 'bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-700'
                     }`}
                   >
@@ -789,7 +777,7 @@ export function UsersAccessPage() {
                       name="addGymAccessMode"
                       checked={!addHasAllGyms}
                       onChange={() => setAddHasAllGyms(false)}
-                      className="mt-0.5 text-[#00A389] focus:ring-[#00A389]"
+                      className="mt-0.5 text-[#01E3E5] accent-[#01E3E5] focus:ring-[#01E3E5]"
                     />
                     <div>
                       <span className="text-xs font-bold block text-slate-900">Particular Gym(s)</span>
@@ -818,7 +806,7 @@ export function UsersAccessPage() {
                                   .filter((id): id is string => typeof id === 'string' && id.length > 0)
                               )
                             }
-                            className="text-[#00A389] hover:underline cursor-pointer"
+                            className="text-[#008C8E] hover:underline cursor-pointer"
                           >
                             Select All
                           </button>
@@ -849,7 +837,7 @@ export function UsersAccessPage() {
                               key={gId}
                               className={`flex items-center space-x-2.5 p-2 rounded-lg cursor-pointer transition-colors ${
                                 isChecked
-                                  ? 'bg-teal-50/80 text-slate-900 border border-teal-200/80'
+                                  ? 'bg-[#01E3E5]/10 text-slate-900 border border-[#01E3E5]/35'
                                   : 'hover:bg-slate-100 text-slate-700 border border-transparent'
                               }`}
                             >
@@ -863,7 +851,7 @@ export function UsersAccessPage() {
                                     setAddSelectedGymIds((prev) => prev.filter((id) => id !== gId));
                                   }
                                 }}
-                                className="rounded border-slate-300 text-[#00A389] focus:ring-[#00A389]"
+                                className="rounded border-slate-300 text-[#01E3E5] accent-[#01E3E5] focus:ring-[#01E3E5]"
                               />
                               <div className="flex-1 min-w-0">
                                 <span className="text-xs font-semibold block truncate">
@@ -900,7 +888,7 @@ export function UsersAccessPage() {
                       onChange={(e) =>
                         setAddPermissions((p) => ({ ...p, canEditGym: e.target.checked }))
                       }
-                      className="rounded border-slate-300 text-[#00A389] focus:ring-[#00A389]"
+                      className="rounded border-slate-300 text-[#01E3E5] accent-[#01E3E5] focus:ring-[#01E3E5]"
                     />
                     <div>
                       <span className="font-bold text-slate-800">Can Edit Gyms</span>
@@ -917,7 +905,7 @@ export function UsersAccessPage() {
                       onChange={(e) =>
                         setAddPermissions((p) => ({ ...p, canCreateGym: e.target.checked }))
                       }
-                      className="rounded border-slate-300 text-[#00A389] focus:ring-[#00A389]"
+                      className="rounded border-slate-300 text-[#01E3E5] accent-[#01E3E5] focus:ring-[#01E3E5]"
                     />
                     <div>
                       <span className="font-bold text-slate-800">Can Create New Gyms</span>
@@ -934,7 +922,7 @@ export function UsersAccessPage() {
                       onChange={(e) =>
                         setAddPermissions((p) => ({ ...p, canViewLeads: e.target.checked }))
                       }
-                      className="rounded border-slate-300 text-[#00A389] focus:ring-[#00A389]"
+                      className="rounded border-slate-300 text-[#01E3E5] accent-[#01E3E5] focus:ring-[#01E3E5]"
                     />
                     <div>
                       <span className="font-bold text-slate-800">Can View Customer Leads</span>
@@ -951,7 +939,7 @@ export function UsersAccessPage() {
                       onChange={(e) =>
                         setAddPermissions((p) => ({ ...p, canManageLeads: e.target.checked }))
                       }
-                      className="rounded border-slate-300 text-[#00A389] focus:ring-[#00A389]"
+                      className="rounded border-slate-300 text-[#01E3E5] accent-[#01E3E5] focus:ring-[#01E3E5]"
                     />
                     <div>
                       <span className="font-bold text-slate-800">Can Manage & Update Leads</span>
@@ -975,9 +963,9 @@ export function UsersAccessPage() {
                 <button
                   type="submit"
                   disabled={isCreating}
-                  className="px-5 py-2.5 bg-[#00A389] hover:bg-[#00917a] text-white text-xs font-bold rounded-xl shadow-sm transition-all flex items-center space-x-2 cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 bg-[#01E3E5] hover:bg-[#00C8CB] text-[#060E1E] text-xs font-bold rounded-xl shadow-sm transition-all flex items-center space-x-2 cursor-pointer disabled:opacity-50"
                 >
-                  {isCreating && <Loader2 className="h-4 w-4 animate-spin text-white" />}
+                  {isCreating && <Loader2 className="h-4 w-4 animate-spin text-[#060E1E]" />}
                   <span>{isCreating ? 'Creating...' : 'Create Sub-Provider'}</span>
                 </button>
               </div>
@@ -992,7 +980,7 @@ export function UsersAccessPage() {
           <div className="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] flex flex-col border border-slate-200 shadow-2xl overflow-hidden animate-scaleUp">
             <div className="px-5 sm:px-6 py-4 sm:py-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50 shrink-0">
               <div className="flex items-center space-x-3">
-                <div className="p-2 rounded-xl bg-teal-50 text-[#00A389]">
+                <div className="p-2 rounded-xl bg-[#01E3E5]/10 text-[#008C8E]">
                   <Pencil className="h-5 w-5" />
                 </div>
                 <div>
@@ -1020,7 +1008,7 @@ export function UsersAccessPage() {
                     required
                     value={editName}
                     onChange={(e) => setEditName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A389]/20 focus:border-[#00A389]"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#01E3E5]/25 focus:border-[#01E3E5]"
                   />
                 </div>
 
@@ -1031,7 +1019,7 @@ export function UsersAccessPage() {
                     required
                     value={editPhone}
                     onChange={(e) => setEditPhone(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A389]/20 focus:border-[#00A389]"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#01E3E5]/25 focus:border-[#01E3E5]"
                   />
                 </div>
 
@@ -1042,7 +1030,7 @@ export function UsersAccessPage() {
                   <select
                     value={editIsActive ? 'active' : 'inactive'}
                     onChange={(e) => setEditIsActive(e.target.value === 'active')}
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A389]/20 focus:border-[#00A389]"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#01E3E5]/25 focus:border-[#01E3E5]"
                   >
                     <option value="active">Active (Permitted to log in)</option>
                     <option value="inactive">Inactive (Deactivated)</option>
@@ -1054,7 +1042,7 @@ export function UsersAccessPage() {
               <div className="pt-3 border-t border-slate-100 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <label className="block text-xs font-bold text-slate-800 flex items-center space-x-1.5">
-                    <Building2 className="h-3.5 w-3.5 text-[#00A389]" />
+                    <Building2 className="h-3.5 w-3.5 text-[#008C8E]" />
                     <span>Assign to Gym(s)</span>
                   </label>
                   <span className="text-[11px] text-slate-400 font-medium">
@@ -1068,7 +1056,7 @@ export function UsersAccessPage() {
                     onClick={() => setEditHasAllGyms(true)}
                     className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex items-start space-x-2.5 ${
                       editHasAllGyms
-                        ? 'bg-teal-50/70 border-[#00A389] text-[#00A389] ring-1 ring-[#00A389]/30'
+                        ? 'bg-[#01E3E5]/10 border-[#01E3E5] text-[#008C8E] ring-1 ring-[#01E3E5]/35'
                         : 'bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-700'
                     }`}
                   >
@@ -1077,7 +1065,7 @@ export function UsersAccessPage() {
                       name="editGymAccessMode"
                       checked={editHasAllGyms}
                       onChange={() => setEditHasAllGyms(true)}
-                      className="mt-0.5 text-[#00A389] focus:ring-[#00A389]"
+                      className="mt-0.5 text-[#01E3E5] accent-[#01E3E5] focus:ring-[#01E3E5]"
                     />
                     <div>
                       <span className="text-xs font-bold block text-slate-900">All Gyms</span>
@@ -1091,7 +1079,7 @@ export function UsersAccessPage() {
                     onClick={() => setEditHasAllGyms(false)}
                     className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex items-start space-x-2.5 ${
                       !editHasAllGyms
-                        ? 'bg-teal-50/70 border-[#00A389] text-[#00A389] ring-1 ring-[#00A389]/30'
+                        ? 'bg-[#01E3E5]/10 border-[#01E3E5] text-[#008C8E] ring-1 ring-[#01E3E5]/35'
                         : 'bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-700'
                     }`}
                   >
@@ -1100,7 +1088,7 @@ export function UsersAccessPage() {
                       name="editGymAccessMode"
                       checked={!editHasAllGyms}
                       onChange={() => setEditHasAllGyms(false)}
-                      className="mt-0.5 text-[#00A389] focus:ring-[#00A389]"
+                      className="mt-0.5 text-[#01E3E5] accent-[#01E3E5] focus:ring-[#01E3E5]"
                     />
                     <div>
                       <span className="text-xs font-bold block text-slate-900">Particular Gym(s)</span>
@@ -1129,7 +1117,7 @@ export function UsersAccessPage() {
                                   .filter((id): id is string => typeof id === 'string' && id.length > 0)
                               )
                             }
-                            className="text-[#00A389] hover:underline cursor-pointer"
+                            className="text-[#008C8E] hover:underline cursor-pointer"
                           >
                             Select All
                           </button>
@@ -1160,7 +1148,7 @@ export function UsersAccessPage() {
                               key={gId}
                               className={`flex items-center space-x-2.5 p-2 rounded-lg cursor-pointer transition-colors ${
                                 isChecked
-                                  ? 'bg-teal-50/80 text-slate-900 border border-teal-200/80'
+                                  ? 'bg-[#01E3E5]/10 text-slate-900 border border-[#01E3E5]/35'
                                   : 'hover:bg-slate-100 text-slate-700 border border-transparent'
                               }`}
                             >
@@ -1174,7 +1162,7 @@ export function UsersAccessPage() {
                                     setEditSelectedGymIds((prev) => prev.filter((id) => id !== gId));
                                   }
                                 }}
-                                className="rounded border-slate-300 text-[#00A389] focus:ring-[#00A389]"
+                                className="rounded border-slate-300 text-[#01E3E5] accent-[#01E3E5] focus:ring-[#01E3E5]"
                               />
                               <div className="flex-1 min-w-0">
                                 <span className="text-xs font-semibold block truncate">
@@ -1211,7 +1199,7 @@ export function UsersAccessPage() {
                       onChange={(e) =>
                         setEditPermissions((p) => ({ ...p, canEditGym: e.target.checked }))
                       }
-                      className="rounded border-slate-300 text-[#00A389] focus:ring-[#00A389]"
+                      className="rounded border-slate-300 text-[#01E3E5] accent-[#01E3E5] focus:ring-[#01E3E5]"
                     />
                     <div>
                       <span className="font-bold text-slate-800">Can Edit Gyms</span>
@@ -1228,7 +1216,7 @@ export function UsersAccessPage() {
                       onChange={(e) =>
                         setEditPermissions((p) => ({ ...p, canCreateGym: e.target.checked }))
                       }
-                      className="rounded border-slate-300 text-[#00A389] focus:ring-[#00A389]"
+                      className="rounded border-slate-300 text-[#01E3E5] accent-[#01E3E5] focus:ring-[#01E3E5]"
                     />
                     <div>
                       <span className="font-bold text-slate-800">Can Create New Gyms</span>
@@ -1245,7 +1233,7 @@ export function UsersAccessPage() {
                       onChange={(e) =>
                         setEditPermissions((p) => ({ ...p, canViewLeads: e.target.checked }))
                       }
-                      className="rounded border-slate-300 text-[#00A389] focus:ring-[#00A389]"
+                      className="rounded border-slate-300 text-[#01E3E5] accent-[#01E3E5] focus:ring-[#01E3E5]"
                     />
                     <div>
                       <span className="font-bold text-slate-800">Can View Customer Leads</span>
@@ -1262,7 +1250,7 @@ export function UsersAccessPage() {
                       onChange={(e) =>
                         setEditPermissions((p) => ({ ...p, canManageLeads: e.target.checked }))
                       }
-                      className="rounded border-slate-300 text-[#00A389] focus:ring-[#00A389]"
+                      className="rounded border-slate-300 text-[#01E3E5] accent-[#01E3E5] focus:ring-[#01E3E5]"
                     />
                     <div>
                       <span className="font-bold text-slate-800">Can Manage & Update Leads</span>
@@ -1285,9 +1273,9 @@ export function UsersAccessPage() {
                 <button
                   type="submit"
                   disabled={isUpdating}
-                  className="px-5 py-2.5 bg-[#00A389] hover:bg-[#00917a] text-white text-xs font-bold rounded-xl shadow-sm transition-all flex items-center space-x-2 cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 bg-[#01E3E5] hover:bg-[#00C8CB] text-[#060E1E] text-xs font-bold rounded-xl shadow-sm transition-all flex items-center space-x-2 cursor-pointer disabled:opacity-50"
                 >
-                  {isUpdating && <Loader2 className="h-4 w-4 animate-spin text-white" />}
+                  {isUpdating && <Loader2 className="h-4 w-4 animate-spin text-[#060E1E]" />}
                   <span>{isUpdating ? 'Saving...' : 'Save Changes'}</span>
                 </button>
               </div>
@@ -1332,7 +1320,7 @@ export function UsersAccessPage() {
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="Enter at least 6 characters"
-                    className="w-full pl-3.5 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A389]/20 focus:border-[#00A389]"
+                    className="w-full pl-3.5 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#01E3E5]/25 focus:border-[#01E3E5]"
                   />
                   <button
                     type="button"

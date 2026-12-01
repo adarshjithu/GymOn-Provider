@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-
 import { Sidebar } from './components/layout/Sidebar';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
+import { Breadcrumbs } from './components/layout/Breadcrumbs';
 import { DashboardPage } from './components/dashboard/DashboardPage';
 import { LoginPage } from './components/auth/LoginPage';
 import { LogoutModal } from './components/auth/LogoutModal';
@@ -24,12 +25,16 @@ export default function App() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const [isSidebarOpen, setIsSidebarOpen] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return window.innerWidth >= 1024;
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
+
+  const handleToggleSidebar = () => {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      setIsMobileOpen((prev) => !prev);
+    } else {
+      setIsSidebarOpen((prev) => !prev);
     }
-    return true;
-  });
+  };
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
@@ -88,7 +93,7 @@ export default function App() {
       <div className="min-h-screen bg-[#060E1E] flex flex-col items-center justify-center space-y-4">
         <GymOnIcon className="h-14 w-14 animate-pulse" />
         <div className="flex items-center space-x-2 text-slate-400 text-xs font-medium">
-          <Loader2 className="h-4 w-4 animate-spin text-[#00D7DE]" />
+          <Loader2 className="h-4 w-4 animate-spin text-[#01E3E5]" />
           <span>Loading GymOn Portal...</span>
         </div>
       </div>
@@ -127,13 +132,14 @@ export default function App() {
   const headerTitle = getHeaderTitle(location.pathname);
 
   return (
-    <div className="flex h-screen bg-[#F4F7FA] font-sans antialiased overflow-hidden text-slate-800">
+    <div className="flex h-screen bg-[#EEF2F6] font-sans antialiased overflow-hidden text-slate-800">
       {/* SIDEBAR */}
       <Sidebar
         activeTab={headerTitle}
         isSidebarOpen={isSidebarOpen}
+        isMobileOpen={isMobileOpen}
         onSelectTab={handleSelectTab}
-        onClose={() => setIsSidebarOpen(false)}
+        onClose={() => setIsMobileOpen(false)}
       />
 
       {/* MAIN CONTAINER */}
@@ -141,15 +147,16 @@ export default function App() {
         {/* HEADER */}
         <Header
           activeTab={headerTitle}
-          onToggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)}
+          onToggleSidebar={handleToggleSidebar}
           user={user}
           onLogout={() => setShowLogoutModal(true)}
           onNavigate={handleSelectTab}
         />
 
         {/* WORKSPACE */}
-        <main className="flex-1 p-3.5 sm:p-6 lg:p-8 bg-[#F4F7FA] overflow-y-auto flex flex-col justify-between">
-          <div className="max-w-7xl w-full mx-auto space-y-6">
+        <main className="flex-1 p-3.5 sm:p-6 lg:p-8 bg-[#EEF2F6] overflow-y-auto flex flex-col justify-between">
+          <div className="max-w-7xl w-full mx-auto space-y-5">
+            <Breadcrumbs />
             <Routes>
               {/* Redirect root to dashboard */}
               <Route path="/" element={<Navigate to="/dashboard" replace />} />

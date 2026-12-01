@@ -6,19 +6,27 @@ import {
   User,
   ShieldCheck,
   LogOut,
+  X,
 } from 'lucide-react';
 import type { TabType } from '../../types';
 import { useAuth } from '../../context/AuthContext';
-import { GymOnLogo } from '../common/GymOnLogo';
+import { GymOnLogo, GymOnIcon } from '../common/GymOnLogo';
 
 interface SidebarProps {
   activeTab?: string;
-  isSidebarOpen: boolean;
+  isSidebarOpen: boolean; // desktop expanded / collapsed
+  isMobileOpen?: boolean; // mobile drawer open / closed
   onSelectTab: (tab: TabType) => void;
   onClose?: () => void;
 }
 
-export function Sidebar({ activeTab, isSidebarOpen, onSelectTab, onClose }: SidebarProps) {
+export function Sidebar({
+  activeTab,
+  isSidebarOpen,
+  isMobileOpen = false,
+  onSelectTab,
+  onClose,
+}: SidebarProps) {
   const { user } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
@@ -34,7 +42,6 @@ export function Sidebar({ activeTab, isSidebarOpen, onSelectTab, onClose }: Side
     ...(!isSubProvider
       ? [{ name: 'Users & Access' as TabType, path: '/users', icon: ShieldCheck }]
       : []),
-    { name: 'Logout', path: '', icon: LogOut },
   ];
 
   const currentTab = (): string => {
@@ -48,59 +55,65 @@ export function Sidebar({ activeTab, isSidebarOpen, onSelectTab, onClose }: Side
 
   const handleTabClick = (item: { name: TabType; path: string }) => {
     if (onClose) onClose();
-    if (item.name === 'Logout') {
-      onSelectTab('Logout');
-    } else {
-      navigate(item.path);
-      onSelectTab(item.name);
-    }
+    navigate(item.path);
+    onSelectTab(item.name);
   };
 
   const activeName = currentTab();
 
   return (
     <>
-      {/* ============================================================== */}
-      {/* MOBILE DRAWER BACKDROP OVERLAY (< lg)                          */}
-      {/* ============================================================== */}
-      {isSidebarOpen && (
+      {/* Mobile Backdrop */}
+      {isMobileOpen && (
         <div
           onClick={onClose}
-          className="lg:hidden fixed inset-0 bg-slate-950/60 backdrop-blur-2xs z-40 transition-opacity duration-300"
+          className="fixed inset-0 bg-slate-950/60 backdrop-blur-2xs z-40 md:hidden transition-opacity duration-300"
           aria-hidden="true"
         />
       )}
 
-      {/* ============================================================== */}
-      {/* MOBILE SLIDE-OUT DRAWER (< lg)                                 */}
-      {/* ============================================================== */}
+      {/* Unified Collapsible Desktop + Mobile Slide-out Sidebar */}
       <aside
-        className={`lg:hidden fixed inset-y-0 left-0 z-50 w-72 bg-[#060E1E] text-white flex flex-col justify-between transform transition-transform duration-300 ease-in-out border-r border-slate-800 shadow-2xl ${
-          isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        className={`bg-[#060E1E] text-white flex flex-col justify-between transition-all duration-300 select-none border-r border-slate-800 shadow-xl
+          fixed inset-y-0 left-0 z-50 w-72 md:static md:translate-x-0 shrink-0
+          ${isMobileOpen ? 'translate-x-0' : '-translate-x-full'}
+          ${isSidebarOpen ? 'md:w-64' : 'md:w-20'}
+        `}
       >
-        <div>
-          {/* Mobile Drawer Header with Logo & Close Button */}
-          <div className="px-5 py-5 flex items-center justify-between border-b border-slate-800/80">
-            <GymOnLogo
+        <div className="flex flex-col flex-1 min-h-0">
+          {/* Brand Logo Header - matches Admin min-h-[69px] divider */}
+          <div className="px-4 py-4 sm:px-5 sm:py-5 flex items-center justify-between border-b border-slate-800/80 min-h-[69px]">
+            <div
               onClick={() => {
                 if (onClose) onClose();
                 navigate('/dashboard');
                 onSelectTab('Dashboard');
               }}
-            />
+              className="flex items-center cursor-pointer min-w-0 w-full"
+            >
+              {isSidebarOpen || isMobileOpen ? (
+                <GymOnLogo size="md" />
+              ) : (
+                <div className="w-full flex justify-center">
+                  <GymOnIcon className="h-8 w-8" />
+                </div>
+              )}
+            </div>
 
+            {/* Close Button on Mobile Drawer */}
             <button
+              type="button"
               onClick={onClose}
-              className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/80 transition-colors cursor-pointer"
+              className="md:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 transition-colors shrink-0"
+              title="Close Navigation"
               aria-label="Close sidebar"
             >
-              <LogOut className="h-5 w-5 rotate-180" />
+              <X className="h-5 w-5" />
             </button>
           </div>
 
           {/* Navigation Menu */}
-          <nav className="px-3 py-4 space-y-1.5 overflow-y-auto max-h-[calc(100vh-140px)]">
+          <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
             {menuItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeName === item.name;
@@ -108,83 +121,61 @@ export function Sidebar({ activeTab, isSidebarOpen, onSelectTab, onClose }: Side
               return (
                 <button
                   key={item.name}
+                  type="button"
                   onClick={() => handleTabClick(item)}
-                  className={`w-full flex items-center space-x-3.5 px-4 py-3 rounded-xl font-medium text-sm transition-all duration-200 cursor-pointer ${
+                  className={`w-full flex items-center px-3.5 py-2.5 rounded-xl font-semibold text-xs transition-all duration-150 cursor-pointer ${
+                    !isSidebarOpen && !isMobileOpen ? 'justify-center' : 'space-x-3'
+                  } ${
                     isActive
-                      ? 'bg-[#00A389] text-white font-semibold shadow-lg shadow-[#00A389]/20'
-                      : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
+                      ? 'bg-[#01E3E5] text-[#060E1E] font-bold shadow-lg shadow-[#01E3E5]/20'
+                      : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                   }`}
+                  title={!isSidebarOpen && !isMobileOpen ? item.name : undefined}
                 >
                   <Icon
-                    className={`h-5 w-5 shrink-0 ${
-                      isActive ? 'text-white' : 'text-slate-400'
+                    className={`h-4 w-4 shrink-0 ${
+                      isActive ? 'text-[#060E1E]' : 'text-slate-400'
                     }`}
                   />
-                  <span className="truncate">{item.name}</span>
+                  {(isSidebarOpen || isMobileOpen) && (
+                    <span className="truncate">{item.name}</span>
+                  )}
                 </button>
               );
             })}
           </nav>
         </div>
 
-        {/* Mobile Drawer Bottom User Badge */}
-        {user && (
-          <div className="p-4 border-t border-slate-800/80 bg-slate-900/40">
-            <div className="flex items-center space-x-3">
-              <div className="h-9 w-9 rounded-full bg-[#00C49F] text-white font-bold text-xs flex items-center justify-center shrink-0">
+        {/* Bottom Sign Out & User Footer */}
+        <div className="p-3 border-t border-slate-800/80 space-y-2">
+          {user && (isSidebarOpen || isMobileOpen) && (
+            <div className="md:hidden px-3 py-2 rounded-xl bg-slate-900/50 flex items-center space-x-2.5">
+              <div className="h-8 w-8 rounded-full bg-[#01E3E5] text-[#060E1E] font-bold text-xs flex items-center justify-center shrink-0">
                 {user.name ? user.name[0]?.toUpperCase() : 'P'}
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-bold text-white truncate">{user.name}</p>
-                <p className="text-[10px] text-slate-400 truncate">{user.gymName || 'GYMON Partner'}</p>
+                <p className="text-[11px] text-slate-400 truncate">
+                  {user.gymName || 'GYMON Partner'}
+                </p>
               </div>
             </div>
-          </div>
-        )}
-      </aside>
+          )}
 
-      {/* ============================================================== */}
-      {/* DESKTOP SIDEBAR (>= lg) - Always Fixed Full Width             */}
-      {/* ============================================================== */}
-      <aside className="hidden lg:flex w-64 bg-[#060E1E] text-white flex-col justify-between shrink-0 border-r border-slate-800/60 shadow-xl z-30">
-        <div>
-          {/* Brand Logo Section */}
-          <div className="px-6 py-6">
-            <GymOnLogo
-              onClick={() => {
-                navigate('/dashboard');
-                onSelectTab('Dashboard');
-              }}
-            />
-          </div>
-
-          {/* Navigation Menu */}
-          <nav className="px-3 py-2 space-y-1.5 overflow-y-auto">
-            {menuItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = activeName === item.name;
-
-              return (
-                <button
-                  key={item.name}
-                  onClick={() => handleTabClick(item)}
-                  className={`w-full flex items-center space-x-3.5 px-4 py-3 rounded-xl font-medium text-sm transition-all duration-200 cursor-pointer ${
-                    isActive
-                      ? 'bg-[#00A389] text-white font-semibold shadow-lg shadow-[#00A389]/20'
-                      : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
-                  }`}
-                  title={item.name}
-                >
-                  <Icon
-                    className={`h-5 w-5 shrink-0 ${
-                      isActive ? 'text-white' : 'text-slate-400'
-                    }`}
-                  />
-                  <span className="truncate">{item.name}</span>
-                </button>
-              );
-            })}
-          </nav>
+          <button
+            type="button"
+            onClick={() => {
+              if (onClose) onClose();
+              onSelectTab('Logout');
+            }}
+            className={`w-full flex items-center px-3.5 py-2.5 rounded-xl text-xs font-semibold text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 transition-colors cursor-pointer ${
+              !isSidebarOpen && !isMobileOpen ? 'justify-center' : 'space-x-3'
+            }`}
+            title="Sign Out"
+          >
+            <LogOut className="h-4 w-4 shrink-0" />
+            {(isSidebarOpen || isMobileOpen) && <span>Sign Out</span>}
+          </button>
         </div>
       </aside>
     </>

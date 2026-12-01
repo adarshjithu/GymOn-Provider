@@ -27,6 +27,7 @@ export interface SubProviderPermissions {
 export interface ProviderUser {
   _id?: string;
   id?: string;
+  providerId?: string;
   name: string;
   email: string;
   phone?: string;
@@ -42,6 +43,7 @@ export interface ProviderUser {
 export interface SubProviderItem {
   _id?: string;
   id: string;
+  providerId?: string;
   name: string;
   email: string;
   phone: string;
@@ -137,7 +139,9 @@ export interface CreateGymPayload {
   dayPassPrice: number;
   monthlyMembershipPrice?: number;
   threeMonthMembershipPrice?: number;
+  gymType?: string;
   description?: string;
+  gymRules?: string;
   descriptionTemplateId?: number | string;
   facilities?: string[];
   photos?: string[];
@@ -145,6 +149,26 @@ export interface CreateGymPayload {
   gpsLocation?: IGPSLocation;
   providerId?: string;
   status?: string;
+}
+
+export type PricingPlanType =
+  | 'DAY_PASS'
+  | 'MONTHLY_1'
+  | 'MONTHLY_3'
+  | 'MONTHLY_6'
+  | 'YEARLY_1';
+
+export interface IPriceHistoryRecord {
+  _id?: string;
+  id?: string;
+  planType: PricingPlanType;
+  price: number;
+  effectiveFrom: string | Date;
+  effectiveTo: string | Date | null;
+  changedBy?: string;
+  changedByRole?: 'ADMIN' | 'PROVIDER' | 'SYSTEM';
+  changeReason?: string;
+  createdAt?: string | Date;
 }
 
 export interface GymItem {
@@ -160,7 +184,9 @@ export interface GymItem {
   dayPassPrice: number;
   monthlyMembershipPrice?: number;
   threeMonthMembershipPrice?: number;
+  priceHistory?: IPriceHistoryRecord[];
   description?: string;
+  gymRules?: string;
   photos?: string[];
   facilities?: string[];
   openingHours?: IOpeningHour[];
@@ -181,11 +207,14 @@ export interface UpdateGymPayload {
   dayPassPrice: number;
   monthlyMembershipPrice?: number;
   threeMonthMembershipPrice?: number;
+  gymType?: string;
   description?: string;
+  gymRules?: string;
   facilities?: string[];
   openingHours?: IOpeningHour[];
   gpsLocation?: IGPSLocation;
   status?: string;
+  changeReason?: string;
 }
 
 export type LeadStatusType = 'NEW' | 'CONTACTED' | 'CLOSED';

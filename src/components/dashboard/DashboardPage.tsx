@@ -5,15 +5,16 @@ import {
   Users,
   MapPin,
   Plus,
-  ExternalLink,
   ChevronRight,
   TrendingUp,
   Phone,
   Calendar,
   AlertCircle,
   RefreshCw,
-  Dumbbell,
   Check,
+  CheckCircle2,
+  IndianRupee,
+  ArrowRight,
 } from 'lucide-react';
 import type { GymItem, CustomerLeadItem, LeadStatusType, TabType } from '../../types';
 import { gymService } from '../../api/gymService';
@@ -197,17 +198,23 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
   };
 
   const primaryGym = gyms[0];
-  const primaryGymName = primaryGym?.gymName || user?.gymName || 'Iron Fitness';
   const userName = user?.name ? user.name.split(' ')[0] : 'Provider';
   const isSubProvider = user?.role === 'sub_provider';
   const canCreateGym = !isSubProvider || user?.permissions?.canCreateGym !== false;
+
+  const liveGymsCount = gyms.filter(
+    (g) => g.status === 'Live' || g.status === 'APPROVED'
+  ).length;
+  const pendingGymsCount = gyms.filter(
+    (g) => g.status === 'Pending' || g.status === 'PENDING_APPROVAL'
+  ).length;
 
   if (isLoading) {
     return <DashboardSkeleton />;
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 pb-8">
       {errorMessage && (
         <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-center justify-between">
           <div className="flex items-center space-x-2">
@@ -215,8 +222,9 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
             <span>{errorMessage}</span>
           </div>
           <button
+            type="button"
             onClick={loadDashboardData}
-            className="px-2.5 py-1 bg-white border border-rose-200 rounded-lg text-rose-700 hover:bg-rose-100/60 transition-colors"
+            className="px-3 py-1.5 bg-white border border-rose-200 rounded-xl text-rose-700 hover:bg-rose-100/60 transition-colors font-bold text-xs"
           >
             Retry
           </button>
@@ -224,300 +232,341 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
       )}
 
       {/* ============================================================== */}
-      {/* 1. TOP WELCOME & CUMULATIVE MONTHLY STATS BANNER               */}
+      {/* 1. HEADER BAR (Admin DashboardHeader Pattern)                  */}
       {/* ============================================================== */}
-      <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-6 shadow-xs flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-5">
-        {/* Left: User Welcome */}
-        <div className="flex items-center space-x-3.5 sm:space-x-4 min-w-0">
-          <div className="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl bg-gradient-to-tr from-[#060E1E] to-[#122342] border-2 border-slate-800 flex flex-col items-center justify-center text-white shrink-0 p-1.5 shadow-md">
-            <Dumbbell className="h-5 w-5 sm:h-6 sm:w-6 text-[#00C49F] mb-0.5" />
-            <span className="text-[7px] font-black tracking-tighter uppercase leading-none truncate max-w-[48px]">
-              {primaryGymName.split(' ')[0] || 'GYM'}
+      <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight truncate">
+              Welcome back, {userName}
+            </h1>
+            <span className="inline-flex items-center space-x-1.5 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200/80 shrink-0">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span>{primaryGym ? `${primaryGym.gymName.split(' ')[0]} LIVE` : 'Platform LIVE'}</span>
             </span>
           </div>
+          <p className="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
+            Monitor facility performance, monthly revenue, and incoming day pass inquiries.
+          </p>
+        </div>
 
-          <div className="min-w-0">
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2 truncate">
-              <span>Welcome back, {userName}!</span>
-              <span className="shrink-0">👋</span>
-            </h2>
-            <p className="text-xs text-slate-500 font-medium mt-0.5 sm:mt-1 truncate">
-              Here's what's happening with your gym today.
-            </p>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={loadDashboardData}
+            className="px-3 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-colors flex items-center space-x-1.5 cursor-pointer"
+            title="Refresh dashboard metrics"
+          >
+            <RefreshCw className="h-3.5 w-3.5 text-slate-500" />
+            <span>Refresh</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleNavigateTab('My Gyms', '/gyms')}
+            className="px-3.5 py-2 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-colors flex items-center space-x-1.5 cursor-pointer shadow-2xs"
+          >
+            <Building2 className="h-3.5 w-3.5 text-slate-500" />
+            <span>My Gyms</span>
+          </button>
+
+          {canCreateGym && (
+            <button
+              type="button"
+              onClick={() => handleNavigateTab('My Gyms', '/gyms/new')}
+              className="inline-flex items-center space-x-1.5 px-4 py-2 bg-[#01E3E5] hover:bg-[#00C8CB] text-[#060E1E] text-xs font-bold rounded-xl transition-colors shadow-xs cursor-pointer"
+            >
+              <Plus className="h-3.5 w-3.5 stroke-[2.5]" />
+              <span>Add New Gym</span>
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* ============================================================== */}
+      {/* 2. KPI OVERVIEW SECTION (Admin KpiCard Pattern)                */}
+      {/* ============================================================== */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Card 1: Monthly Revenue */}
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-xs flex flex-col justify-between space-y-3">
+          <div className="flex items-start justify-between">
+            <div>
+              <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                This Month Revenue
+              </p>
+              <div className="mt-1.5 text-2xl font-black text-slate-900 tracking-tight">
+                ₹{thisMonthRevenue.toLocaleString('en-IN')}
+              </div>
+            </div>
+            <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+              <TrendingUp className="w-4 h-4" />
+            </div>
+          </div>
+          <div className="pt-2 border-t border-slate-100 text-[11px] text-slate-500 font-medium">
+            Calculated from closed (converted) leads
           </div>
         </div>
 
-        {/* Center / Right: Cumulative Monthly Metrics */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full xl:w-auto">
-          {/* Metric 1: This Month Total Revenue (Cumulative, Closed Leads Only) */}
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-emerald-50/90 to-teal-50/60 border border-emerald-200/80 flex-1 xl:w-64 flex flex-col justify-between shadow-2xs">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-bold text-emerald-900">
-                This month total revenue
-              </span>
-              <div className="h-6 w-6 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-700 shrink-0">
-                <TrendingUp className="h-3.5 w-3.5" />
-              </div>
-            </div>
-            <div className="mt-1.5">
-              <span className="text-xl sm:text-2xl font-black text-emerald-800 tracking-tight">
-                ₹{thisMonthRevenue.toLocaleString('en-IN')}
-              </span>
-            </div>
-            <p className="text-[10px] text-emerald-700/90 font-medium mt-1 leading-tight">
-              Revenue is calculated only with closed (converted) leads.
-            </p>
-          </div>
-
-          {/* Metric 2: This Month Total Lead (Cumulative) */}
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-sky-50/90 to-blue-50/60 border border-sky-200/80 flex-1 xl:w-56 flex flex-col justify-between shadow-2xs">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-bold text-sky-900">
-                This month total lead
-              </span>
-              <div className="h-6 w-6 rounded-lg bg-sky-100 flex items-center justify-center text-sky-700 shrink-0">
-                <Users className="h-3.5 w-3.5" />
-              </div>
-            </div>
-            <div className="mt-1.5">
-              <span className="text-xl sm:text-2xl font-black text-sky-900 tracking-tight">
+        {/* Card 2: Monthly Leads */}
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-xs flex flex-col justify-between space-y-3">
+          <div className="flex items-start justify-between">
+            <div>
+              <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                This Month Leads
+              </p>
+              <div className="mt-1.5 text-2xl font-black text-slate-900 tracking-tight">
                 {thisMonthTotalLeadsCount}
-              </span>
-              <span className="text-xs font-bold text-sky-700 ml-1.5">
-                lead{thisMonthTotalLeadsCount !== 1 ? 's' : ''}
-              </span>
+              </div>
             </div>
-            <p className="text-[10px] text-sky-700/90 font-medium mt-1 leading-tight">
-              Cumulative leads across all facilities.
-            </p>
+            <div className="w-9 h-9 rounded-xl bg-[#01E3E5]/12 border border-[#01E3E5]/30 text-[#008C8E] flex items-center justify-center shrink-0">
+              <Users className="w-4 h-4" />
+            </div>
           </div>
+          <div className="pt-2 border-t border-slate-100 text-[11px] text-slate-500 font-medium">
+            Total inquiries across {gyms.length} {gyms.length === 1 ? 'facility' : 'facilities'}
+          </div>
+        </div>
 
-          {/* Gym Live Status & Public Listing Shortcut */}
-          <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 sm:border-l border-slate-200/80 sm:pl-4 shrink-0">
-            <div className="flex items-center space-x-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200/80">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>{primaryGym ? `${primaryGym.gymName.split(' ')[0]} is LIVE` : 'Platform LIVE'}</span>
+        {/* Card 3: Active Gyms */}
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-xs flex flex-col justify-between space-y-3">
+          <div className="flex items-start justify-between">
+            <div>
+              <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                Active Gyms
+              </p>
+              <div className="mt-1.5 text-2xl font-black text-slate-900 tracking-tight">
+                {liveGymsCount}
+                <span className="text-sm font-bold text-slate-400 ml-1">/ {gyms.length}</span>
+              </div>
             </div>
+            <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+              <CheckCircle2 className="w-4 h-4" />
+            </div>
+          </div>
+          <div className="pt-2 border-t border-slate-100 text-[11px] text-slate-500 font-medium">
+            {pendingGymsCount > 0 ? `${pendingGymsCount} pending approval` : 'All active listings live'}
+          </div>
+        </div>
 
-            <button
-              onClick={() => handleNavigateTab('My Gyms', '/gyms')}
-              className="px-3 py-1.5 bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs font-bold rounded-xl transition-all shadow-2xs flex items-center space-x-1 cursor-pointer shrink-0"
-              title="View public gym listing"
-            >
-              <span>View Public Listing</span>
-              <ExternalLink className="h-3.5 w-3.5 text-slate-500" />
-            </button>
+        {/* Card 4: Avg Day Pass Price */}
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-xs flex flex-col justify-between space-y-3">
+          <div className="flex items-start justify-between">
+            <div>
+              <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                Avg Day Pass
+              </p>
+              <div className="mt-1.5 text-2xl font-black text-slate-900 tracking-tight">
+                ₹{avgMarketPrice}
+              </div>
+            </div>
+            <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+              <IndianRupee className="w-4 h-4" />
+            </div>
+          </div>
+          <div className="pt-2 border-t border-slate-100 text-[11px] text-slate-500 font-medium">
+            Average pricing benchmark across gyms
           </div>
         </div>
       </div>
 
       {/* ============================================================== */}
-      {/* 2. MAIN WORKSPACE GRID: MY GYMS (LEFT) + RECENT LEADS (RIGHT)  */}
+      {/* 3. WORKSPACE GRID: GYMS TABLE/CARDS (LEFT) + LEADS (RIGHT)     */}
       {/* ============================================================== */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* ------------------------------------------------------------ */}
-        {/* LEFT COLUMN: PROVIDER'S GYMS GRID (lg:col-span-7 xl:col-span-8) */}
-        {/* ------------------------------------------------------------ */}
-        <div className="lg:col-span-7 xl:col-span-8 space-y-4">
-          <div className="flex items-center justify-between">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        {/* LEFT COLUMN: MY GYMS PERFORMANCE TABLE (lg:col-span-7) */}
+        <div className="lg:col-span-7 bg-white border border-slate-200/90 rounded-2xl p-5 shadow-xs space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div className="flex items-center space-x-2.5">
-              <div className="h-8 w-8 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center text-[#00A389]">
-                <Building2 className="h-4 w-4" />
+              <div className="w-8 h-8 rounded-xl bg-[#01E3E5]/12 border border-[#01E3E5]/30 text-[#008C8E] flex items-center justify-center shrink-0">
+                <Building2 className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-slate-900 tracking-tight">
-                  My Gyms
+                <h3 className="text-sm font-black text-slate-900 tracking-tight">
+                  Your Gym Facilities
                 </h3>
-                <p className="text-[11px] text-slate-500 font-medium -mt-0.5">
-                  Overview of your active fitness centers
+                <p className="text-[11px] text-slate-400 font-medium">
+                  Day pass pricing, local 3 km benchmark &amp; monthly lead inflow
                 </p>
               </div>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 ml-1">
-                {gyms.length}
-              </span>
-            </div>
-
-            {canCreateGym && (
-              <button
-                onClick={() => handleNavigateTab('My Gyms', '/gyms/new')}
-                className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-[#00A389] hover:bg-[#008f78] text-white text-xs font-bold rounded-xl transition-all shadow-xs cursor-pointer active:scale-95"
-              >
-                <Plus className="h-3.5 w-3.5" />
-                <span>Add New Gym</span>
-              </button>
-            )}
-          </div>
-
-          {/* Gym Cards Grid */}
-          {gyms.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {gyms.map((gym) => {
-                const gymSlug = gym.slug || gym.gymName.toLowerCase().replace(/\s+/g, '-');
-                const gymId = gym._id || gym.id;
-
-                // Leads count for this gym this month
-                const gymThisMonthLeadsCount = thisMonthLeads.filter((l) => {
-                  const leadGymId = typeof l.gym === 'object' ? l.gym?._id || l.gym?.id : l.gym;
-                  return (
-                    leadGymId === gymId ||
-                    l.gymSlug === gym.slug ||
-                    (l.gymName && gym.gymName && l.gymName.toLowerCase() === gym.gymName.toLowerCase())
-                  );
-                }).length;
-
-                const isLive = gym.status === 'Live' || gym.status === 'APPROVED';
-                const isPending = gym.status === 'Pending' || gym.status === 'PENDING_APPROVAL';
-
-                return (
-                  <div
-                    key={gymId || gymSlug}
-                    className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4 group"
-                  >
-                    {/* Gym Header: Name, Location & Status */}
-                    <div>
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0 flex-1">
-                          <h4
-                            onClick={() => handleNavigateTab('My Gyms', `/gyms/${gymSlug}`)}
-                            className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-[#00A389] transition-colors truncate cursor-pointer"
-                            title={gym.gymName}
-                          >
-                            {gym.gymName}
-                          </h4>
-                          <div className="flex items-center space-x-1 text-xs text-slate-500 font-medium mt-1 truncate">
-                            <MapPin className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-                            <span className="truncate">{gym.city || gym.address || 'Location Available'}</span>
-                          </div>
-                        </div>
-
-                        {/* Status Badge */}
-                        <span
-                          className={`shrink-0 inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
-                            isLive
-                              ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                              : isPending
-                              ? 'bg-amber-50 text-amber-700 border-amber-200'
-                              : 'bg-slate-100 text-slate-600 border-slate-200'
-                          }`}
-                        >
-                          <span
-                            className={`h-1.5 w-1.5 rounded-full ${
-                              isLive ? 'bg-emerald-500 animate-pulse' : isPending ? 'bg-amber-500' : 'bg-slate-400'
-                            }`}
-                          />
-                          <span>{isLive ? 'Live' : isPending ? 'Pending' : 'Draft'}</span>
-                        </span>
-                      </div>
-
-                      {/* Data Grid: Price, Average Price, This Month Leads */}
-                      <div className="grid grid-cols-2 gap-2 mt-4">
-                        {/* Price Box */}
-                        <div className="p-2.5 bg-slate-50/80 border border-slate-100 rounded-xl">
-                          <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">
-                            Price
-                          </span>
-                          <span className="text-xs font-bold text-slate-900 mt-0.5 block">
-                            ₹{gym.dayPassPrice || 0}{' '}
-                            <span className="text-[10px] font-normal text-slate-500">/ day pass</span>
-                          </span>
-                        </div>
-
-                        {/* Average Price Box */}
-                        <div className="p-2.5 bg-slate-50/80 border border-slate-100 rounded-xl">
-                          <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">
-                            Average price
-                          </span>
-                          <span
-                            className="text-xs font-bold text-[#00A389] mt-0.5 block"
-                            title="Average price of gyms within 3 km"
-                          >
-                            ₹{getGymNearbyAvgPrice(gym)}{' '}
-                            <span className="text-[10px] font-normal text-slate-500">avg (3 km)</span>
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* This Month Total Lead Box */}
-                      <div className="mt-2 p-2.5 bg-teal-50/50 border border-teal-100/70 rounded-xl flex items-center justify-between">
-                        <div>
-                          <span className="text-[10px] font-bold text-teal-800 uppercase tracking-wider block">
-                            This month total lead
-                          </span>
-                          <span className="text-xs font-black text-teal-900">
-                            {gymThisMonthLeadsCount} lead{gymThisMonthLeadsCount !== 1 ? 's' : ''}
-                          </span>
-                        </div>
-                        <Users className="h-4 w-4 text-[#00A389] shrink-0 opacity-80" />
-                      </div>
-                    </div>
-
-                    {/* Card Footer: View Leads Button */}
-                    <div className="pt-2 border-t border-slate-100">
-                      <button
-                        onClick={() =>
-                          handleNavigateTab(
-                            'Customer Leads',
-                            `/leads?gym=${encodeURIComponent(gym.slug || gym.gymName)}`
-                          )
-                        }
-                        className="w-full py-2.5 px-4 bg-[#00A389] hover:bg-[#008f78] text-white text-xs font-bold rounded-xl transition-all flex items-center justify-center space-x-2 cursor-pointer shadow-xs active:scale-[0.99]"
-                      >
-                        <Users className="h-3.5 w-3.5" />
-                        <span>View Leads</span>
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="p-8 text-center bg-white border border-slate-200/80 rounded-2xl space-y-3">
-              <Building2 className="h-10 w-10 text-slate-300 mx-auto" />
-              <h4 className="text-sm font-bold text-slate-800">No Gyms Registered Yet</h4>
-              <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                Add your gym facility to start getting discovered by customers and receiving pass bookings.
-              </p>
-              <button
-                onClick={() => handleNavigateTab('My Gyms', '/gyms/new')}
-                className="px-4 py-2 bg-[#00A389] text-white text-xs font-bold rounded-xl shadow-xs hover:bg-[#008f78] transition-colors cursor-pointer"
-              >
-                + Add First Gym
-              </button>
-            </div>
-          )}
-        </div>
-
-        {/* ------------------------------------------------------------ */}
-        {/* RIGHT COLUMN: RECENT CUSTOMER LEADS (lg:col-span-5 xl:col-span-4) */}
-        {/* ------------------------------------------------------------ */}
-        <div className="lg:col-span-5 xl:col-span-4 bg-white border border-slate-200/90 rounded-2xl p-5 shadow-xs space-y-4">
-          {/* Header */}
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-            <div>
-              <div className="flex items-center space-x-2">
-                <Users className="h-4 w-4 text-[#00A389]" />
-                <h3 className="text-sm sm:text-base font-bold text-slate-900">
-                  Customer Leads
-                </h3>
-              </div>
-              <p className="text-[10px] sm:text-[11px] text-slate-500 font-medium mt-0.5">
-                Latest customer details, display first
-              </p>
             </div>
 
             <button
-              onClick={() => handleNavigateTab('Customer Leads', '/leads')}
-              className="text-xs font-bold text-[#00A389] hover:underline flex items-center space-x-1 cursor-pointer"
+              type="button"
+              onClick={() => handleNavigateTab('My Gyms', '/gyms')}
+              className="text-xs font-bold text-[#008C8E] hover:underline flex items-center space-x-1 cursor-pointer shrink-0"
             >
-              <span>View All</span>
-              <ChevronRight className="h-3.5 w-3.5" />
+              <span>Manage All</span>
+              <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
 
-          {/* Leads Feed (Display First / Sorted Descending) */}
-          <div className="space-y-3 max-h-[640px] overflow-y-auto pr-0.5">
-            {latestLeads.length > 0 ? (
-              latestLeads.map((lead) => {
+          {gyms.length > 0 ? (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs min-w-[520px]">
+                <thead>
+                  <tr className="border-b border-slate-100 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                    <th className="py-2.5 px-3">Gym Facility</th>
+                    <th className="py-2.5 px-3">Pass / 3km Avg</th>
+                    <th className="py-2.5 px-3 text-center">Month Leads</th>
+                    <th className="py-2.5 px-3 text-center">Status</th>
+                    <th className="py-2.5 px-2 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 font-medium">
+                  {gyms.map((gym) => {
+                    const gymSlug = gym.slug || gym.gymName.toLowerCase().replace(/\s+/g, '-');
+                    const gymId = gym._id || gym.id;
+
+                    const gymThisMonthLeadsCount = thisMonthLeads.filter((l) => {
+                      const leadGymId = typeof l.gym === 'object' ? l.gym?._id || l.gym?.id : l.gym;
+                      return (
+                        leadGymId === gymId ||
+                        l.gymSlug === gym.slug ||
+                        (l.gymName && gym.gymName && l.gymName.toLowerCase() === gym.gymName.toLowerCase())
+                      );
+                    }).length;
+
+                    const isLive = gym.status === 'Live' || gym.status === 'APPROVED';
+                    const isPending = gym.status === 'Pending' || gym.status === 'PENDING_APPROVAL';
+
+                    return (
+                      <tr key={gymId || gymSlug} className="hover:bg-slate-50/70 transition-colors">
+                        <td className="py-3 px-3">
+                          <div
+                            onClick={() => handleNavigateTab('My Gyms', `/gyms/${gymSlug}`)}
+                            className="font-bold text-slate-900 hover:text-[#008C8E] cursor-pointer transition-colors truncate max-w-[180px]"
+                            title={gym.gymName}
+                          >
+                            {gym.gymName}
+                          </div>
+                          <div className="flex items-center space-x-1 text-[11px] text-slate-400 mt-0.5 truncate max-w-[180px]">
+                            <MapPin className="h-3 w-3 shrink-0" />
+                            <span className="truncate">{gym.city || gym.address || 'Location'}</span>
+                          </div>
+                        </td>
+
+                        <td className="py-3 px-3 whitespace-nowrap">
+                          <span className="font-bold text-slate-900">₹{gym.dayPassPrice || 0}</span>
+                          <span className="text-slate-400 mx-1">/</span>
+                          <span
+                            className="text-[11px] font-semibold text-[#008C8E]"
+                            title="Average price of gyms within 3 km"
+                          >
+                            ₹{getGymNearbyAvgPrice(gym)} avg
+                          </span>
+                        </td>
+
+                        <td className="py-3 px-3 text-center">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-lg bg-[#01E3E5]/10 text-[#007678] font-bold text-[11px]">
+                            {gymThisMonthLeadsCount}
+                          </span>
+                        </td>
+
+                        <td className="py-3 px-3 text-center">
+                          <span
+                            className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                              isLive
+                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                : isPending
+                                ? 'bg-amber-50 text-amber-700 border-amber-200'
+                                : 'bg-slate-100 text-slate-600 border-slate-200'
+                            }`}
+                          >
+                            <span
+                              className={`h-1.5 w-1.5 rounded-full ${
+                                isLive ? 'bg-emerald-500' : isPending ? 'bg-amber-500' : 'bg-slate-400'
+                              }`}
+                            />
+                            <span>{isLive ? 'Live' : isPending ? 'Pending' : 'Draft'}</span>
+                          </span>
+                        </td>
+
+                        <td className="py-3 px-2 text-right">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleNavigateTab(
+                                'Customer Leads',
+                                `/leads?gym=${encodeURIComponent(gym.slug || gym.gymName)}`
+                              )
+                            }
+                            className="text-[#008C8E] hover:underline font-bold text-[11px] cursor-pointer whitespace-nowrap"
+                          >
+                            View Leads
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <div className="py-10 text-center space-y-3">
+              <div className="w-11 h-11 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+                <Building2 className="h-5 w-5" />
+              </div>
+              <div>
+                <h4 className="text-sm font-bold text-slate-800">No Gyms Registered Yet</h4>
+                <p className="text-xs text-slate-500 max-w-sm mx-auto mt-1">
+                  Add your gym facility to start getting discovered by customers and receiving pass bookings.
+                </p>
+              </div>
+              {canCreateGym && (
+                <button
+                  type="button"
+                  onClick={() => handleNavigateTab('My Gyms', '/gyms/new')}
+                  className="px-4 py-2 bg-[#01E3E5] text-[#060E1E] text-xs font-bold rounded-xl shadow-xs hover:bg-[#00C8CB] transition-colors cursor-pointer"
+                >
+                  + Add First Gym
+                </button>
+              )}
+            </div>
+          )}
+
+          <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] text-slate-400">
+            <span>{gyms.length} total registered {gyms.length === 1 ? 'facility' : 'facilities'}</span>
+            <button
+              type="button"
+              onClick={() => handleNavigateTab('My Gyms', '/gyms')}
+              className="text-slate-600 hover:text-slate-900 font-bold flex items-center space-x-1 cursor-pointer"
+            >
+              <span>View full gym list</span>
+              <ChevronRight className="h-3 w-3" />
+            </button>
+          </div>
+        </div>
+
+        {/* RIGHT COLUMN: RECENT CUSTOMER LEADS (lg:col-span-5) */}
+        <div className="lg:col-span-5 bg-white border border-slate-200/90 rounded-2xl p-5 shadow-xs space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div className="flex items-center space-x-2.5">
+              <div className="w-8 h-8 rounded-xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                <Users className="h-4 w-4" />
+              </div>
+              <div>
+                <h3 className="text-sm font-black text-slate-900 tracking-tight">
+                  Recent Customer Leads
+                </h3>
+                <p className="text-[11px] text-slate-400 font-medium">
+                  Latest inquiries — click status badge to update
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => handleNavigateTab('Customer Leads', '/leads')}
+              className="text-xs font-bold text-[#008C8E] hover:underline flex items-center space-x-1 cursor-pointer shrink-0"
+            >
+              <span>View All</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          {latestLeads.length > 0 ? (
+            <div className="divide-y divide-slate-100 max-h-[460px] overflow-y-auto pr-0.5">
+              {latestLeads.map((lead) => {
                 const leadId = lead.id || lead._id || '';
                 const isClosed = lead.status === 'CLOSED';
                 const isContacted = lead.status === 'CONTACTED';
@@ -535,88 +584,93 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                   <div
                     key={leadId}
                     onClick={() => handleNavigateTab('Customer Leads', `/leads/${leadId}`)}
-                    className="p-3.5 bg-slate-50/80 hover:bg-slate-100/70 border border-slate-200/70 rounded-xl transition-all cursor-pointer space-y-2 group"
+                    className="py-3 px-2 hover:bg-slate-50/80 rounded-xl transition-colors cursor-pointer group flex items-center justify-between gap-3"
                   >
-                    {/* Top Row: Customer Name & Action Button */}
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center space-x-2.5 min-w-0">
-                        <div className="h-7 w-7 rounded-full bg-slate-200/80 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">
-                          {lead.customerName ? lead.customerName[0]?.toUpperCase() : 'C'}
-                        </div>
-                        <h4 className="text-xs font-bold text-slate-900 truncate group-hover:text-[#00A389] transition-colors">
+                    <div className="flex items-center space-x-3 min-w-0">
+                      <div className="h-8 w-8 rounded-full bg-slate-100 border border-slate-200/80 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">
+                        {lead.customerName ? lead.customerName[0]?.toUpperCase() : 'C'}
+                      </div>
+
+                      <div className="min-w-0">
+                        <h4 className="text-xs font-bold text-slate-900 truncate group-hover:text-[#008C8E] transition-colors">
                           {lead.customerName}
                         </h4>
-                      </div>
-
-                      {/* Action Button: Status Tag & Toggle */}
-                      <button
-                        type="button"
-                        onClick={(e) => handleToggleLeadStatus(lead, e)}
-                        disabled={isBusy}
-                        className={`shrink-0 px-2.5 py-0.5 rounded-lg text-[10px] font-bold border transition-all cursor-pointer shadow-2xs active:scale-95 flex items-center space-x-1 ${
-                          isClosed
-                            ? 'bg-emerald-100 text-emerald-800 border-emerald-300 hover:bg-emerald-200'
-                            : isContacted
-                            ? 'bg-blue-100 text-blue-800 border-blue-300 hover:bg-blue-200'
-                            : 'bg-amber-100 text-amber-800 border-amber-300 hover:bg-amber-200'
-                        }`}
-                        title="Click to cycle status: New -> Contacted -> Closed"
-                      >
-                        {isBusy ? (
-                          <RefreshCw className="h-2.5 w-2.5 animate-spin" />
-                        ) : isClosed ? (
-                          <Check className="h-2.5 w-2.5" />
-                        ) : null}
-                        <span className="uppercase">
-                          {isClosed ? 'closed' : isContacted ? 'contacted' : 'new'}
-                        </span>
-                      </button>
-                    </div>
-
-                    {/* Middle: Assigned Gym Name & Date */}
-                    <div className="flex items-center justify-between text-[11px] text-slate-500 pt-0.5">
-                      <div className="flex items-center space-x-1 text-slate-600 font-medium truncate max-w-[65%]">
-                        <Building2 className="h-3 w-3 text-slate-400 shrink-0" />
-                        <span className="truncate">{lead.gymName || 'Gym Facility'}</span>
-                      </div>
-
-                      <div className="flex items-center space-x-1 text-slate-400 shrink-0">
-                        <Calendar className="h-3 w-3 shrink-0" />
-                        <span>{formattedDate}</span>
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-500 mt-0.5">
+                          <span className="truncate max-w-[120px] font-medium text-slate-600">
+                            {lead.gymName || 'Gym Facility'}
+                          </span>
+                          <span className="text-slate-300">•</span>
+                          <span className="inline-flex items-center space-x-1 text-slate-400">
+                            <Calendar className="h-2.5 w-2.5" />
+                            <span>{formattedDate}</span>
+                          </span>
+                        </div>
+                        <div className="flex items-center space-x-2 text-[11px] text-slate-400 mt-0.5">
+                          {lead.customerPhone && (
+                            <a
+                              href={`tel:${lead.customerPhone}`}
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-flex items-center space-x-1 text-slate-500 hover:text-[#008C8E]"
+                            >
+                              <Phone className="h-2.5 w-2.5" />
+                              <span>{lead.customerPhone}</span>
+                            </a>
+                          )}
+                          {lead.dayPassPrice ? (
+                            <span className="font-semibold text-slate-600">
+                              ₹{lead.dayPassPrice} pass
+                            </span>
+                          ) : null}
+                        </div>
                       </div>
                     </div>
 
-                    {/* Bottom: Contact Info & Pass Price */}
-                    <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1 border-t border-slate-200/60">
-                      {lead.customerPhone ? (
-                        <a
-                          href={`tel:${lead.customerPhone}`}
-                          onClick={(e) => e.stopPropagation()}
-                          className="flex items-center space-x-1 text-slate-600 hover:text-[#00A389] transition-colors"
-                        >
-                          <Phone className="h-2.5 w-2.5" />
-                          <span>{lead.customerPhone}</span>
-                        </a>
-                      ) : (
-                        <span>Enquiry</span>
-                      )}
-
-                      <span className="font-semibold text-slate-600">
-                        {lead.dayPassPrice ? `₹${lead.dayPassPrice} pass` : 'General Enquiry'}
+                    <button
+                      type="button"
+                      onClick={(e) => handleToggleLeadStatus(lead, e)}
+                      disabled={isBusy}
+                      className={`shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold border transition-colors cursor-pointer flex items-center space-x-1 ${
+                        isClosed
+                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                          : isContacted
+                          ? 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100'
+                          : 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100'
+                      }`}
+                      title="Click to cycle status: New -> Contacted -> Closed"
+                    >
+                      {isBusy ? (
+                        <RefreshCw className="h-2.5 w-2.5 animate-spin" />
+                      ) : isClosed ? (
+                        <Check className="h-2.5 w-2.5" />
+                      ) : null}
+                      <span className="uppercase">
+                        {isClosed ? 'Closed' : isContacted ? 'Contacted' : 'New'}
                       </span>
-                    </div>
+                    </button>
                   </div>
                 );
-              })
-            ) : (
-              <div className="py-12 text-center text-slate-400 text-xs space-y-2">
-                <Users className="h-8 w-8 mx-auto opacity-30 text-slate-400" />
-                <p className="font-semibold text-slate-600">No leads received yet</p>
-                <p className="text-[11px] text-slate-400">
-                  New customer inquiries and day pass requests will appear here automatically.
-                </p>
-              </div>
-            )}
+              })}
+            </div>
+          ) : (
+            <div className="py-10 text-center text-slate-400 text-xs space-y-2">
+              <Users className="h-8 w-8 mx-auto opacity-30 text-slate-400" />
+              <p className="font-semibold text-slate-600">No leads received yet</p>
+              <p className="text-[11px] text-slate-400">
+                New customer inquiries and day pass requests will appear here automatically.
+              </p>
+            </div>
+          )}
+
+          <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] text-slate-400">
+            <span>Real-time customer inflow</span>
+            <button
+              type="button"
+              onClick={() => handleNavigateTab('Customer Leads', '/leads')}
+              className="text-slate-600 hover:text-slate-900 font-bold flex items-center space-x-1 cursor-pointer"
+            >
+              <span>All customer leads</span>
+              <ChevronRight className="h-3 w-3" />
+            </button>
           </div>
         </div>
       </div>

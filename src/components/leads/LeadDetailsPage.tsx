@@ -157,7 +157,7 @@ export function LeadDetailsPage({ leadId, onBack, onNavigateGym }: LeadDetailsPa
         <p className="text-xs text-slate-500 max-w-sm mx-auto">{error || 'Could not locate the requested customer lead.'}</p>
         <button
           onClick={handleBack}
-          className="px-4 py-2 rounded-xl bg-[#00A389] text-white text-xs font-bold hover:bg-[#00917a] transition-colors"
+          className="px-4 py-2 rounded-xl bg-[#01E3E5] text-[#060E1E] text-xs font-bold hover:bg-[#00C8CB] transition-colors"
         >
           Return to Customer Leads
         </button>
@@ -198,7 +198,7 @@ export function LeadDetailsPage({ leadId, onBack, onNavigateGym }: LeadDetailsPa
             href={`tel:${activePhone}`}
             className="flex-1 sm:flex-initial px-4 py-2 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold rounded-xl transition-all shadow-xs flex items-center justify-center space-x-1.5"
           >
-            <Phone className="h-3.5 w-3.5 text-[#00A389]" />
+            <Phone className="h-3.5 w-3.5 text-[#008C8E]" />
             <span>Call Customer</span>
           </a>
 
@@ -217,20 +217,20 @@ export function LeadDetailsPage({ leadId, onBack, onNavigateGym }: LeadDetailsPa
       {/* 2. CUSTOMER LEAD HEADER BANNER */}
       <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-6 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4 sm:gap-6">
         <div className="flex items-center space-x-3.5 sm:space-x-4 min-w-0">
-          <div className="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl bg-[#060E1E] border border-slate-800 text-[#00C49F] font-black text-xl flex items-center justify-center shadow-md shrink-0">
+          <div className="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl bg-[#060E1E] border border-slate-800 text-[#01E3E5] font-black text-xl flex items-center justify-center shadow-md shrink-0">
             {initials}
           </div>
 
           <div className="min-w-0">
             <div className="flex items-center space-x-3">
-              <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight truncate">
+              <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight truncate">
                 {lead.customerName}
               </h1>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs text-slate-500 font-medium mt-1">
               <span className="flex items-center truncate">
-                <Building2 className="h-3.5 w-3.5 text-[#00A389] mr-1 shrink-0" />
+                <Building2 className="h-3.5 w-3.5 text-[#008C8E] mr-1 shrink-0" />
                 <span className="truncate">{lead.gymName}</span>
               </span>
               <span>&bull;</span>
@@ -245,7 +245,7 @@ export function LeadDetailsPage({ leadId, onBack, onNavigateGym }: LeadDetailsPa
         {/* Status Control Switcher */}
         <div className="border-t md:border-t-0 md:border-l border-slate-200/80 pt-3.5 sm:pt-4 md:pt-0 md:pl-6 w-full md:w-auto">
           <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">
-            Lead Status {isUpdatingStatus && <span className="text-[#00A389] text-[10px]">(Saving...)</span>}
+            Lead Status {isUpdatingStatus && <span className="text-[#008C8E] text-[10px]">(Saving...)</span>}
           </p>
           <div className="flex items-center space-x-1.5 bg-[#F8FAFC] border border-slate-200 rounded-xl p-1 w-full sm:w-auto">
             <button
@@ -275,7 +275,7 @@ export function LeadDetailsPage({ leadId, onBack, onNavigateGym }: LeadDetailsPa
               disabled={isUpdatingStatus}
               className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer text-center ${
                 lead.status === 'CLOSED'
-                  ? 'bg-[#00A389] text-white shadow-xs'
+                  ? 'bg-[#01E3E5] text-[#060E1E] shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -292,7 +292,7 @@ export function LeadDetailsPage({ leadId, onBack, onNavigateGym }: LeadDetailsPa
           {/* Customer Message Card */}
           <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-6 shadow-xs space-y-3">
             <h3 className="text-sm font-bold text-slate-900 flex items-center space-x-2">
-              <MessageSquare className="h-4 w-4 text-[#00A389]" />
+              <MessageSquare className="h-4 w-4 text-[#008C8E]" />
               <span>Customer Message & Inquiry</span>
             </h3>
 
@@ -319,12 +319,12 @@ export function LeadDetailsPage({ leadId, onBack, onNavigateGym }: LeadDetailsPa
           {/* Follow-up Notes & Activity */}
           <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
             <h3 className="text-sm font-bold text-slate-900 flex items-center space-x-2">
-              <ShieldCheck className="h-4 w-4 text-[#00A389]" />
+              <ShieldCheck className="h-4 w-4 text-[#008C8E]" />
               <span>Follow-up & Communication History</span>
             </h3>
 
-            <div className="p-3.5 sm:p-4 rounded-xl bg-teal-50/50 border border-teal-100 text-xs text-teal-900 space-y-1">
-              <div className="flex items-center justify-between font-bold text-[11px] text-teal-800">
+            <div className="p-3.5 sm:p-4 rounded-xl bg-[#01E3E5]/10 border border-[#01E3E5]/25 text-xs text-slate-900 space-y-1">
+              <div className="flex items-center justify-between font-bold text-[11px] text-[#007678]">
                 <span>Status Update</span>
                 <span>{lead.updatedAt || 'Recent'}</span>
               </div>
@@ -340,7 +340,7 @@ export function LeadDetailsPage({ leadId, onBack, onNavigateGym }: LeadDetailsPa
           {/* Contact Card */}
           <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
             <h3 className="text-sm font-bold text-slate-900 flex items-center space-x-2">
-              <User className="h-4 w-4 text-[#00A389]" />
+              <User className="h-4 w-4 text-[#008C8E]" />
               <span>Customer Contact</span>
             </h3>
 
@@ -355,7 +355,7 @@ export function LeadDetailsPage({ leadId, onBack, onNavigateGym }: LeadDetailsPa
                     <div className="flex items-center space-x-2">
                       <a
                         href={`tel:${activePhone}`}
-                        className="font-bold text-[#00A389] hover:underline text-sm block"
+                        className="font-bold text-[#008C8E] hover:underline text-sm block"
                       >
                         {activePhone}
                       </a>
@@ -381,10 +381,10 @@ export function LeadDetailsPage({ leadId, onBack, onNavigateGym }: LeadDetailsPa
                           setPhoneInput(activePhone);
                           setIsEditingPhone(true);
                         }}
-                        className="px-4 py-1.5 rounded-lg bg-[#0c3144] hover:bg-[#12425c] text-white text-xs font-bold transition-all cursor-pointer border border-[#194c68] shadow-xs flex items-center space-x-1"
+                        className="px-4 py-1.5 rounded-lg bg-[#01E3E5] hover:bg-[#00C8CB] text-[#060E1E] text-xs font-bold transition-all cursor-pointer border border-[#00C8CB] shadow-xs flex items-center space-x-1"
                         title="Click to edit contact number"
                       >
-                        <Pencil className="h-3 w-3 text-teal-300" />
+                        <Pencil className="h-3 w-3 text-[#060E1E]" />
                         <span>edit</span>
                       </button>
 
@@ -405,7 +405,7 @@ export function LeadDetailsPage({ leadId, onBack, onNavigateGym }: LeadDetailsPa
                       value={phoneInput}
                       onChange={(e) => setPhoneInput(e.target.value)}
                       placeholder="+15551093456"
-                      className="w-full px-3 py-1.5 text-xs font-bold text-slate-900 border-2 border-[#00A389] rounded-lg focus:outline-none shadow-2xs"
+                      className="w-full px-3 py-1.5 text-xs font-bold text-slate-900 border-2 border-[#01E3E5] rounded-lg focus:outline-none shadow-2xs"
                       autoFocus
                     />
 
@@ -431,16 +431,16 @@ export function LeadDetailsPage({ leadId, onBack, onNavigateGym }: LeadDetailsPa
                         type="button"
                         onClick={handleSavePhone}
                         disabled={isSavingPhone || !phoneInput.trim()}
-                        className="px-4 py-1.5 rounded-lg bg-[#0c3144] hover:bg-[#12425c] text-white text-xs font-bold transition-all cursor-pointer border border-[#194c68] shadow-xs flex items-center space-x-1 disabled:opacity-50"
+                        className="px-4 py-1.5 rounded-lg bg-[#01E3E5] hover:bg-[#00C8CB] text-[#060E1E] text-xs font-bold transition-all cursor-pointer border border-[#00C8CB] shadow-xs flex items-center space-x-1 disabled:opacity-50"
                       >
                         {isSavingPhone ? (
                           <>
-                            <Loader2 className="h-3 w-3 animate-spin text-teal-300" />
+                            <Loader2 className="h-3 w-3 animate-spin text-[#060E1E]" />
                             <span>saving...</span>
                           </>
                         ) : (
                           <>
-                            <Check className="h-3 w-3 text-teal-300" />
+                            <Check className="h-3 w-3 text-[#060E1E]" />
                             <span>confirm</span>
                           </>
                         )}
@@ -462,7 +462,7 @@ export function LeadDetailsPage({ leadId, onBack, onNavigateGym }: LeadDetailsPa
                   <span className="text-[11px] font-semibold text-slate-400 uppercase block">Email Address</span>
                   <a
                     href={`mailto:${lead.customerEmail}`}
-                    className="font-medium text-slate-700 hover:text-[#00A389] block mt-0.5"
+                    className="font-medium text-slate-700 hover:text-[#008C8E] block mt-0.5"
                   >
                     {lead.customerEmail}
                   </a>
@@ -474,7 +474,7 @@ export function LeadDetailsPage({ leadId, onBack, onNavigateGym }: LeadDetailsPa
           {/* Associated Gym Card */}
           <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-xs space-y-4">
             <h3 className="text-sm font-bold text-slate-900 flex items-center space-x-2">
-              <Building2 className="h-4 w-4 text-[#00A389]" />
+              <Building2 className="h-4 w-4 text-[#008C8E]" />
               <span>Target Gym Listing</span>
             </h3>
 
@@ -500,7 +500,7 @@ export function LeadDetailsPage({ leadId, onBack, onNavigateGym }: LeadDetailsPa
                 {lead.threeMonthMembershipPrice ? (
                   <div>
                     <span className="text-[10px] uppercase font-bold text-slate-400">3 Months</span>
-                    <p className="text-sm font-black text-teal-700">₹{lead.threeMonthMembershipPrice}</p>
+                    <p className="text-sm font-black text-[#008C8E]">₹{lead.threeMonthMembershipPrice}</p>
                   </div>
                 ) : null}
               </div>

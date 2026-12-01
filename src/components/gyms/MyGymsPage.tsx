@@ -201,7 +201,7 @@ export function MyGymsPage({ onViewDetails, onAddNewGym, onEditGym, onViewGymLea
     if (name.toLowerCase().includes('power')) {
       return { bg: 'bg-[#1C1206]', text: 'text-[#F59E0B]', ring: 'border-amber-500/20' };
     }
-    return { bg: 'bg-[#0A111F]', text: 'text-[#00C49F]', ring: 'border-teal-500/20' };
+    return { bg: 'bg-[#0A111F]', text: 'text-[#01E3E5]', ring: 'border-[#01E3E5]/30' };
   };
 
   const isSubProvider = user?.role === 'sub_provider';
@@ -231,102 +231,131 @@ export function MyGymsPage({ onViewDetails, onAddNewGym, onEditGym, onViewGymLea
   }
 
   return (
-    <div className="space-y-6">
-      {/* 1. TOP STATS & BANNER ROW */}
-      <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-6 shadow-xs flex flex-col xl:flex-row xl:items-center justify-between gap-4 sm:gap-6">
-        {/* Left: Banner Info */}
-        <div className="flex items-center space-x-3.5 sm:space-x-4">
-          <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#00A389] shrink-0">
-            <Building2 className="h-6 w-6 sm:h-7 sm:w-7 stroke-[2]" />
-          </div>
-          <div>
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-              Manage all your gyms in one place
-            </h2>
-            <p className="text-xs text-slate-500 font-medium mt-0.5 sm:mt-1">
-              Add, edit and manage your gym listings.
-            </p>
-          </div>
+    <div className="space-y-5">
+      {/* 1. PAGE HEADER & PRIMARY ACTION BAR (Admin Gyms.tsx Pattern) */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">My Gyms</h1>
+          <p className="text-xs text-slate-500 font-medium mt-0.5">
+            Add, edit, and track pricing benchmarks across your registered gym facilities.
+          </p>
         </div>
 
-        {/* Middle & Right: Stats Row + Add Gym Button */}
-        <div className="flex flex-col sm:flex-row xl:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 justify-between xl:justify-end w-full xl:w-auto">
-          {/* Stat Cards 2x2 on mobile, 4-col on tablet/desktop */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 xl:flex gap-2 sm:gap-3 w-full xl:w-auto">
-            {/* Stat Card 1: Total Gyms */}
-            <div className="bg-emerald-50/50 border border-emerald-100/80 rounded-xl p-2.5 sm:px-4 sm:py-3 flex items-center space-x-2.5 sm:space-x-3 w-full xl:w-auto min-w-0">
-              <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                <Building2 className="h-4 w-4" />
-              </div>
-              <div className="min-w-0">
-                <div className="text-base sm:text-lg font-black text-slate-900 leading-none truncate">
-                  {isLoading ? '-' : totalGyms}
-                </div>
-                <p className="text-[11px] font-bold text-slate-700 mt-1 truncate">Total Gyms</p>
-                <p className="text-[10px] text-slate-400 truncate">Registered</p>
-              </div>
-            </div>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={fetchGyms}
+            className="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 shadow-2xs flex items-center space-x-1.5 cursor-pointer transition-colors"
+            title="Refresh gym list"
+          >
+            <RefreshCw className="h-3.5 w-3.5 text-slate-500" />
+            <span>Refresh</span>
+          </button>
 
-            {/* Stat Card 2: Live */}
-            <div className="bg-teal-50/40 border border-teal-100/80 rounded-xl p-2.5 sm:px-4 sm:py-3 flex items-center space-x-2.5 sm:space-x-3 w-full xl:w-auto min-w-0">
-              <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-teal-100 text-[#00A389] flex items-center justify-center shrink-0">
-                <CheckCircle2 className="h-4 w-4" />
-              </div>
-              <div className="min-w-0">
-                <div className="text-base sm:text-lg font-black text-slate-900 leading-none truncate">
-                  {isLoading ? '-' : liveGyms}
-                </div>
-                <p className="text-[11px] font-bold text-slate-700 mt-1 truncate">Live</p>
-                <p className="text-[10px] text-slate-400 truncate">Published</p>
-              </div>
-            </div>
-
-            {/* Stat Card 3: Pending Approval */}
-            <div className="bg-amber-50/50 border border-amber-200/90 rounded-xl p-2.5 sm:px-4 sm:py-3 flex items-center space-x-2.5 sm:space-x-3 w-full xl:w-auto min-w-0">
-              <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-                <Clock className="h-4 w-4" />
-              </div>
-              <div className="min-w-0">
-                <div className="text-base sm:text-lg font-black text-amber-700 leading-none truncate">
-                  {isLoading ? '-' : pendingGyms}
-                </div>
-                <p className="text-[11px] font-bold text-slate-800 mt-1 truncate">Pending</p>
-                <p className="text-[10px] text-amber-600 font-semibold truncate">Under Review</p>
-              </div>
-            </div>
-
-            {/* Stat Card 4: Draft & Inactive */}
-            <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 sm:px-4 sm:py-3 flex items-center space-x-2.5 sm:space-x-3 w-full xl:w-auto min-w-0">
-              <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-slate-200 text-slate-600 flex items-center justify-center shrink-0">
-                <PauseCircle className="h-4 w-4" />
-              </div>
-              <div className="min-w-0">
-                <div className="text-base sm:text-lg font-black text-slate-900 leading-none truncate">
-                  {isLoading ? '-' : draftGyms + inactiveGyms}
-                </div>
-                <p className="text-[11px] font-bold text-slate-700 mt-1 truncate">Draft</p>
-                <p className="text-[10px] text-slate-400 truncate">Offline</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Add New Gym Button */}
           {canCreateGym ? (
             <button
+              type="button"
               onClick={handleAddGymClick}
-              className="w-full sm:w-auto px-5 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-[#00A389] to-[#00C49F] hover:opacity-95 text-white font-bold text-xs flex items-center justify-center space-x-2 transition-all shadow-md shadow-[#00A389]/20 cursor-pointer active:scale-95 shrink-0"
+              className="px-4 py-2 rounded-xl bg-[#01E3E5] hover:bg-[#00C8CB] text-[#060E1E] font-bold text-xs flex items-center space-x-1.5 transition-colors shadow-xs cursor-pointer"
             >
-              <Plus className="h-4 w-4 stroke-[3]" />
+              <Plus className="h-4 w-4 stroke-[2.5]" />
               <span>Add New Gym</span>
             </button>
           ) : (
             <div
-              className="px-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-400 text-xs font-semibold flex items-center justify-center space-x-1.5"
+              className="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-400 text-xs font-semibold flex items-center space-x-1.5"
               title="Your account does not have permission to add new gyms"
             >
               <span>Creation Restricted</span>
             </div>
           )}
+        </div>
+      </div>
+
+      {/* 2. CLICKABLE KPI METRIC CARDS (Admin 4-Column Row) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Card 1: Total Gyms */}
+        <div
+          onClick={() => setStatusFilter('All')}
+          className={`bg-white rounded-2xl p-5 border shadow-xs flex items-center space-x-4 cursor-pointer transition-all ${
+            statusFilter === 'All'
+              ? 'border-[#060E1E] ring-2 ring-[#060E1E]/10'
+              : 'border-slate-200/80 hover:border-slate-300'
+          }`}
+        >
+          <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700 flex items-center justify-center shrink-0">
+            <Building2 className="w-5 h-5 stroke-[1.75]" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-2xl font-black text-slate-900 leading-none">
+              {isLoading ? '-' : totalGyms}
+            </div>
+            <p className="text-xs font-bold text-slate-700 mt-1">Total Gyms</p>
+            <p className="text-[11px] text-slate-400">All registered facilities</p>
+          </div>
+        </div>
+
+        {/* Card 2: Live Facilities */}
+        <div
+          onClick={() => setStatusFilter('Live')}
+          className={`bg-white rounded-2xl p-5 border shadow-xs flex items-center space-x-4 cursor-pointer transition-all ${
+            statusFilter === 'Live'
+              ? 'border-[#008C8E] ring-2 ring-[#01E3E5]/30'
+              : 'border-slate-200/80 hover:border-slate-300'
+          }`}
+        >
+          <div className="w-12 h-12 rounded-xl bg-[#01E3E5]/12 border border-[#01E3E5]/30 text-[#008C8E] flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-5 h-5 stroke-[1.75]" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-2xl font-black text-slate-900 leading-none">
+              {isLoading ? '-' : liveGyms}
+            </div>
+            <p className="text-xs font-bold text-slate-700 mt-1">Live Gyms</p>
+            <p className="text-[11px] text-slate-400">Published on GymOn</p>
+          </div>
+        </div>
+
+        {/* Card 3: Pending Approval */}
+        <div
+          onClick={() => setStatusFilter('Pending')}
+          className={`bg-white rounded-2xl p-5 border shadow-xs flex items-center space-x-4 cursor-pointer transition-all ${
+            statusFilter === 'Pending'
+              ? 'border-amber-600 ring-2 ring-amber-500/20'
+              : 'border-slate-200/80 hover:border-slate-300'
+          }`}
+        >
+          <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+            <Clock className="w-5 h-5 stroke-[1.75]" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-2xl font-black text-amber-700 leading-none">
+              {isLoading ? '-' : pendingGyms}
+            </div>
+            <p className="text-xs font-bold text-slate-700 mt-1">Pending Review</p>
+            <p className="text-[11px] text-amber-600 font-medium">Awaiting verification</p>
+          </div>
+        </div>
+
+        {/* Card 4: Draft & Offline */}
+        <div
+          onClick={() => setStatusFilter('Draft')}
+          className={`bg-white rounded-2xl p-5 border shadow-xs flex items-center space-x-4 cursor-pointer transition-all ${
+            statusFilter === 'Draft' || statusFilter === 'Inactive'
+              ? 'border-slate-800 ring-2 ring-slate-800/10'
+              : 'border-slate-200/80 hover:border-slate-300'
+          }`}
+        >
+          <div className="w-12 h-12 rounded-xl bg-slate-100 border border-slate-200 text-slate-600 flex items-center justify-center shrink-0">
+            <PauseCircle className="w-5 h-5 stroke-[1.75]" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-2xl font-black text-slate-900 leading-none">
+              {isLoading ? '-' : draftGyms + inactiveGyms}
+            </div>
+            <p className="text-xs font-bold text-slate-700 mt-1">Draft / Offline</p>
+            <p className="text-[11px] text-slate-400">Saved or paused</p>
+          </div>
         </div>
       </div>
 
@@ -338,6 +367,7 @@ export function MyGymsPage({ onViewDetails, onAddNewGym, onEditGym, onViewGymLea
             <span>{successBanner}</span>
           </div>
           <button
+            type="button"
             onClick={() => setSuccessBanner(null)}
             className="text-emerald-700 hover:text-emerald-900 p-1 cursor-pointer font-bold"
           >
@@ -346,82 +376,100 @@ export function MyGymsPage({ onViewDetails, onAddNewGym, onEditGym, onViewGymLea
         </div>
       )}
 
-      {/* 2. SEARCH, FILTER & VIEW CONTROLS */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
-        {/* Left: Search & Status Filter */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 flex-1 max-w-xl">
-          {/* Search Box */}
-          <div className="relative flex-1">
-            <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search gym by name..."
-              className="w-full bg-white border border-slate-200/90 rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#00A389] focus:ring-1 focus:ring-[#00A389] transition-all shadow-2xs"
-            />
+      {/* 3. FILTER & TOOLBAR CARD (Admin Gyms.tsx Pattern) */}
+      <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs space-y-4">
+        {/* Status Filter Tabs */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {(
+              [
+                { id: 'All', label: 'All', count: totalGyms },
+                { id: 'Live', label: 'Live', count: liveGyms },
+                { id: 'Pending', label: 'Pending', count: pendingGyms },
+                { id: 'Draft', label: 'Draft', count: draftGyms },
+                { id: 'Inactive', label: 'Inactive', count: inactiveGyms },
+              ] as const
+            ).map((tab) => {
+              const active = statusFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setStatusFilter(tab.id)}
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center space-x-1.5 ${
+                    active
+                      ? 'bg-[#060E1E] text-white shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  <span
+                    className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono ${
+                      active ? 'bg-slate-800 text-[#01E3E5]' : 'bg-slate-100 text-slate-600'
+                    }`}
+                  >
+                    {tab.count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
-          {/* Status Dropdown */}
-          <div className="relative shrink-0 w-full sm:w-auto">
-            <select
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value as any)}
-              aria-label="Filter gyms by status"
-              className="w-full sm:w-auto appearance-none bg-white border border-slate-200/90 rounded-xl pl-4 pr-9 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#00A389] transition-all shadow-2xs cursor-pointer"
-            >
-              <option value="All">All Status</option>
-              <option value="Live">Live / Approved</option>
-              <option value="Pending">Pending Approval</option>
-              <option value="Draft">Draft</option>
-              <option value="Inactive">Inactive</option>
-            </select>
-            <ChevronDown className="h-3.5 w-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-          </div>
-        </div>
-
-        {/* Right: Sort & Layout Mode */}
-        <div className="flex items-center justify-between md:justify-end gap-2.5 w-full md:w-auto">
-          {/* Sort Dropdown */}
-          <div className="relative flex-1 md:flex-initial">
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as any)}
-              aria-label="Sort gyms"
-              className="w-full md:w-auto appearance-none bg-white border border-slate-200/90 rounded-xl pl-4 pr-9 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#00A389] transition-all shadow-2xs cursor-pointer"
-            >
-              <option value="recently">Sort by: Recently Added</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-              <option value="name">Gym Name (A-Z)</option>
-            </select>
-            <ChevronDown className="h-3.5 w-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-          </div>
-
-          {/* Layout Toggle Buttons */}
-          <div className="flex items-center bg-white border border-slate-200/90 rounded-xl p-1 shadow-2xs shrink-0">
+          {/* Grid / Table Toggle */}
+          <div className="flex items-center bg-slate-100 border border-slate-200/80 rounded-xl p-1 shrink-0">
             <button
+              type="button"
               onClick={() => setViewMode('grid')}
               className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                 viewMode === 'grid'
-                  ? 'bg-[#00A389] text-white shadow-xs'
-                  : 'text-slate-400 hover:text-slate-700'
+                  ? 'bg-[#01E3E5] text-[#060E1E] shadow-xs'
+                  : 'text-slate-500 hover:text-slate-800'
               }`}
               title="Grid View"
             >
               <LayoutGrid className="h-4 w-4" />
             </button>
             <button
+              type="button"
               onClick={() => setViewMode('table')}
               className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                 viewMode === 'table'
-                  ? 'bg-[#00A389] text-white shadow-xs'
-                  : 'text-slate-400 hover:text-slate-700'
+                  ? 'bg-[#01E3E5] text-[#060E1E] shadow-xs'
+                  : 'text-slate-500 hover:text-slate-800'
               }`}
               title="Table View"
             >
               <ListIcon className="h-4 w-4" />
             </button>
+          </div>
+        </div>
+
+        {/* Search & Sort Controls */}
+        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pt-3 border-t border-slate-100">
+          <div className="relative flex-1 max-w-md">
+            <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search gym by name, city, or address..."
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#01E3E5] focus:bg-white transition-all"
+            />
+          </div>
+
+          <div className="relative w-full md:w-56">
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as any)}
+              aria-label="Sort gyms"
+              className="w-full appearance-none bg-slate-50 border border-slate-200 rounded-xl pl-3.5 pr-9 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#01E3E5] focus:bg-white transition-all cursor-pointer"
+            >
+              <option value="recently">Sort: Recently Added</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name">Gym Name (A-Z)</option>
+            </select>
+            <ChevronDown className="h-3.5 w-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
         </div>
       </div>
@@ -443,7 +491,7 @@ export function MyGymsPage({ onViewDetails, onAddNewGym, onEditGym, onViewGymLea
           </div>
           <button
             onClick={fetchGyms}
-            className="px-5 py-2.5 rounded-xl bg-[#00A389] hover:bg-[#00917a] text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-[#01E3E5] hover:bg-[#00C8CB] text-[#060E1E] text-xs font-bold transition-all shadow-sm cursor-pointer"
           >
             Retry Connection
           </button>
@@ -508,7 +556,7 @@ export function MyGymsPage({ onViewDetails, onAddNewGym, onEditGym, onViewGymLea
                     <span
                       className={`absolute top-3.5 right-3.5 px-3 py-1 rounded-full text-[11px] font-bold shadow-md ${
                         isLive
-                          ? 'bg-[#E6F9F2] text-[#00A389] border border-[#00A389]/30'
+                          ? 'bg-[#E6FCFC] text-[#008C8E] border border-[#01E3E5]/40'
                           : isPending
                           ? 'bg-amber-100 text-amber-800 border border-amber-300 animate-pulse'
                           : 'bg-slate-100 text-slate-700 border border-slate-300'
@@ -533,7 +581,7 @@ export function MyGymsPage({ onViewDetails, onAddNewGym, onEditGym, onViewGymLea
                         <div className="min-w-0 flex-1">
                           <button
                             onClick={() => handleViewGym(gym.slug)}
-                            className="text-base font-bold text-slate-900 hover:text-[#00A389] transition-colors text-left line-clamp-1 cursor-pointer block truncate w-full"
+                            className="text-base font-bold text-slate-900 hover:text-[#008C8E] transition-colors text-left line-clamp-1 cursor-pointer block truncate w-full"
                             title={gym.gymName}
                           >
                             {gym.gymName}
@@ -586,10 +634,10 @@ export function MyGymsPage({ onViewDetails, onAddNewGym, onEditGym, onViewGymLea
                           e.stopPropagation();
                           handleViewLeads(gym.slug);
                         }}
-                        className="w-full flex items-center justify-between px-3.5 py-2 rounded-xl bg-[#F0FAF7] hover:bg-[#E6F9F2] text-slate-800 border border-[#00A389]/25 shadow-2xs transition-colors cursor-pointer"
+                        className="w-full flex items-center justify-between px-3.5 py-2 rounded-xl bg-[#01E3E5]/10 hover:bg-[#01E3E5]/20 text-slate-800 border border-[#01E3E5]/35 shadow-2xs transition-colors cursor-pointer"
                         title="Total revenue earned by this gym this month from closed customer leads (Click to view leads)"
                       >
-                        <span className="text-[11px] font-bold text-[#007D69] uppercase tracking-wider whitespace-nowrap">
+                        <span className="text-[11px] font-bold text-[#007678] uppercase tracking-wider whitespace-nowrap">
                           THIS MONTH TOTAL REVENUE
                         </span>
                         <span className="text-xs sm:text-sm font-black text-slate-900 ml-2 whitespace-nowrap">
@@ -603,11 +651,11 @@ export function MyGymsPage({ onViewDetails, onAddNewGym, onEditGym, onViewGymLea
                           e.stopPropagation();
                           handleEditClick(gym, e);
                         }}
-                        className="w-full flex items-center justify-between px-3.5 py-2 rounded-xl bg-[#F0FAF7] hover:bg-[#E6F9F2] text-slate-800 border border-[#00A389]/25 shadow-2xs transition-colors cursor-pointer"
+                        className="w-full flex items-center justify-between px-3.5 py-2 rounded-xl bg-[#01E3E5]/10 hover:bg-[#01E3E5]/20 text-slate-800 border border-[#01E3E5]/35 shadow-2xs transition-colors cursor-pointer"
                         title="Suggested average price based on nearest 3 km gyms (Click to update pricing in Edit)"
                       >
-                        <div className="flex items-center space-x-1.5 text-xs font-bold text-[#007D69] whitespace-nowrap">
-                          <Sparkles className="h-3.5 w-3.5 text-[#00A389] shrink-0" />
+                        <div className="flex items-center space-x-1.5 text-xs font-bold text-[#007678] whitespace-nowrap">
+                          <Sparkles className="h-3.5 w-3.5 text-[#008C8E] shrink-0" />
                           <span>Suggested price:</span>
                         </div>
                         <span className="text-xs sm:text-sm font-black text-slate-900 ml-2 whitespace-nowrap">
@@ -622,7 +670,7 @@ export function MyGymsPage({ onViewDetails, onAddNewGym, onEditGym, onViewGymLea
                 <div className="px-5 py-3.5 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-600">
                   <button
                     onClick={(e) => handleEditClick(gym, e)}
-                    className="flex items-center space-x-1.5 hover:text-[#00A389] transition-colors cursor-pointer"
+                    className="flex items-center space-x-1.5 hover:text-[#008C8E] transition-colors cursor-pointer"
                   >
                     <Pencil className="h-3.5 w-3.5 text-slate-400" />
                     <span>Edit</span>
@@ -630,7 +678,7 @@ export function MyGymsPage({ onViewDetails, onAddNewGym, onEditGym, onViewGymLea
 
                   <button
                     onClick={() => handleViewGym(gym.slug)}
-                    className="flex items-center space-x-1.5 hover:text-[#00A389] transition-colors cursor-pointer"
+                    className="flex items-center space-x-1.5 hover:text-[#008C8E] transition-colors cursor-pointer"
                   >
                     <Eye className="h-3.5 w-3.5 text-slate-400" />
                     <span>Preview</span>
@@ -641,18 +689,18 @@ export function MyGymsPage({ onViewDetails, onAddNewGym, onEditGym, onViewGymLea
                       e.stopPropagation();
                       handleViewLeads(gym.slug);
                     }}
-                    className="flex items-center space-x-1 hover:text-[#00A389] transition-colors cursor-pointer"
+                    className="flex items-center space-x-1 hover:text-[#008C8E] transition-colors cursor-pointer"
                   >
                     <Users className="h-3.5 w-3.5 text-slate-400 mr-0.5" />
                     <span>Leads</span>
-                    <span className="h-4 min-w-[16px] px-1 rounded-full bg-[#00A389] text-white text-[9px] font-bold flex items-center justify-center">
+                    <span className="h-4 min-w-[16px] px-1 rounded-full bg-[#01E3E5] text-[#060E1E] text-[9px] font-bold flex items-center justify-center">
                       {gym.leadsCount ?? 0}
                     </span>
                   </button>
 
                   <button
                     onClick={() => handleViewGym(gym.slug)}
-                    className="p-1 hover:text-[#00A389] text-slate-400 transition-colors cursor-pointer"
+                    className="p-1 hover:text-[#008C8E] text-slate-400 transition-colors cursor-pointer"
                     title="Details"
                   >
                     <MoreVertical className="h-3.5 w-3.5" />
@@ -667,7 +715,7 @@ export function MyGymsPage({ onViewDetails, onAddNewGym, onEditGym, onViewGymLea
         <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#F8FAFC] border-b border-slate-200/80 text-slate-500 font-semibold uppercase tracking-wider text-[10px]">
+              <thead className="bg-slate-50/70 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                 <tr>
                   <th className="px-3.5 sm:px-6 py-3 sm:py-4">Gym Name</th>
                   <th className="px-3.5 sm:px-6 py-3 sm:py-4">Location</th>
@@ -703,7 +751,7 @@ export function MyGymsPage({ onViewDetails, onAddNewGym, onEditGym, onViewGymLea
                             {initials}
                           </div>
                           <div>
-                            <span className="font-bold text-slate-900 group-hover:text-[#00A389] transition-colors">
+                            <span className="font-bold text-slate-900 group-hover:text-[#008C8E] transition-colors">
                               {gym.gymName}
                             </span>
                           </div>
@@ -722,7 +770,7 @@ export function MyGymsPage({ onViewDetails, onAddNewGym, onEditGym, onViewGymLea
 
                       {/* Suggested Price */}
                       <td className="px-3.5 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
-                        <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-lg bg-teal-50 border border-teal-200/70 text-[#00A389] font-bold text-xs">
+                        <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-lg bg-[#01E3E5]/10 border border-[#01E3E5]/30 text-[#008C8E] font-bold text-xs">
                           <Sparkles className="h-3 w-3" />
                           <span>₹{suggestedPrice}</span>
                         </span>
@@ -740,7 +788,7 @@ export function MyGymsPage({ onViewDetails, onAddNewGym, onEditGym, onViewGymLea
                         <span
                           className={`inline-block px-3 py-1 rounded-full text-[11px] font-bold ${
                             isLive
-                              ? 'bg-[#E6F9F2] text-[#00A389]'
+                              ? 'bg-[#01E3E5]/15 text-[#008C8E]'
                               : isPending
                               ? 'bg-amber-100 text-amber-800 border border-amber-300 animate-pulse'
                               : 'bg-[#FEF6E7] text-[#D97706]'
@@ -763,24 +811,24 @@ export function MyGymsPage({ onViewDetails, onAddNewGym, onEditGym, onViewGymLea
                         >
                           <button
                             onClick={() => handleViewGym(gym.slug)}
-                            className="hover:text-[#00A389] transition-colors p-1 cursor-pointer"
+                            className="hover:text-[#008C8E] transition-colors p-1 cursor-pointer"
                             title="Preview Gym Details"
                           >
                             <Eye className="h-4 w-4" />
                           </button>
                           <button
                             onClick={() => handleViewLeads(gym.slug)}
-                            className="hover:text-[#00A389] transition-colors p-1 cursor-pointer flex items-center space-x-1"
+                            className="hover:text-[#008C8E] transition-colors p-1 cursor-pointer flex items-center space-x-1"
                             title="View Leads"
                           >
                             <Users className="h-4 w-4" />
-                            <span className="h-4 min-w-[16px] px-1 rounded-full bg-[#00A389] text-white text-[9px] font-bold flex items-center justify-center">
+                            <span className="h-4 min-w-[16px] px-1 rounded-full bg-[#01E3E5] text-[#060E1E] text-[9px] font-bold flex items-center justify-center">
                               {gym.leadsCount ?? 0}
                             </span>
                           </button>
                           <button
                             onClick={(e) => handleEditClick(gym, e)}
-                            className="hover:text-[#00A389] transition-colors p-1 cursor-pointer"
+                            className="hover:text-[#008C8E] transition-colors p-1 cursor-pointer"
                             title="Edit Gym"
                           >
                             <Pencil className="h-4 w-4" />
@@ -804,14 +852,14 @@ export function MyGymsPage({ onViewDetails, onAddNewGym, onEditGym, onViewGymLea
           {/* Table Footer */}
           <div className="px-6 py-3.5 bg-[#F8FAFC] border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-500 font-medium">
             <div className="flex items-center space-x-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-[#00A389]" />
+              <Sparkles className="h-3.5 w-3.5 text-[#008C8E]" />
               <span>
                 Showing {filteredGyms.length} of {gyms.length} gyms
               </span>
             </div>
             <button
               onClick={fetchGyms}
-              className="flex items-center space-x-1 text-slate-600 hover:text-[#00A389] transition-colors"
+              className="flex items-center space-x-1 text-slate-600 hover:text-[#008C8E] transition-colors"
             >
               <RefreshCw className="h-3 w-3" />
               <span>Refresh list</span>

@@ -51,10 +51,10 @@ export function LoginPage({ onSuccess }: LoginPageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#060E1E] text-white font-sans antialiased flex flex-col justify-between p-4 sm:p-6 lg:p-8 relative overflow-hidden selection:bg-[#00C49F] selection:text-white">
+    <div className="min-h-screen bg-[#060E1E] text-white font-sans antialiased flex flex-col justify-between p-4 sm:p-6 lg:p-8 relative overflow-hidden selection:bg-[#01E3E5] selection:text-[#060E1E]">
       {/* Ambient background glows */}
-      <div className="absolute -top-40 -left-40 w-96 h-96 bg-[#00C49F]/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-[#00A389]/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -top-40 -left-40 w-96 h-96 bg-[#01E3E5]/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-[#01E3E5]/15 rounded-full blur-3xl pointer-events-none" />
 
       {/* Top Header Logo */}
       <header className="max-w-7xl w-full mx-auto flex items-center justify-between z-10">
@@ -64,7 +64,7 @@ export function LoginPage({ onSuccess }: LoginPageProps) {
           Need partner assistance?{" "}
           <a
             href="mailto:support@gymon.com"
-            className="text-[#00D7DE] hover:underline cursor-pointer"
+            className="text-[#01E3E5] hover:underline cursor-pointer"
           >
             Partner Support
           </a>
@@ -88,14 +88,14 @@ export function LoginPage({ onSuccess }: LoginPageProps) {
           {/* Quick Demo Credentials Banner */}
           <div className="mb-5 p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between text-xs">
             <div className="flex items-center space-x-2 text-slate-300">
-              <Sparkles className="h-4 w-4 text-[#00C49F] shrink-0" />
+              <Sparkles className="h-4 w-4 text-[#01E3E5] shrink-0" />
               <span>Demo Logins:</span>
             </div>
             <div className="flex items-center space-x-1.5">
               <button
                 type="button"
                 onClick={() => handleQuickFill("alex.morgan@fitlife.com", "Password123!")}
-                className="text-[#00C49F] hover:text-[#00e0b7] font-semibold text-xs px-2.5 py-1 rounded-lg bg-[#00C49F]/10 hover:bg-[#00C49F]/20 transition-colors"
+                className="text-[#01E3E5] hover:text-[#4ef2f4] font-semibold text-xs px-2.5 py-1 rounded-lg bg-[#01E3E5]/10 hover:bg-[#01E3E5]/20 transition-colors"
                 title="Primary Provider Login"
               >
                 Provider
@@ -139,7 +139,7 @@ export function LoginPage({ onSuccess }: LoginPageProps) {
                   placeholder="alex.morgan@fitlife.com"
                   autoComplete="email"
                   disabled={isLoading}
-                  className="w-full bg-[#060E1E] border border-slate-700/80 rounded-xl pl-10 pr-4 py-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00C49F] focus:ring-1 focus:ring-[#00C49F] transition-colors disabled:opacity-50"
+                  className="w-full bg-[#060E1E] border border-slate-700/80 rounded-xl pl-10 pr-4 py-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#01E3E5] focus:ring-1 focus:ring-[#01E3E5] transition-colors disabled:opacity-50"
                 />
               </div>
             </div>
@@ -156,7 +156,7 @@ export function LoginPage({ onSuccess }: LoginPageProps) {
                     e.preventDefault();
                     alert("Please contact GYMON Admin or Support to reset your provider credentials.");
                   }}
-                  className="text-[11px] font-medium text-[#00C49F] hover:underline cursor-pointer"
+                  className="text-[11px] font-medium text-[#01E3E5] hover:underline cursor-pointer"
                 >
                   Forgot Password?
                 </a>
@@ -171,7 +171,7 @@ export function LoginPage({ onSuccess }: LoginPageProps) {
                   placeholder="Enter your password"
                   autoComplete="current-password"
                   disabled={isLoading}
-                  className="w-full bg-[#060E1E] border border-slate-700/80 rounded-xl pl-10 pr-10 py-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00C49F] focus:ring-1 focus:ring-[#00C49F] transition-colors disabled:opacity-50"
+                  className="w-full bg-[#060E1E] border border-slate-700/80 rounded-xl pl-10 pr-10 py-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#01E3E5] focus:ring-1 focus:ring-[#01E3E5] transition-colors disabled:opacity-50"
                 />
                 <button
                   type="button"
@@ -192,7 +192,7 @@ export function LoginPage({ onSuccess }: LoginPageProps) {
                 id="rememberMe"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="rounded bg-slate-900 border-slate-700 text-[#00A389] focus:ring-[#00C49F] cursor-pointer"
+                className="rounded bg-slate-900 border-slate-700 text-[#01E3E5] accent-[#01E3E5] focus:ring-[#01E3E5] cursor-pointer"
               />
               <label
                 htmlFor="rememberMe"
@@ -206,11 +206,11 @@ export function LoginPage({ onSuccess }: LoginPageProps) {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full mt-2 py-3 rounded-xl bg-gradient-to-r from-[#00A389] to-[#00C49F] hover:from-[#00917a] hover:to-[#00b290] text-white font-bold text-xs transition-all shadow-lg shadow-[#00C49F]/20 flex items-center justify-center space-x-2 cursor-pointer active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed"
+              className="w-full mt-2 py-3 rounded-xl bg-[#01E3E5] hover:bg-[#00C8CB] text-[#060E1E] font-bold text-xs transition-all shadow-lg shadow-[#01E3E5]/25 flex items-center justify-center space-x-2 cursor-pointer active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed"
             >
               {isLoading ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin text-white" />
+                  <Loader2 className="h-4 w-4 animate-spin text-[#060E1E]" />
                   <span>Signing In...</span>
                 </>
               ) : (

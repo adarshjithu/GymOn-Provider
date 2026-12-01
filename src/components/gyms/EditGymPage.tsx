@@ -18,6 +18,7 @@ import {
   ShieldCheck,
   Upload,
   FileText,
+  X,
 } from 'lucide-react';
 import type { IOpeningHour, UpdateGymPayload } from '../../types';
 import { gymService } from '../../api/gymService';
@@ -79,6 +80,7 @@ export function EditGymPage() {
   const [dayPassPrice, setDayPassPrice] = useState<string>('0');
   const [monthlyPrice, setMonthlyPrice] = useState<string>('');
   const [threeMonthPrice, setThreeMonthPrice] = useState<string>('');
+  const [changeReason, setChangeReason] = useState<string>('');
   const [latitude, setLatitude] = useState<string>('');
   const [longitude, setLongitude] = useState<string>('');
   const [platformGyms, setPlatformGyms] = useState<any[]>([]);
@@ -103,6 +105,7 @@ export function EditGymPage() {
     setThreeMonthPrice(String(avgPrices.threeMonth));
   };
   const [description, setDescription] = useState<string>('');
+  const [gymRules, setGymRules] = useState<string>('');
   const [facilities, setFacilities] = useState<string[]>([]);
   const [openingHours, setOpeningHours] = useState<IOpeningHour[]>([]);
 
@@ -172,6 +175,7 @@ export function EditGymPage() {
         setLatitude(gym.gpsLocation?.latitude ? String(gym.gpsLocation.latitude) : '');
         setLongitude(gym.gpsLocation?.longitude ? String(gym.gpsLocation.longitude) : '');
         setDescription(gym.description || '');
+        setGymRules(gym.gymRules || '');
         setFacilities(gym.facilities || []);
 
         if (gym.openingHours && gym.openingHours.length > 0) {
@@ -239,6 +243,7 @@ export function EditGymPage() {
       status,
       dayPassPrice: parseFloat(dayPassPrice) || 0,
       description: description.trim(),
+      gymRules: gymRules.trim(),
       facilities,
       openingHours,
     };
@@ -248,6 +253,9 @@ export function EditGymPage() {
     }
     if (threeMonthPrice.trim()) {
       payload.threeMonthMembershipPrice = parseFloat(threeMonthPrice) || 0;
+    }
+    if (changeReason.trim()) {
+      payload.changeReason = changeReason.trim();
     }
 
     if (latitude.trim() && longitude.trim()) {
@@ -366,7 +374,7 @@ export function EditGymPage() {
         <p className="text-xs text-slate-500 max-w-sm mx-auto">{fetchError}</p>
         <button
           onClick={() => navigate('/gyms')}
-          className="px-4 py-2 bg-[#00A389] text-white text-xs font-bold rounded-xl cursor-pointer"
+          className="px-4 py-2 bg-[#01E3E5] hover:bg-[#00C8CB] text-[#060E1E] text-xs font-bold rounded-xl cursor-pointer transition-colors"
         >
           Return to My Gyms
         </button>
@@ -388,16 +396,12 @@ export function EditGymPage() {
             <ArrowLeft className="h-4 w-4" />
           </button>
           <div className="min-w-0">
-            <div className="flex items-center space-x-2 text-[10px] sm:text-[11px] font-semibold text-slate-400 uppercase tracking-wider truncate">
-              <span>My Gyms</span>
-              <span>/</span>
-              <span className="text-slate-600 truncate max-w-[140px] sm:max-w-[200px]">{gymName}</span>
-              <span>/</span>
-              <span className="text-[#00A389]">Edit</span>
-            </div>
-            <h1 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight truncate">
+            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight truncate">
               Edit Gym Profile
             </h1>
+            <p className="text-xs text-slate-500 font-medium mt-0.5 truncate">
+              {gymName}
+            </p>
           </div>
         </div>
 
@@ -423,7 +427,7 @@ export function EditGymPage() {
         {/* Card Header Bar */}
         <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 bg-gradient-to-r from-white via-white to-slate-50/60">
           <div className="flex items-center space-x-3.5">
-            <div className="h-10 w-10 rounded-xl bg-teal-50 border border-teal-100 text-[#00A389] flex items-center justify-center shrink-0">
+            <div className="h-10 w-10 rounded-xl bg-[#01E3E5]/10 border border-[#01E3E5]/25 text-[#008C8E] flex items-center justify-center shrink-0">
               <Building2 className="h-5 w-5" />
             </div>
             <div>
@@ -495,7 +499,7 @@ export function EditGymPage() {
                   value={gymName}
                   onChange={(e) => setGymName(e.target.value)}
                   placeholder="e.g. Iron Fitness Center"
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A389]/20 focus:border-[#00A389] transition-all"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#01E3E5]/25 focus:border-[#01E3E5] transition-all"
                 />
               </div>
 
@@ -509,7 +513,7 @@ export function EditGymPage() {
                   value={phoneNumber}
                   onChange={(e) => setPhoneNumber(e.target.value)}
                   placeholder="e.g. +91 98765 43210"
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A389]/20 focus:border-[#00A389] transition-all"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#01E3E5]/25 focus:border-[#01E3E5] transition-all"
                 />
               </div>
 
@@ -523,7 +527,7 @@ export function EditGymPage() {
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   placeholder="e.g. Bangalore"
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A389]/20 focus:border-[#00A389] transition-all"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#01E3E5]/25 focus:border-[#01E3E5] transition-all"
                 />
               </div>
 
@@ -537,10 +541,11 @@ export function EditGymPage() {
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="e.g. 4th Floor, Platinum Plaza, 100 Ft Road, Indiranagar"
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A389]/20 focus:border-[#00A389] transition-all"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#01E3E5]/25 focus:border-[#01E3E5] transition-all"
                 />
               </div>
             </div>
+
           </div>
 
           {/* Sub-section B: Pricing & Membership Tiers */}
@@ -552,16 +557,16 @@ export function EditGymPage() {
               </h3>
               {avgPrices && (
                 <div className="flex items-center space-x-2">
-                  <span className="text-[11px] text-teal-800 font-semibold hidden sm:inline bg-teal-50 px-2.5 py-0.5 rounded-lg border border-teal-200">
+                  <span className="text-[11px] text-[#007678] font-semibold hidden sm:inline bg-[#01E3E5]/10 px-2.5 py-0.5 rounded-lg border border-[#01E3E5]/30">
                     {avgPrices.label}
                   </span>
                   <button
                     type="button"
                     onClick={handleApplyAllAverages}
-                    className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100/80 border border-teal-200 text-[#00A389] text-[10px] font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
+                    className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-[#01E3E5]/10 hover:bg-[#01E3E5]/20 border border-[#01E3E5]/35 text-[#008C8E] text-[10px] font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
                     title="Apply average prices for all plans"
                   >
-                    <Sparkles className="h-3 w-3 text-[#00A389]" />
+                    <Sparkles className="h-3 w-3 text-[#008C8E]" />
                     <span>Apply All Averages</span>
                   </button>
                 </div>
@@ -569,7 +574,40 @@ export function EditGymPage() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {/* Day Pass */}
+              {/* 1. 1 Month */}
+              <div className="p-4 rounded-xl border border-slate-200/90 bg-slate-50/50 space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-slate-800">1 Month Membership</span>
+                  <span className="text-[10px] font-semibold text-slate-400">Optional</span>
+                </div>
+                <div className="relative">
+                  <span className="absolute left-3 top-2.5 text-xs font-bold text-slate-400">₹</span>
+                  <input
+                    type="number"
+                    min="0"
+                    step="1"
+                    value={monthlyPrice}
+                    onChange={(e) => setMonthlyPrice(e.target.value)}
+                    placeholder="1500"
+                    className="w-full pl-7 pr-3 py-2 bg-white border border-slate-200 rounded-lg text-xs font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#01E3E5]/25 focus:border-[#01E3E5]"
+                  />
+                </div>
+                <div className="flex items-center justify-between pt-0.5">
+                  <p className="text-[10px] text-slate-400 font-medium">Monthly subscription</p>
+                  {avgPrices && (
+                    <button
+                      type="button"
+                      onClick={() => setMonthlyPrice(String(avgPrices.monthly))}
+                      className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#01E3E5]/10 hover:bg-[#01E3E5]/20 text-[#008C8E] border border-[#01E3E5]/30 cursor-pointer"
+                    >
+                      <Sparkles className="h-2.5 w-2.5" />
+                      <span>Suggest: ₹{avgPrices.monthly}</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* 2. Day Pass */}
               <div className="p-4 rounded-xl border border-slate-200/90 bg-slate-50/50 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-800">Day Pass Price</span>
@@ -587,7 +625,7 @@ export function EditGymPage() {
                     value={dayPassPrice}
                     onChange={(e) => setDayPassPrice(e.target.value)}
                     placeholder="150"
-                    className="w-full pl-7 pr-3 py-2 bg-white border border-slate-200 rounded-lg text-xs font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#00A389]/20 focus:border-[#00A389]"
+                    className="w-full pl-7 pr-3 py-2 bg-white border border-slate-200 rounded-lg text-xs font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#01E3E5]/25 focus:border-[#01E3E5]"
                   />
                 </div>
                 <div className="flex items-center justify-between pt-0.5">
@@ -596,7 +634,7 @@ export function EditGymPage() {
                     <button
                       type="button"
                       onClick={() => setDayPassPrice(String(avgPrices.dayPass))}
-                      className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-teal-50 hover:bg-teal-100 text-[#00A389] border border-teal-200 cursor-pointer"
+                      className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#01E3E5]/10 hover:bg-[#01E3E5]/20 text-[#008C8E] border border-[#01E3E5]/30 cursor-pointer"
                     >
                       <Sparkles className="h-2.5 w-2.5" />
                       <span>Suggest: ₹{avgPrices.dayPass}</span>
@@ -605,40 +643,7 @@ export function EditGymPage() {
                 </div>
               </div>
 
-              {/* 1 Month */}
-              <div className="p-4 rounded-xl border border-slate-200/90 bg-slate-50/50 space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-800">1 Month Membership</span>
-                  <span className="text-[10px] font-semibold text-slate-400">Optional</span>
-                </div>
-                <div className="relative">
-                  <span className="absolute left-3 top-2.5 text-xs font-bold text-slate-400">₹</span>
-                  <input
-                    type="number"
-                    min="0"
-                    step="1"
-                    value={monthlyPrice}
-                    onChange={(e) => setMonthlyPrice(e.target.value)}
-                    placeholder="1500"
-                    className="w-full pl-7 pr-3 py-2 bg-white border border-slate-200 rounded-lg text-xs font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#00A389]/20 focus:border-[#00A389]"
-                  />
-                </div>
-                <div className="flex items-center justify-between pt-0.5">
-                  <p className="text-[10px] text-slate-400 font-medium">Monthly subscription</p>
-                  {avgPrices && (
-                    <button
-                      type="button"
-                      onClick={() => setMonthlyPrice(String(avgPrices.monthly))}
-                      className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-teal-50 hover:bg-teal-100 text-[#00A389] border border-teal-200 cursor-pointer"
-                    >
-                      <Sparkles className="h-2.5 w-2.5" />
-                      <span>Suggest: ₹{avgPrices.monthly}</span>
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              {/* 3 Months */}
+              {/* 3. 3 Months */}
               <div className="p-4 rounded-xl border border-slate-200/90 bg-slate-50/50 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-800">3 Months Membership</span>
@@ -653,7 +658,7 @@ export function EditGymPage() {
                     value={threeMonthPrice}
                     onChange={(e) => setThreeMonthPrice(e.target.value)}
                     placeholder="3800"
-                    className="w-full pl-7 pr-3 py-2 bg-white border border-slate-200 rounded-lg text-xs font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#00A389]/20 focus:border-[#00A389]"
+                    className="w-full pl-7 pr-3 py-2 bg-white border border-slate-200 rounded-lg text-xs font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#01E3E5]/25 focus:border-[#01E3E5]"
                   />
                 </div>
                 <div className="flex items-center justify-between pt-0.5">
@@ -662,7 +667,7 @@ export function EditGymPage() {
                     <button
                       type="button"
                       onClick={() => setThreeMonthPrice(String(avgPrices.threeMonth))}
-                      className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-teal-50 hover:bg-teal-100 text-[#00A389] border border-teal-200 cursor-pointer"
+                      className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#01E3E5]/10 hover:bg-[#01E3E5]/20 text-[#008C8E] border border-[#01E3E5]/30 cursor-pointer"
                     >
                       <Sparkles className="h-2.5 w-2.5" />
                       <span>Suggest: ₹{avgPrices.threeMonth}</span>
@@ -671,12 +676,35 @@ export function EditGymPage() {
                 </div>
               </div>
             </div>
+
+            {/* Price change audit & notice */}
+            <div className="p-3.5 bg-slate-50 border border-slate-200/80 rounded-xl space-y-2 mt-3">
+              <div className="flex items-center space-x-2 text-slate-700 text-xs font-bold">
+                <ShieldCheck className="h-4 w-4 text-[#008C8E]" />
+                <span>Price Revision & Date-Tracking Notice</span>
+              </div>
+              <p className="text-[11px] text-slate-500 leading-relaxed">
+                Updating your pricing will automatically archive your previous rates with today&apos;s date and activate the new rates from today onwards. Past leads and historical revenue analysis will preserve their original prices.
+              </p>
+              <div>
+                <label className="text-[11px] font-bold text-slate-700 block mb-1">
+                  Reason for Price Revision (Optional)
+                </label>
+                <input
+                  type="text"
+                  value={changeReason}
+                  onChange={(e) => setChangeReason(e.target.value)}
+                  placeholder="e.g. Annual inflation revision, Summer promotional tariff"
+                  className="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#01E3E5]/25 focus:border-[#01E3E5]"
+                />
+              </div>
+            </div>
           </div>
 
           {/* Sub-section C: About / Description */}
           <div className="pt-2 border-t border-slate-100 space-y-1.5">
             <label className="block text-xs font-bold text-slate-900 flex items-center space-x-1.5">
-              <FileText className="h-4 w-4 text-[#00A389]" />
+              <FileText className="h-4 w-4 text-[#008C8E]" />
               <span>Gym Description & About Us</span>
             </label>
             <textarea
@@ -684,7 +712,21 @@ export function EditGymPage() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Highlight equipment brands, qualified trainers, special workout zones, changing rooms, and member community..."
-              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A389]/20 focus:border-[#00A389] leading-relaxed transition-all resize-y"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#01E3E5]/25 focus:border-[#01E3E5] leading-relaxed transition-all resize-y"
+            />
+          </div>
+
+          {/* Sub-section C2: Gym Rules */}
+          <div className="pt-2 border-t border-slate-100 space-y-1.5">
+            <label className="block text-xs font-bold text-slate-900">
+              Gym Rules
+            </label>
+            <textarea
+              rows={3}
+              value={gymRules}
+              onChange={(e) => setGymRules(e.target.value)}
+              placeholder="e.g. Carry clean indoor shoes, wipe down equipment after use, bring a workout towel..."
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#01E3E5]/25 focus:border-[#01E3E5] leading-relaxed transition-all resize-y"
             />
           </div>
 
@@ -709,12 +751,12 @@ export function EditGymPage() {
                     onClick={() => toggleFacility(fac)}
                     className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center space-x-1.5 cursor-pointer ${
                       isSelected
-                        ? 'bg-[#00A389] text-white shadow-xs'
+                        ? 'bg-[#01E3E5] text-[#060E1E] font-bold shadow-xs'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-800'
                     }`}
                   >
                     {isSelected ? (
-                      <Check className="h-3.5 w-3.5 stroke-[3] text-white" />
+                      <Check className="h-3.5 w-3.5 stroke-[3] text-[#060E1E]" />
                     ) : (
                       <span className="h-1.5 w-1.5 rounded-full bg-slate-300" />
                     )}
@@ -722,6 +764,27 @@ export function EditGymPage() {
                   </button>
                 );
               })}
+
+              {/* Custom facilities */}
+              {facilities
+                .filter((f) => !POPULAR_FACILITIES.includes(f))
+                .map((fac) => (
+                  <span
+                    key={fac}
+                    className="px-3 py-2 rounded-xl text-xs font-bold flex items-center space-x-1.5 bg-[#01E3E5] text-[#060E1E] shadow-xs animate-in fade-in"
+                  >
+                    <Check className="h-3.5 w-3.5 stroke-[3] text-[#060E1E]" />
+                    <span>{fac}</span>
+                    <button
+                      type="button"
+                      onClick={() => toggleFacility(fac)}
+                      className="ml-1 hover:bg-black/15 rounded-full p-0.5 transition-colors cursor-pointer"
+                      title={`Remove ${fac}`}
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </span>
+                ))}
             </div>
           </div>
 
@@ -780,10 +843,10 @@ export function EditGymPage() {
           <button
             type="submit"
             disabled={isSavingDetails || !canEditGym}
-            className="w-full sm:w-auto px-6 py-2.5 bg-[#00A389] hover:bg-[#00917a] text-white text-xs font-bold rounded-xl shadow-sm transition-all flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full sm:w-auto px-6 py-2.5 bg-[#01E3E5] hover:bg-[#00C8CB] text-[#060E1E] text-xs font-bold rounded-xl shadow-sm transition-all flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isSavingDetails ? (
-              <Loader2 className="h-4 w-4 animate-spin text-white" />
+              <Loader2 className="h-4 w-4 animate-spin text-[#060E1E]" />
             ) : (
               <Save className="h-4 w-4" />
             )}
@@ -799,7 +862,7 @@ export function EditGymPage() {
         {/* Card Header Bar */}
         <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 bg-gradient-to-r from-white via-white to-slate-50/60">
           <div className="flex items-center space-x-3.5">
-            <div className="h-10 w-10 rounded-xl bg-teal-50 border border-teal-100 text-[#00A389] flex items-center justify-center shrink-0">
+            <div className="h-10 w-10 rounded-xl bg-[#01E3E5]/10 border border-[#01E3E5]/25 text-[#008C8E] flex items-center justify-center shrink-0">
               <ImageIcon className="h-5 w-5" />
             </div>
             <div>
@@ -823,7 +886,7 @@ export function EditGymPage() {
         {/* Card Body */}
         <div className="p-4 sm:p-6 lg:p-8 space-y-5 sm:space-y-6">
           {/* Direct S3 Upload Dropzone / Button */}
-          <div className="p-6 border-2 border-dashed border-teal-200 rounded-2xl bg-teal-50/30 hover:bg-teal-50/60 transition-colors flex flex-col items-center justify-center text-center space-y-3">
+          <div className="p-6 border-2 border-dashed border-[#01E3E5]/50 rounded-2xl bg-[#01E3E5]/5 hover:bg-[#01E3E5]/10 transition-colors flex flex-col items-center justify-center text-center space-y-3">
             <input
               ref={fileInputRef}
               type="file"
@@ -833,9 +896,9 @@ export function EditGymPage() {
               className="hidden"
               id="s3-gym-upload-edit"
             />
-            <div className="h-12 w-12 rounded-2xl bg-[#00A389]/10 text-[#00A389] flex items-center justify-center">
+            <div className="h-12 w-12 rounded-2xl bg-[#01E3E5]/15 text-[#008C8E] flex items-center justify-center">
               {isUploadingFiles ? (
-                <Loader2 className="h-6 w-6 animate-spin text-[#00A389]" />
+                <Loader2 className="h-6 w-6 animate-spin text-[#008C8E]" />
               ) : (
                 <Upload className="h-6 w-6" />
               )}
@@ -851,7 +914,7 @@ export function EditGymPage() {
 
             <label
               htmlFor="s3-gym-upload-edit"
-              className={`px-5 py-2.5 bg-[#00A389] hover:bg-[#00917a] text-white text-xs font-bold rounded-xl transition-all shadow-xs flex items-center space-x-2 cursor-pointer ${
+              className={`px-5 py-2.5 bg-[#01E3E5] hover:bg-[#00C8CB] text-[#060E1E] text-xs font-bold rounded-xl transition-all shadow-xs flex items-center space-x-2 cursor-pointer ${
                 isUploadingFiles ? 'opacity-50 pointer-events-none' : ''
               }`}
             >
@@ -875,7 +938,7 @@ export function EditGymPage() {
                   }
                 }}
                 placeholder="Paste direct image URL (e.g. https://images.unsplash.com/...)"
-                className="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A389]/20 focus:border-[#00A389]"
+                className="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#01E3E5]/25 focus:border-[#01E3E5]"
               />
               <button
                 type="button"
@@ -935,7 +998,7 @@ export function EditGymPage() {
                       key={idx}
                       className={`group relative rounded-2xl overflow-hidden border bg-slate-900 aspect-video flex flex-col justify-between transition-all ${
                         isCover
-                          ? 'border-[#00A389] ring-2 ring-[#00A389]/30 shadow-md'
+                          ? 'border-[#01E3E5] ring-2 ring-[#01E3E5]/30 shadow-md'
                           : 'border-slate-200 hover:shadow-md'
                       }`}
                     >
@@ -948,8 +1011,8 @@ export function EditGymPage() {
                       {/* Cover Badge / Make Cover */}
                       <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between">
                         {isCover ? (
-                          <span className="px-2.5 py-1 rounded-full bg-[#00A389] text-white text-[10px] font-bold flex items-center space-x-1 shadow-md">
-                            <Star className="h-3 w-3 fill-white" />
+                          <span className="px-2.5 py-1 rounded-full bg-[#01E3E5] text-[#060E1E] text-[10px] font-bold flex items-center space-x-1 shadow-md">
+                            <Star className="h-3 w-3 fill-[#060E1E]" />
                             <span>Cover</span>
                           </span>
                         ) : (
@@ -1008,10 +1071,10 @@ export function EditGymPage() {
             type="button"
             onClick={handleSavePhotos}
             disabled={isSavingPhotos || isUploadingFiles || !canEditGym}
-            className="w-full sm:w-auto px-6 py-2.5 bg-[#00A389] hover:bg-[#00917a] text-white text-xs font-bold rounded-xl shadow-sm transition-all flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full sm:w-auto px-6 py-2.5 bg-[#01E3E5] hover:bg-[#00C8CB] text-[#060E1E] text-xs font-bold rounded-xl shadow-sm transition-all flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isSavingPhotos ? (
-              <Loader2 className="h-4 w-4 animate-spin text-white" />
+              <Loader2 className="h-4 w-4 animate-spin text-[#060E1E]" />
             ) : (
               <Save className="h-4 w-4" />
             )}

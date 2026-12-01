@@ -213,6 +213,7 @@ function normalizeGym(raw: any): GymItem {
     monthlyMembershipPrice: raw.monthlyMembershipPrice || 0,
     threeMonthMembershipPrice: raw.threeMonthMembershipPrice || 0,
     description: raw.description,
+    gymRules: raw.gymRules || '',
     photos: Array.isArray(raw.photos) && raw.photos.length > 0 ? raw.photos : [],
     facilities: Array.isArray(raw.facilities) ? raw.facilities : [],
     openingHours: Array.isArray(raw.openingHours) ? raw.openingHours : [],

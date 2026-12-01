@@ -9,8 +9,8 @@
       </feMerge>
     </filter>
     <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stopColor="#00E5FF" />
-      <stop offset="100%" stopColor="#00D7DE" />
+      <stop offset="0%" stopColor="#01E3E5" />
+      <stop offset="100%" stopColor="#01E3E5" />
     </linearGradient>
   </defs>
   <path

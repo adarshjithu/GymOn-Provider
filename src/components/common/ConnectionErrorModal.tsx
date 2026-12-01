@@ -81,8 +81,8 @@ export function ConnectionErrorModal() {
         message: 'Unable to connect to the server. Please try again shortly.',
         buttonText: 'Retry Server',
         icon: ServerCrash,
-        accentColor: 'from-[#00A389] to-[#00C49F]',
-        badgeBg: 'bg-[#00A389]/10 border-[#00A389]/20 text-[#00C49F]',
+        accentColor: 'from-[#01E3E5] to-[#00B8BA]',
+        badgeBg: 'bg-[#01E3E5]/10 border-[#01E3E5]/25 text-[#01E3E5]',
       };
 
   const IconComponent = modalConfig.icon;
@@ -143,12 +143,12 @@ export function ConnectionErrorModal() {
           <span className="relative flex h-2 w-2">
             <span
               className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                isNoInternet ? 'bg-rose-400' : 'bg-[#00C49F]'
+                isNoInternet ? 'bg-rose-400' : 'bg-[#01E3E5]'
               }`}
             />
             <span
               className={`relative inline-flex rounded-full h-2 w-2 ${
-                isNoInternet ? 'bg-rose-500' : 'bg-[#00A389]'
+                isNoInternet ? 'bg-rose-500' : 'bg-[#01E3E5]'
               }`}
             />
           </span>
@@ -161,16 +161,16 @@ export function ConnectionErrorModal() {
             type="button"
             onClick={handleManualRetry}
             disabled={isRetrying}
-            className="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-[#00A389] to-[#00C49F] hover:opacity-95 active:scale-[0.99] transition-all shadow-lg shadow-[#00A389]/25 flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-[#060E1E] bg-[#01E3E5] hover:bg-[#00C8CB] active:scale-[0.99] transition-all shadow-lg shadow-[#01E3E5]/25 flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isRetrying ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin text-white" />
+                <Loader2 className="w-4 h-4 animate-spin text-[#060E1E]" />
                 <span>Checking Connection...</span>
               </>
             ) : (
               <>
-                <RefreshCw className="w-4 h-4 text-white" />
+                <RefreshCw className="w-4 h-4 text-[#060E1E]" />
                 <span>{modalConfig.buttonText}</span>
               </>
             )}

@@ -32,7 +32,7 @@ export function RecentRequests({ requests, isLoading, onNavigate }: RecentReques
           <h3 className="text-sm font-bold text-slate-900">Recent Requests</h3>
           <button
             onClick={() => handleGoLeads()}
-            className="text-xs font-bold text-[#00A389] hover:underline cursor-pointer flex items-center space-x-1"
+            className="text-xs font-bold text-[#008C8E] hover:underline cursor-pointer flex items-center space-x-1"
           >
             <span>View All Leads</span>
             <span>&rarr;</span>

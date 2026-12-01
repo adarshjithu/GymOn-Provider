@@ -27,8 +27,8 @@ const gymPinIcon = L.divIcon({
     <div style="position: relative; width: 38px; height: 38px; cursor: pointer; transform: translate(-19px, -38px);">
       <div style="position: absolute; bottom: 0; left: 50%; width: 14px; height: 6px; transform: translateX(-50%); background: rgba(0,0,0,0.3); border-radius: 50%; filter: blur(1.5px);"></div>
       <svg viewBox="0 0 24 24" width="38" height="38" style="filter: drop-shadow(0 3px 6px rgba(0,0,0,0.35));">
-        <path d="M12 0C7.58 0 4 3.58 4 8c0 5.4 7.2 13.2 7.55 13.6.24.26.65.26.89 0C12.8 21.2 20 13.4 20 8c0-4.42-3.58-8-8-8z" fill="#00A389" stroke="#ffffff" stroke-width="1.5" />
-        <circle cx="12" cy="8" r="3.2" fill="#ffffff" />
+        <path d="M12 0C7.58 0 4 3.58 4 8c0 5.4 7.2 13.2 7.55 13.6.24.26.65.26.89 0C12.8 21.2 20 13.4 20 8c0-4.42-3.58-8-8-8z" fill="#01E3E5" stroke="#060E1E" stroke-width="1.5" />
+        <circle cx="12" cy="8" r="3.2" fill="#060E1E" />
       </svg>
     </div>
   `,
@@ -498,7 +498,7 @@ export const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
       {/* Header with Title and Quick Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <label className="text-xs font-bold text-slate-900 flex items-center space-x-1.5">
-          <Compass className="h-4 w-4 text-[#00A389]" />
+          <Compass className="h-4 w-4 text-[#008C8E]" />
           <span>{label}</span>
           <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-full ml-1">
             {engine === 'google' ? 'Google Maps' : 'Interactive Map'}
@@ -511,13 +511,13 @@ export const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
             type="button"
             onClick={handleGetCurrentLocation}
             disabled={isLocating}
-            className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100/90 text-[#00A389] border border-teal-200 text-[11px] font-bold transition-all cursor-pointer shadow-2xs active:scale-95 disabled:opacity-50"
+            className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-[#01E3E5]/10 hover:bg-[#01E3E5]/20 text-[#008C8E] border border-[#01E3E5]/35 text-[11px] font-bold transition-all cursor-pointer shadow-2xs active:scale-95 disabled:opacity-50"
             title="Use your phone or computer GPS location"
           >
             {isLocating ? (
-              <Loader2 className="h-3 w-3 animate-spin text-[#00A389]" />
+              <Loader2 className="h-3 w-3 animate-spin text-[#008C8E]" />
             ) : (
-              <Crosshair className="h-3 w-3 text-[#00A389]" />
+              <Crosshair className="h-3 w-3 text-[#008C8E]" />
             )}
             <span>{isLocating ? 'Locating...' : 'My Location'}</span>
           </button>
@@ -549,13 +549,13 @@ export const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search gym area, street, landmark, or paste Google Maps link..."
-              className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 placeholder:text-slate-400 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A389]/20 focus:border-[#00A389]"
+              className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 placeholder:text-slate-400 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#01E3E5]/25 focus:border-[#01E3E5]"
             />
           </div>
           <button
             type="submit"
             disabled={isSearching || !searchQuery.trim()}
-            className="px-3.5 py-2 bg-[#00A389] hover:bg-[#008f78] text-white rounded-xl text-xs font-bold transition-all disabled:opacity-50 shadow-sm flex items-center space-x-1"
+            className="px-3.5 py-2 bg-[#01E3E5] hover:bg-[#00C8CB] text-[#060E1E] rounded-xl text-xs font-bold transition-all disabled:opacity-50 shadow-sm flex items-center space-x-1"
           >
             {isSearching ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <span>Search</span>}
           </button>
@@ -593,9 +593,9 @@ export const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
                       resCity
                     )
                   }
-                  className="w-full text-left px-3.5 py-2.5 hover:bg-teal-50/60 border-b border-slate-100/60 last:border-b-0 transition-colors flex items-start space-x-2"
+                  className="w-full text-left px-3.5 py-2.5 hover:bg-[#01E3E5]/10 border-b border-slate-100/60 last:border-b-0 transition-colors flex items-start space-x-2"
                 >
-                  <MapPin className="h-4 w-4 text-[#00A389] shrink-0 mt-0.5" />
+                  <MapPin className="h-4 w-4 text-[#008C8E] shrink-0 mt-0.5" />
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-semibold text-slate-800 truncate">
                       {result.display_name.split(',')[0]}
@@ -620,8 +620,8 @@ export const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
         {/* Overlay Pin Information Pill */}
         <div className="absolute top-3 right-3 z-500 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-xl border border-slate-200/80 shadow-md flex items-center space-x-2 text-[11px] font-mono font-bold text-slate-800">
           <span className="flex h-2 w-2 relative">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00A389] opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00A389]"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#01E3E5] opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#01E3E5]"></span>
           </span>
           <span>
             {currentLat.toFixed(5)}, {currentLng.toFixed(5)}
@@ -648,18 +648,18 @@ export const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
 
       {/* Status or Detected Address Alert Banner */}
       {(statusMessage || detectedAddress) && (
-        <div className="p-3 bg-teal-50/70 border border-teal-200/80 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="p-3 bg-[#01E3E5]/10 border border-[#01E3E5]/30 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-start space-x-2 min-w-0">
             {reverseGeocoding ? (
-              <Loader2 className="h-4 w-4 text-[#00A389] animate-spin shrink-0 mt-0.5" />
+              <Loader2 className="h-4 w-4 text-[#008C8E] animate-spin shrink-0 mt-0.5" />
             ) : (
-              <MapPin className="h-4 w-4 text-[#00A389] shrink-0 mt-0.5" />
+              <MapPin className="h-4 w-4 text-[#008C8E] shrink-0 mt-0.5" />
             )}
             <div className="text-[11px]">
-              <span className="font-bold text-teal-900">
+              <span className="font-bold text-slate-900">
                 {detectedCity ? `${detectedCity}: ` : 'Selected: '}
               </span>
-              <span className="text-teal-800 line-clamp-1">
+              <span className="text-[#007678] line-clamp-1">
                 {detectedAddress || statusMessage}
               </span>
             </div>
@@ -669,7 +669,7 @@ export const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
             <button
               type="button"
               onClick={handleApplyDetectedAddress}
-              className="shrink-0 px-2.5 py-1 bg-[#00A389] hover:bg-[#008f78] text-white text-[10px] font-bold rounded-lg transition-all shadow-2xs"
+              className="shrink-0 px-2.5 py-1 bg-[#01E3E5] hover:bg-[#00C8CB] text-[#060E1E] text-[10px] font-bold rounded-lg transition-all shadow-2xs"
             >
               Update Form Address
             </button>
@@ -696,7 +696,7 @@ export const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
               });
             }}
             placeholder="12.9716"
-            className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 font-mono font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A389]/20 focus:border-[#00A389]"
+            className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 font-mono font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#01E3E5]/25 focus:border-[#01E3E5]"
           />
         </div>
 
@@ -717,7 +717,7 @@ export const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
               });
             }}
             placeholder="77.5946"
-            className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 font-mono font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A389]/20 focus:border-[#00A389]"
+            className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 font-mono font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#01E3E5]/25 focus:border-[#01E3E5]"
           />
         </div>
       </div>

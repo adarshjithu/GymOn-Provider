@@ -214,29 +214,39 @@ export function ProfilePage({ onLogout, onNavigateGym, onNavigateGyms }: Profile
   }
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto pb-10">
-      {/* 1. TOP SUMMARY BANNER CARD */}
-      <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-6 lg:p-8 shadow-xs relative overflow-hidden">
+    <div className="space-y-5 pb-10">
+      {/* 1. PAGE HEADER */}
+      <div>
+        <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+          Account Profile
+        </h1>
+        <p className="text-xs text-slate-500 font-medium mt-0.5">
+          Manage your partner account details, contact number, and security settings.
+        </p>
+      </div>
+
+      {/* 2. SUMMARY BANNER CARD */}
+      <div className="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-xs relative overflow-hidden">
         {/* Subtle decorative background gradient accent */}
-        <div className="absolute top-0 right-0 w-80 h-full bg-gradient-to-l from-teal-50/60 to-transparent pointer-events-none" />
+        <div className="absolute top-0 right-0 w-80 h-full bg-gradient-to-l from-[#01E3E5]/15 to-transparent pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3.5 sm:gap-5">
-            {/* Big Avatar */}
-            <div className="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl bg-gradient-to-tr from-[#00A389] to-[#00C49F] text-white font-extrabold text-xl sm:text-2xl flex items-center justify-center shadow-md shadow-[#00C49F]/25 shrink-0 border-2 border-white">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3.5 sm:gap-4">
+            {/* Avatar */}
+            <div className="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl bg-[#01E3E5] text-[#060E1E] font-extrabold text-lg sm:text-xl flex items-center justify-center shadow-sm shrink-0 border border-white">
               {initials}
             </div>
 
             <div className="space-y-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight truncate">
+                <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight truncate">
                   {displayName}
                 </h2>
-                <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-         
+                <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <ShieldCheck className="h-3 w-3 text-emerald-600" />
+                  <span>Verified Partner</span>
                 </span>
-                <span className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-sky-50 text-sky-700 border border-sky-100">
+                <span className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-100">
                   <span className="h-1.5 w-1.5 rounded-full bg-sky-500 animate-pulse" />
                   <span>Active</span>
                 </span>
@@ -268,11 +278,11 @@ export function ProfilePage({ onLogout, onNavigateGym, onNavigateGyms }: Profile
               <p className="text-[10px] sm:text-[11px] font-bold text-slate-600 mt-0.5">My Gyms</p>
             </div>
 
-            <div className="bg-teal-50/50 border border-teal-100 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 text-center w-full sm:min-w-[110px]">
-              <div className="text-lg sm:text-xl font-black text-[#00A389] leading-tight">
+            <div className="bg-[#01E3E5]/10 border border-[#01E3E5]/25 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 text-center w-full sm:min-w-[110px]">
+              <div className="text-lg sm:text-xl font-black text-[#008C8E] leading-tight">
                 {isLoading ? '-' : displayLeadsCount}
               </div>
-              <p className="text-[10px] sm:text-[11px] font-bold text-teal-800 mt-0.5">Total Leads</p>
+              <p className="text-[10px] sm:text-[11px] font-bold text-[#007678] mt-0.5">Total Leads</p>
             </div>
           </div>
         </div>
@@ -289,7 +299,7 @@ export function ProfilePage({ onLogout, onNavigateGym, onNavigateGyms }: Profile
           </div>
           <button
             onClick={loadProfileData}
-            className="flex items-center space-x-1 font-bold text-[#00A389] hover:underline cursor-pointer ml-3"
+            className="flex items-center space-x-1 font-bold text-[#008C8E] hover:underline cursor-pointer ml-3"
           >
             <RefreshCw className="h-3 w-3" />
             <span>Retry</span>
@@ -302,7 +312,7 @@ export function ProfilePage({ onLogout, onNavigateGym, onNavigateGyms }: Profile
         {/* PERSONAL DETAILS CARD */}
         <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-6 shadow-xs space-y-5">
           <div className="flex items-center space-x-3 pb-4 border-b border-slate-100">
-            <div className="h-10 w-10 rounded-xl bg-teal-50 border border-teal-100 text-[#00A389] flex items-center justify-center shrink-0">
+            <div className="h-10 w-10 rounded-xl bg-[#01E3E5]/10 border border-[#01E3E5]/25 text-[#008C8E] flex items-center justify-center shrink-0">
               <User className="h-5 w-5" />
             </div>
             <div>
@@ -341,7 +351,7 @@ export function ProfilePage({ onLogout, onNavigateGym, onNavigateGyms }: Profile
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Alex Morgan"
                   required
-                  className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-slate-800 font-medium focus:outline-none focus:border-[#00A389] focus:bg-white transition-all"
+                  className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-slate-800 font-medium focus:outline-none focus:border-[#01E3E5] focus:bg-white transition-all"
                 />
               </div>
             </div>
@@ -383,7 +393,7 @@ export function ProfilePage({ onLogout, onNavigateGym, onNavigateGyms }: Profile
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+91 98765 43210"
                   required
-                  className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-slate-800 font-medium focus:outline-none focus:border-[#00A389] focus:bg-white transition-all"
+                  className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-slate-800 font-medium focus:outline-none focus:border-[#01E3E5] focus:bg-white transition-all"
                 />
               </div>
             </div>
@@ -408,7 +418,7 @@ export function ProfilePage({ onLogout, onNavigateGym, onNavigateGyms }: Profile
               <button
                 type="submit"
                 disabled={isUpdatingProfile}
-                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#00A389] hover:bg-[#00917a] text-white text-xs font-bold transition-all shadow-sm flex items-center justify-center space-x-2 disabled:opacity-60 cursor-pointer"
+                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#01E3E5] hover:bg-[#00C8CB] text-[#060E1E] text-xs font-bold transition-all shadow-sm flex items-center justify-center space-x-2 disabled:opacity-60 cursor-pointer"
               >
                 {isUpdatingProfile ? (
                   <>
@@ -467,7 +477,7 @@ export function ProfilePage({ onLogout, onNavigateGym, onNavigateGyms }: Profile
                   onChange={(e) => setCurrentPassword(e.target.value)}
                   placeholder="Enter your current password"
                   required
-                  className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-3.5 py-2.5 pr-10 text-xs text-slate-800 font-medium focus:outline-none focus:border-[#00A389] focus:bg-white transition-all"
+                  className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-3.5 py-2.5 pr-10 text-xs text-slate-800 font-medium focus:outline-none focus:border-[#01E3E5] focus:bg-white transition-all"
                 />
                 <button
                   type="button"
@@ -492,7 +502,7 @@ export function ProfilePage({ onLogout, onNavigateGym, onNavigateGyms }: Profile
                   placeholder="At least 6 characters"
                   required
                   minLength={6}
-                  className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-3.5 py-2.5 pr-10 text-xs text-slate-800 font-medium focus:outline-none focus:border-[#00A389] focus:bg-white transition-all"
+                  className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-3.5 py-2.5 pr-10 text-xs text-slate-800 font-medium focus:outline-none focus:border-[#01E3E5] focus:bg-white transition-all"
                 />
                 <button
                   type="button"
@@ -516,7 +526,7 @@ export function ProfilePage({ onLogout, onNavigateGym, onNavigateGyms }: Profile
                 placeholder="Re-enter your new password"
                 required
                 minLength={6}
-                className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 font-medium focus:outline-none focus:border-[#00A389] focus:bg-white transition-all"
+                className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 font-medium focus:outline-none focus:border-[#01E3E5] focus:bg-white transition-all"
               />
             </div>
 
@@ -547,7 +557,7 @@ export function ProfilePage({ onLogout, onNavigateGym, onNavigateGyms }: Profile
       <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-xs space-y-4">
         <div className="flex items-center justify-between pb-4 border-b border-slate-100">
           <div className="flex items-center space-x-3">
-            <div className="h-10 w-10 rounded-xl bg-teal-50 border border-teal-100 text-[#00A389] flex items-center justify-center shrink-0">
+            <div className="h-10 w-10 rounded-xl bg-[#01E3E5]/10 border border-[#01E3E5]/25 text-[#008C8E] flex items-center justify-center shrink-0">
               <Building2 className="h-5 w-5" />
             </div>
             <div>
@@ -560,7 +570,7 @@ export function ProfilePage({ onLogout, onNavigateGym, onNavigateGyms }: Profile
 
           <button
             onClick={handleNavigateGyms}
-            className="text-xs font-bold text-[#00A389] hover:underline cursor-pointer"
+            className="text-xs font-bold text-[#008C8E] hover:underline cursor-pointer"
           >
             View All Gyms →
           </button>
@@ -576,11 +586,11 @@ export function ProfilePage({ onLogout, onNavigateGym, onNavigateGyms }: Profile
               <div
                 key={gym.id || gym.slug}
                 onClick={() => handleNavigateGym(gym.slug)}
-                className="p-4 rounded-xl border border-slate-200/80 bg-slate-50/50 hover:bg-teal-50/40 hover:border-[#00A389]/40 transition-all cursor-pointer group flex flex-col justify-between"
+                className="p-4 rounded-xl border border-slate-200/80 bg-slate-50/50 hover:bg-[#01E3E5]/10 hover:border-[#01E3E5]/45 transition-all cursor-pointer group flex flex-col justify-between"
               >
                 <div className="space-y-1">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-slate-900 group-hover:text-[#00A389] transition-colors text-xs">
+                    <span className="font-bold text-slate-900 group-hover:text-[#008C8E] transition-colors text-xs">
                       {gym.gymName}
                     </span>
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100">
@@ -594,7 +604,7 @@ export function ProfilePage({ onLogout, onNavigateGym, onNavigateGyms }: Profile
                   <span className="text-slate-500 font-medium">
                     ₹{gym.dayPassPrice} / pass
                   </span>
-                  <span className="text-[#00A389] font-bold group-hover:translate-x-0.5 transition-transform">
+                  <span className="text-[#008C8E] font-bold group-hover:translate-x-0.5 transition-transform">
                     Details →
                   </span>
                 </div>

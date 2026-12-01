@@ -73,6 +73,7 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
   const [latitude, setLatitude] = useState('12.9716');
   const [longitude, setLongitude] = useState('77.5946');
   const [description, setDescription] = useState('');
+  const [gymRules, setGymRules] = useState('');
   const [rawTemplate, setRawTemplate] = useState('');
   const [templateId, setTemplateId] = useState<number | null>(null);
   const [isDescriptionManuallyEdited, setIsDescriptionManuallyEdited] = useState(false);
@@ -234,6 +235,7 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
         monthlyMembershipPrice: monthlyPrice ? Number(monthlyPrice) : undefined,
         threeMonthMembershipPrice: threeMonthPrice ? Number(threeMonthPrice) : undefined,
         description: description.trim(),
+        gymRules: gymRules.trim(),
         descriptionTemplateId: templateId || undefined,
         facilities,
         photos: selectedPhotos,
@@ -263,7 +265,7 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
         {/* Header */}
         <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50 shrink-0">
           <div className="flex items-center space-x-3">
-            <div className="h-10 w-10 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center text-[#00A389]">
+            <div className="h-10 w-10 rounded-xl bg-[#01E3E5]/10 border border-[#01E3E5]/25 flex items-center justify-center text-[#008C8E]">
               <Building2 className="h-5 w-5" />
             </div>
             <div>
@@ -316,7 +318,7 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
                   value={gymName}
                   onChange={(e) => setGymName(e.target.value)}
                   placeholder="e.g. FitZone Elite Fitness"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#00C49F] focus:bg-white transition-all"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#01E3E5] focus:bg-white transition-all"
                 />
               </div>
 
@@ -332,7 +334,7 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
                     value={phoneNumber}
                     onChange={(e) => setPhoneNumber(e.target.value)}
                     placeholder="+91 98765 43210"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3.5 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#00C49F] focus:bg-white transition-all"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3.5 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#01E3E5] focus:bg-white transition-all"
                   />
                 </div>
               </div>
@@ -351,7 +353,7 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
                     placeholder="12th Main, 4th Block, Koramangala"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3.5 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#00C49F] focus:bg-white transition-all"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3.5 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#01E3E5] focus:bg-white transition-all"
                   />
                 </div>
               </div>
@@ -366,7 +368,7 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   placeholder="Bengaluru"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#00C49F] focus:bg-white transition-all"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#01E3E5] focus:bg-white transition-all"
                 />
               </div>
             </div>
@@ -402,16 +404,16 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
               </h4>
               {avgPrices && (
                 <div className="flex items-center space-x-2">
-                  <span className="text-[10px] text-teal-800 font-semibold hidden sm:inline bg-teal-50 px-2 py-0.5 rounded border border-teal-200">
+                  <span className="text-[10px] text-[#007678] font-semibold hidden sm:inline bg-[#01E3E5]/10 px-2 py-0.5 rounded border border-[#01E3E5]/30">
                     {avgPrices.label}
                   </span>
                   <button
                     type="button"
                     onClick={handleApplyAllAverages}
-                    className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100/80 border border-teal-200 text-[#00A389] text-[10px] font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
+                    className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-[#01E3E5]/10 hover:bg-[#01E3E5]/20 border border-[#01E3E5]/35 text-[#008C8E] text-[10px] font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
                     title="Apply average prices for all plans"
                   >
-                    <Sparkles className="h-3 w-3 text-[#00A389]" />
+                    <Sparkles className="h-3 w-3 text-[#008C8E]" />
                     <span>Apply All Averages</span>
                   </button>
                 </div>
@@ -437,7 +439,7 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
                     value={dayPassPrice}
                     onChange={(e) => setDayPassPrice(e.target.value)}
                     placeholder={avgPrices ? `e.g. ${avgPrices.dayPass}` : '150'}
-                    className="w-full bg-white border border-slate-200 rounded-lg pl-7 pr-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-white border border-slate-200 rounded-lg pl-7 pr-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:border-[#01E3E5]"
                   />
                 </div>
                 {avgPrices && (
@@ -447,12 +449,12 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
                       onClick={() => setDayPassPrice(String(avgPrices.dayPass))}
                       className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer ${
                         dayPassPrice !== '' && Number(dayPassPrice) === avgPrices.dayPass
-                          ? 'bg-emerald-100/80 text-emerald-800'
-                          : 'bg-teal-50 hover:bg-teal-100 text-[#00A389] border border-teal-200/80 active:scale-95'
+                          ? 'bg-[#01E3E5]/25 text-[#006B6D]'
+                          : 'bg-[#01E3E5]/10 hover:bg-[#01E3E5]/20 text-[#008C8E] border border-[#01E3E5]/30 active:scale-95'
                       }`}
                       title="Click to apply suggested average"
                     >
-                      <Sparkles className="h-2.5 w-2.5 text-[#00A389]" />
+                      <Sparkles className="h-2.5 w-2.5 text-[#008C8E]" />
                       <span>
                         {dayPassPrice !== '' && Number(dayPassPrice) === avgPrices.dayPass
                           ? `Avg: ₹${avgPrices.dayPass} ✓`
@@ -480,7 +482,7 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
                     value={monthlyPrice}
                     onChange={(e) => setMonthlyPrice(e.target.value)}
                     placeholder={avgPrices ? `e.g. ${avgPrices.monthly}` : '1499'}
-                    className="w-full bg-white border border-slate-200 rounded-lg pl-7 pr-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:border-[#00C49F]"
+                    className="w-full bg-white border border-slate-200 rounded-lg pl-7 pr-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:border-[#01E3E5]"
                   />
                 </div>
                 {avgPrices && (
@@ -490,12 +492,12 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
                       onClick={() => setMonthlyPrice(String(avgPrices.monthly))}
                       className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer ${
                         monthlyPrice !== '' && Number(monthlyPrice) === avgPrices.monthly
-                          ? 'bg-emerald-100/80 text-emerald-800'
-                          : 'bg-teal-50 hover:bg-teal-100 text-[#00A389] border border-teal-200/80 active:scale-95'
+                          ? 'bg-[#01E3E5]/25 text-[#006B6D]'
+                          : 'bg-[#01E3E5]/10 hover:bg-[#01E3E5]/20 text-[#008C8E] border border-[#01E3E5]/30 active:scale-95'
                       }`}
                       title="Click to apply suggested average"
                     >
-                      <Sparkles className="h-2.5 w-2.5 text-[#00A389]" />
+                      <Sparkles className="h-2.5 w-2.5 text-[#008C8E]" />
                       <span>
                         {monthlyPrice !== '' && Number(monthlyPrice) === avgPrices.monthly
                           ? `Avg: ₹${avgPrices.monthly} ✓`
@@ -511,7 +513,7 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
                   <label className="text-xs font-bold text-slate-700">
                     3-Month Pass (₹)
                   </label>
-                  <span className="text-[9px] font-bold text-teal-600 bg-teal-50 px-1.5 py-0.5 rounded">
+                  <span className="text-[9px] font-bold text-[#008C8E] bg-[#01E3E5]/10 px-1.5 py-0.5 rounded">
                     Quarterly
                   </span>
                 </div>
@@ -523,7 +525,7 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
                     value={threeMonthPrice}
                     onChange={(e) => setThreeMonthPrice(e.target.value)}
                     placeholder={avgPrices ? `e.g. ${avgPrices.threeMonth}` : '3999'}
-                    className="w-full bg-white border border-slate-200 rounded-lg pl-7 pr-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:border-[#00C49F]"
+                    className="w-full bg-white border border-slate-200 rounded-lg pl-7 pr-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:border-[#01E3E5]"
                   />
                 </div>
                 {avgPrices && (
@@ -533,12 +535,12 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
                       onClick={() => setThreeMonthPrice(String(avgPrices.threeMonth))}
                       className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer ${
                         threeMonthPrice !== '' && Number(threeMonthPrice) === avgPrices.threeMonth
-                          ? 'bg-emerald-100/80 text-emerald-800'
-                          : 'bg-teal-50 hover:bg-teal-100 text-[#00A389] border border-teal-200/80 active:scale-95'
+                          ? 'bg-[#01E3E5]/25 text-[#006B6D]'
+                          : 'bg-[#01E3E5]/10 hover:bg-[#01E3E5]/20 text-[#008C8E] border border-[#01E3E5]/30 active:scale-95'
                       }`}
                       title="Click to apply suggested average"
                     >
-                      <Sparkles className="h-2.5 w-2.5 text-[#00A389]" />
+                      <Sparkles className="h-2.5 w-2.5 text-[#008C8E]" />
                       <span>
                         {threeMonthPrice !== '' && Number(threeMonthPrice) === avgPrices.threeMonth
                           ? `Avg: ₹${avgPrices.threeMonth} ✓`
@@ -566,7 +568,7 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
                     onClick={() => toggleFacility(facility)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all flex items-center space-x-1.5 ${
                       isSelected
-                        ? 'bg-teal-50 border border-[#00C49F] text-[#00A389]'
+                        ? 'bg-[#01E3E5]/15 border border-[#01E3E5] text-[#007678]'
                         : 'bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100'
                     }`}
                   >
@@ -583,7 +585,7 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
                 value={customPhotoUrl}
                 onChange={(e) => setCustomPhotoUrl(e.target.value)}
                 placeholder="Or paste an image URL..."
-                className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-[#00C49F]"
+                className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-[#01E3E5]"
               />
               <button
                 type="button"
@@ -606,7 +608,7 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
                 type="button"
                 onClick={handleSuggestAnotherTemplate}
                 disabled={isLoadingTemplate}
-                className="inline-flex items-center space-x-1 text-[11px] font-semibold text-[#00A389] hover:text-[#008770] disabled:opacity-50 transition-colors px-2 py-0.5 rounded-md hover:bg-[#00A389]/10"
+                className="inline-flex items-center space-x-1 text-[11px] font-semibold text-[#008C8E] hover:text-[#006B6D] disabled:opacity-50 transition-colors px-2 py-0.5 rounded-md hover:bg-[#01E3E5]/10"
                 title="Generate another unused description template"
               >
                 <Sparkles className={`w-3.5 h-3.5 ${isLoadingTemplate ? 'animate-spin' : ''}`} />
@@ -621,11 +623,25 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
                 setIsDescriptionManuallyEdited(true);
               }}
               placeholder="Modern fitness center equipped with imported equipment, certified trainers, and clean locker rooms..."
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#00C49F] focus:bg-white transition-all"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#01E3E5] focus:bg-white transition-all"
             />
             <p className="text-[11px] text-slate-400">
               ✨ Pre-filled with an unused template personalized to your gym. Editable at any time.
             </p>
+          </div>
+
+          {/* Gym Rules */}
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-slate-700 block">
+              Gym Rules
+            </label>
+            <textarea
+              rows={2}
+              value={gymRules}
+              onChange={(e) => setGymRules(e.target.value)}
+              placeholder="e.g. Carry clean indoor shoes, wipe down equipment after use, bring a workout towel..."
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#01E3E5] focus:bg-white transition-all"
+            />
           </div>
 
           {/* Photos */}
@@ -641,7 +657,7 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
                     key={preset.name}
                     onClick={() => togglePhotoPreset(preset.url)}
                     className={`relative rounded-xl overflow-hidden border-2 cursor-pointer transition-all group aspect-video ${
-                      isSelected ? 'border-[#00C49F] ring-2 ring-[#00C49F]/30' : 'border-transparent opacity-60 hover:opacity-100'
+                      isSelected ? 'border-[#01E3E5] ring-2 ring-[#01E3E5]/30' : 'border-transparent opacity-60 hover:opacity-100'
                     }`}
                   >
                     <img
@@ -653,7 +669,7 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
                       {preset.name}
                     </div>
                     {isSelected && (
-                      <div className="absolute top-1.5 right-1.5 h-4 w-4 rounded-full bg-[#00C49F] text-white flex items-center justify-center">
+                      <div className="absolute top-1.5 right-1.5 h-4 w-4 rounded-full bg-[#01E3E5] text-[#060E1E] flex items-center justify-center">
                         <Check className="h-2.5 w-2.5 stroke-[3]" />
                       </div>
                     )}
@@ -668,7 +684,7 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
                 value={customPhotoUrl}
                 onChange={(e) => setCustomPhotoUrl(e.target.value)}
                 placeholder="Or paste an image URL..."
-                className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-[#00C49F]"
+                className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-[#01E3E5]"
               />
               <button
                 type="button"
@@ -695,7 +711,7 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
             type="button"
             disabled={isSubmitting}
             onClick={handleSubmit}
-            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#00A389] to-[#00C49F] text-white text-xs font-bold shadow-md shadow-teal-500/20 hover:opacity-95 cursor-pointer flex items-center space-x-2 disabled:opacity-50"
+            className="px-5 py-2.5 rounded-xl bg-[#01E3E5] hover:bg-[#00C8CB] text-[#060E1E] text-xs font-bold shadow-md shadow-[#01E3E5]/25 cursor-pointer flex items-center space-x-2 disabled:opacity-50"
           >
             {isSubmitting ? (
               <>

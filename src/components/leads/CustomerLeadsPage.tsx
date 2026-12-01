@@ -242,88 +242,121 @@ export function CustomerLeadsPage({
   }
 
   return (
-    <div className="space-y-6">
-      {/* 1. TOP STATS & BANNER */}
-      <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-6 shadow-xs flex flex-col xl:flex-row xl:items-center justify-between gap-4 sm:gap-6">
-        <div className="flex items-center space-x-3.5 sm:space-x-4">
-          <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-2xl bg-teal-50 border border-teal-100 flex items-center justify-center text-[#00A389] shrink-0">
-            <Users className="h-6 w-6 sm:h-7 sm:w-7 stroke-[2]" />
+    <div className="space-y-5">
+      {/* 1. PAGE HEADER (Admin CustomerLeads.tsx Pattern) */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            Customer Leads &amp; Enquiries
+          </h1>
+          <p className="text-xs text-slate-500 font-medium mt-0.5">
+            Track customer visit requests, respond to day pass inquiries, and manage follow-ups.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={fetchLeads}
+          className="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 shadow-2xs flex items-center space-x-1.5 cursor-pointer transition-colors self-start sm:self-auto"
+          title="Refresh customer leads"
+        >
+          <RefreshCw className={`h-3.5 w-3.5 text-slate-500 ${isLoading ? 'animate-spin' : ''}`} />
+          <span>Refresh</span>
+        </button>
+      </div>
+
+      {/* 2. CLICKABLE KPI STATUS CARDS */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Card 1: Total Leads */}
+        <div
+          onClick={() => handleStatusChange('All')}
+          className={`bg-white rounded-2xl p-5 border shadow-xs flex items-center space-x-4 cursor-pointer transition-all ${
+            selectedStatus === 'All'
+              ? 'border-[#060E1E] ring-2 ring-[#060E1E]/10'
+              : 'border-slate-200/80 hover:border-slate-300'
+          }`}
+        >
+          <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700 flex items-center justify-center shrink-0">
+            <Users className="w-5 h-5 stroke-[1.75]" />
           </div>
-          <div>
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-              Customer Leads & Enquiries
-            </h2>
-            <p className="text-xs text-slate-500 font-medium mt-0.5 sm:mt-1">
-              Track customer visit requests, respond to day pass inquiries and manage follow-ups.
-            </p>
+          <div className="min-w-0">
+            <div className="text-2xl font-black text-slate-900 leading-none">
+              {isLoading && leads.length === 0 ? '-' : totalCount}
+            </div>
+            <p className="text-xs font-bold text-slate-700 mt-1">Total Leads</p>
+            <p className="text-[11px] text-slate-400">Across all gyms</p>
           </div>
         </div>
 
-        {/* Metric Cards Row: 2x2 grid on mobile */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 xl:flex gap-2.5 sm:gap-3 w-full xl:w-auto">
-          {/* Total Leads */}
-          <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 sm:px-4 sm:py-3 flex items-center space-x-2.5 sm:space-x-3 w-full xl:w-auto min-w-0">
-            <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-slate-200/80 text-slate-700 flex items-center justify-center shrink-0">
-              <Users className="h-4 w-4" />
-            </div>
-            <div className="min-w-0">
-              <div className="text-base sm:text-lg font-black text-slate-900 leading-none truncate">
-                {isLoading && leads.length === 0 ? '-' : totalCount}
-              </div>
-              <p className="text-[11px] font-bold text-slate-700 mt-1 truncate">Total Leads</p>
-              <p className="text-[10px] text-slate-400 truncate">All Gyms</p>
-            </div>
+        {/* Card 2: New */}
+        <div
+          onClick={() => handleStatusChange('NEW')}
+          className={`bg-white rounded-2xl p-5 border shadow-xs flex items-center space-x-4 cursor-pointer transition-all ${
+            selectedStatus === 'NEW'
+              ? 'border-sky-600 ring-2 ring-sky-500/20'
+              : 'border-slate-200/80 hover:border-slate-300'
+          }`}
+        >
+          <div className="w-12 h-12 rounded-xl bg-sky-50 border border-sky-100 text-sky-600 flex items-center justify-center shrink-0">
+            <Clock className="w-5 h-5 stroke-[1.75]" />
           </div>
-
-          {/* New Leads */}
-          <div className="bg-sky-50/50 border border-sky-100 rounded-xl p-2.5 sm:px-4 sm:py-3 flex items-center space-x-2.5 sm:space-x-3 w-full xl:w-auto min-w-0">
-            <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
-              <Clock className="h-4 w-4" />
+          <div className="min-w-0">
+            <div className="text-2xl font-black text-slate-900 leading-none">
+              {isLoading && leads.length === 0 ? '-' : newCount}
             </div>
-            <div className="min-w-0">
-              <div className="text-base sm:text-lg font-black text-slate-900 leading-none truncate">
-                {isLoading && leads.length === 0 ? '-' : newCount}
-              </div>
-              <p className="text-[11px] font-bold text-slate-700 mt-1 truncate">New</p>
-              <p className="text-[10px] text-slate-400 truncate">Needs Action</p>
-            </div>
+            <p className="text-xs font-bold text-slate-700 mt-1">New Inquiries</p>
+            <p className="text-[11px] text-sky-600 font-medium">Needs action</p>
           </div>
+        </div>
 
-          {/* Contacted */}
-          <div className="bg-amber-50/50 border border-amber-100 rounded-xl p-2.5 sm:px-4 sm:py-3 flex items-center space-x-2.5 sm:space-x-3 w-full xl:w-auto min-w-0">
-            <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-              <PhoneCall className="h-4 w-4" />
-            </div>
-            <div className="min-w-0">
-              <div className="text-base sm:text-lg font-black text-slate-900 leading-none truncate">
-                {isLoading && leads.length === 0 ? '-' : contactedCount}
-              </div>
-              <p className="text-[11px] font-bold text-slate-700 mt-1 truncate">Contacted</p>
-              <p className="text-[10px] text-slate-400 truncate">In Follow-up</p>
-            </div>
+        {/* Card 3: Contacted */}
+        <div
+          onClick={() => handleStatusChange('CONTACTED')}
+          className={`bg-white rounded-2xl p-5 border shadow-xs flex items-center space-x-4 cursor-pointer transition-all ${
+            selectedStatus === 'CONTACTED'
+              ? 'border-amber-600 ring-2 ring-amber-500/20'
+              : 'border-slate-200/80 hover:border-slate-300'
+          }`}
+        >
+          <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+            <PhoneCall className="w-5 h-5 stroke-[1.75]" />
           </div>
+          <div className="min-w-0">
+            <div className="text-2xl font-black text-slate-900 leading-none">
+              {isLoading && leads.length === 0 ? '-' : contactedCount}
+            </div>
+            <p className="text-xs font-bold text-slate-700 mt-1">Contacted</p>
+            <p className="text-[11px] text-amber-600 font-medium">In follow-up</p>
+          </div>
+        </div>
 
-          {/* Closed */}
-          <div className="bg-emerald-50/50 border border-emerald-100 rounded-xl p-2.5 sm:px-4 sm:py-3 flex items-center space-x-2.5 sm:space-x-3 w-full xl:w-auto min-w-0">
-            <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-              <CheckCircle2 className="h-4 w-4" />
+        {/* Card 4: Closed */}
+        <div
+          onClick={() => handleStatusChange('CLOSED')}
+          className={`bg-white rounded-2xl p-5 border shadow-xs flex items-center space-x-4 cursor-pointer transition-all ${
+            selectedStatus === 'CLOSED'
+              ? 'border-emerald-600 ring-2 ring-emerald-500/20'
+              : 'border-slate-200/80 hover:border-slate-300'
+          }`}
+        >
+          <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-5 h-5 stroke-[1.75]" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-2xl font-black text-emerald-700 leading-none">
+              {isLoading && leads.length === 0 ? '-' : closedCount}
             </div>
-            <div className="min-w-0">
-              <div className="text-base sm:text-lg font-black text-slate-900 leading-none truncate">
-                {isLoading && leads.length === 0 ? '-' : closedCount}
-              </div>
-              <p className="text-[11px] font-bold text-slate-700 mt-1 truncate">Closed</p>
-              <p className="text-[10px] text-slate-400 truncate">Converted</p>
-            </div>
+            <p className="text-xs font-bold text-slate-700 mt-1">Closed / Joined</p>
+            <p className="text-[11px] text-slate-400">Converted visits</p>
           </div>
         </div>
       </div>
 
       {/* ACTIVE GYM FILTER NOTIFICATION */}
       {selectedGym !== 'All' && (
-        <div className="p-3.5 rounded-xl bg-teal-50 border border-teal-200/80 flex items-center justify-between text-xs text-teal-900 animate-fadeIn">
+        <div className="p-3.5 rounded-2xl bg-[#01E3E5]/10 border border-[#01E3E5]/30 flex items-center justify-between text-xs text-slate-900 animate-fadeIn">
           <div className="flex items-center space-x-2">
-            <Building2 className="h-4 w-4 text-[#00A389] shrink-0" />
+            <Building2 className="h-4 w-4 text-[#008C8E] shrink-0" />
             <span>
               Filtered for gym:{' '}
               <strong className="font-bold">
@@ -332,8 +365,9 @@ export function CustomerLeadsPage({
             </span>
           </div>
           <button
+            type="button"
             onClick={() => handleGymChange('All')}
-            className="flex items-center space-x-1 text-[#00A389] hover:text-[#008f78] font-bold cursor-pointer"
+            className="flex items-center space-x-1 text-[#008C8E] hover:text-[#006B6D] font-bold cursor-pointer"
           >
             <span>Show all gyms</span>
             <X className="h-3.5 w-3.5" />
@@ -341,65 +375,80 @@ export function CustomerLeadsPage({
         </div>
       )}
 
-      {/* 2. SEARCH & FILTER CONTROLS */}
-      <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs space-y-3">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {/* Server-Side Search Box */}
-          <div className="relative">
-            <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by name, phone, message..."
-              className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl pl-10 pr-10 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#00A389] focus:bg-white transition-all"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
-                title="Clear search"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+      {/* 3. FILTER & SEARCH CONTROLS (Admin CustomerLeads.tsx Pattern) */}
+      <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {/* Search Input */}
+          <div>
+            <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">
+              Search Customer
+            </label>
+            <div className="relative">
+              <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Name, phone, or message..."
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-9 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#01E3E5] focus:bg-white transition-all"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                  title="Clear search"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
           </div>
 
           {/* Gym Filter Dropdown */}
-          <div className="relative">
-            <select
-              value={selectedGym}
-              onChange={(e) => handleGymChange(e.target.value)}
-              aria-label="Filter by Gym"
-              className="w-full appearance-none bg-[#F8FAFC] border border-slate-200 rounded-xl pl-9 pr-9 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#00A389] focus:bg-white transition-all cursor-pointer"
-            >
-              <option value="All">All Gyms (All Locations)</option>
-              {gyms.map((gym) => (
-                <option key={gym.id || gym.slug} value={gym.slug}>
-                  {gym.gymName}
-                </option>
-              ))}
-            </select>
-            <Building2 className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <ChevronDown className="h-3.5 w-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <div>
+            <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">
+              Gym Facility
+            </label>
+            <div className="relative">
+              <select
+                value={selectedGym}
+                onChange={(e) => handleGymChange(e.target.value)}
+                aria-label="Filter by Gym"
+                className="w-full appearance-none bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-9 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#01E3E5] focus:bg-white transition-all cursor-pointer"
+              >
+                <option value="All">All Gyms (All Locations)</option>
+                {gyms.map((gym) => (
+                  <option key={gym.id || gym.slug} value={gym.slug}>
+                    {gym.gymName}
+                  </option>
+                ))}
+              </select>
+              <Building2 className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <ChevronDown className="h-3.5 w-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            </div>
           </div>
 
           {/* Status Filter Dropdown */}
-          <div className="relative">
-            <select
-              value={selectedStatus}
-              onChange={(e) => handleStatusChange(e.target.value)}
-              aria-label="Filter by Lead Status"
-              className="w-full appearance-none bg-[#F8FAFC] border border-slate-200 rounded-xl pl-9 pr-9 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#00A389] focus:bg-white transition-all cursor-pointer"
-            >
-              <option value="All">All Status</option>
-              <option value="NEW">New Inquiries</option>
-              <option value="CONTACTED">Contacted</option>
-              <option value="CLOSED">Closed / Converted</option>
-            </select>
-            <Filter className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <ChevronDown className="h-3.5 w-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <div>
+            <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">
+              Status
+            </label>
+            <div className="relative">
+              <select
+                value={selectedStatus}
+                onChange={(e) => handleStatusChange(e.target.value)}
+                aria-label="Filter by Lead Status"
+                className="w-full appearance-none bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-9 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#01E3E5] focus:bg-white transition-all cursor-pointer"
+              >
+                <option value="All">All Status</option>
+                <option value="NEW">New Inquiries</option>
+                <option value="CONTACTED">Contacted</option>
+                <option value="CLOSED">Closed / Converted</option>
+              </select>
+              <Filter className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <ChevronDown className="h-3.5 w-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            </div>
           </div>
         </div>
       </div>
@@ -421,7 +470,7 @@ export function CustomerLeadsPage({
           </div>
           <button
             onClick={fetchLeads}
-            className="px-5 py-2.5 rounded-xl bg-[#00A389] hover:bg-[#00917a] text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-[#01E3E5] hover:bg-[#00C8CB] text-[#060E1E] text-xs font-bold transition-all shadow-sm cursor-pointer"
           >
             Retry Connection
           </button>
@@ -458,13 +507,13 @@ export function CustomerLeadsPage({
           {/* Subtle loading overlay when refetching */}
           {isLoading && (
             <div className="absolute inset-0 bg-white/60 backdrop-blur-2xs z-10 flex items-center justify-center">
-              <Loader2 className="h-6 w-6 text-[#00A389] animate-spin" />
+              <Loader2 className="h-6 w-6 text-[#01E3E5] animate-spin" />
             </div>
           )}
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#F8FAFC] border-b border-slate-200/80 text-slate-500 font-semibold uppercase tracking-wider text-[10px]">
+              <thead className="bg-slate-50/70 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider text-[11px]">
                 <tr>
                   <th className="px-3.5 sm:px-6 py-3 sm:py-4">Customer</th>
                   <th className="px-3.5 sm:px-6 py-3 sm:py-4">Customer Message</th>
@@ -485,11 +534,11 @@ export function CustomerLeadsPage({
                       {/* Customer Info (Avatar + Name + Phone/Email + Gym & Date Underneath) */}
                       <td className="px-3.5 sm:px-6 py-3.5 sm:py-4">
                         <div className="flex items-start space-x-3">
-                          <div className="h-10 w-10 rounded-full bg-[#060E1E] text-[#00C49F] font-bold text-xs flex items-center justify-center shrink-0 border border-slate-800 mt-0.5">
+                          <div className="h-10 w-10 rounded-full bg-[#060E1E] text-[#01E3E5] font-bold text-xs flex items-center justify-center shrink-0 border border-slate-800 mt-0.5">
                             {initials}
                           </div>
                           <div className="min-w-0">
-                            <span className="font-bold text-slate-900 group-hover:text-[#00A389] transition-colors block text-sm">
+                            <span className="font-bold text-slate-900 group-hover:text-[#008C8E] transition-colors block text-sm">
                               {lead.customerName}
                             </span>
                             <div className="flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500 mt-0.5">
@@ -516,11 +565,11 @@ export function CustomerLeadsPage({
                             {/* Under user name: Gym Name badge & Date badge */}
                             <div className="flex flex-wrap items-center gap-2 mt-2">
                               {/* Gym Name Badge */}
-                              <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-teal-50/80 text-[#007D69] font-bold text-xs border border-teal-200/80 shadow-2xs">
-                                <Building2 className="h-3.5 w-3.5 text-[#00A389] shrink-0" />
+                              <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-[#01E3E5]/10 text-[#007678] font-bold text-xs border border-[#01E3E5]/30 shadow-2xs">
+                                <Building2 className="h-3.5 w-3.5 text-[#008C8E] shrink-0" />
                                 <span className="truncate max-w-[200px]">{lead.gymName}</span>
                                 {lead.dayPassPrice ? (
-                                  <span className="text-[10px] text-teal-700/70 font-semibold ml-0.5">
+                                  <span className="text-[10px] text-[#007678]/80 font-semibold ml-0.5">
                                     • ₹{lead.dayPassPrice}
                                   </span>
                                 ) : null}
@@ -582,7 +631,7 @@ export function CustomerLeadsPage({
 
                           <button
                             onClick={() => handleLeadClick(lead.id!)}
-                            className="p-1.5 rounded-lg text-[#00A389] hover:bg-teal-50 font-bold flex items-center space-x-1 text-xs cursor-pointer transition-colors"
+                            className="p-1.5 rounded-lg text-[#008C8E] hover:bg-[#01E3E5]/10 font-bold flex items-center space-x-1 text-xs cursor-pointer transition-colors"
                           >
                             <span>Details</span>
                             <ArrowRight className="h-3.5 w-3.5" />
@@ -600,7 +649,7 @@ export function CustomerLeadsPage({
           <div className="px-3.5 sm:px-6 py-3 sm:py-3.5 bg-[#F8FAFC] border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-medium">
             <div className="flex flex-wrap items-center gap-3">
               <span className="flex items-center space-x-1.5 text-slate-700">
-                <Sparkles className="h-3.5 w-3.5 text-[#00A389]" />
+                <Sparkles className="h-3.5 w-3.5 text-[#008C8E]" />
                 <span>
                   Showing{' '}
                   <strong className="font-bold text-slate-900">
@@ -624,7 +673,7 @@ export function CustomerLeadsPage({
                     setItemsPerPage(Number(e.target.value));
                     setCurrentPage(1);
                   }}
-                  className="bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#00A389] cursor-pointer"
+                  className="bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#01E3E5] cursor-pointer"
                 >
                   <option value={5}>5</option>
                   <option value={10}>10</option>
@@ -634,7 +683,7 @@ export function CustomerLeadsPage({
 
               <button
                 onClick={fetchLeads}
-                className="flex items-center space-x-1 text-slate-600 hover:text-[#00A389] transition-colors cursor-pointer ml-1"
+                className="flex items-center space-x-1 text-slate-600 hover:text-[#008C8E] transition-colors cursor-pointer ml-1"
                 title="Refresh leads"
               >
                 <RefreshCw className="h-3 w-3" />
@@ -667,7 +716,7 @@ export function CustomerLeadsPage({
                           onClick={() => setCurrentPage(pg)}
                           className={`h-7 w-7 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                             currentPage === pg
-                              ? 'bg-[#00A389] text-white shadow-xs'
+                              ? 'bg-[#01E3E5] text-[#060E1E] shadow-xs'
                               : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
                           }`}
                         >

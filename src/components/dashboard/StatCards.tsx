@@ -38,7 +38,7 @@ export function StatCards({
             <h3 className="text-3xl font-black text-slate-900 mt-2">2</h3>
             <p className="text-[11px] text-slate-400 font-medium mt-1">Total this week: 5</p>
           </div>
-          <div className="h-10 w-10 rounded-full bg-teal-50 border border-teal-100 flex items-center justify-center text-[#00A389]">
+          <div className="h-10 w-10 rounded-full bg-[#01E3E5]/10 border border-[#01E3E5]/25 flex items-center justify-center text-[#008C8E]">
             <Users className="h-5 w-5" />
           </div>
         </div>
@@ -46,7 +46,7 @@ export function StatCards({
         <div className="mt-4 pt-3 border-t border-slate-100">
           <button
             onClick={handleGoLeads}
-            className="w-full py-2 bg-[#00A389] hover:bg-[#008f78] text-white text-xs font-bold rounded-xl transition-colors cursor-pointer flex items-center justify-center space-x-1.5 shadow-xs"
+            className="w-full py-2 bg-[#01E3E5] hover:bg-[#00C8CB] text-[#060E1E] text-xs font-bold rounded-xl transition-colors cursor-pointer flex items-center justify-center space-x-1.5 shadow-xs"
           >
             <Users className="h-3.5 w-3.5" />
             <span>View Leads</span>

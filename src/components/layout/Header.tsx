@@ -39,20 +39,21 @@ export function Header({ activeTab, onToggleSidebar, user, onLogout, onNavigate 
     .toUpperCase() || "PR";
 
   return (
-    <header className="h-16 bg-white border-b border-slate-200/80 px-3.5 sm:px-6 lg:px-8 flex items-center justify-between shrink-0 shadow-xs z-20">
-      {/* Left: Mobile Sidebar Toggle & Page Title */}
-      <div className="flex items-center space-x-2.5 sm:space-x-4 min-w-0">
+    <header className="h-16 bg-white border-b border-slate-200/80 px-4 sm:px-6 lg:px-8 flex items-center justify-between shrink-0 shadow-xs z-20">
+      {/* Left: Desktop Collapse & Mobile Drawer Toggle + Page Title */}
+      <div className="flex items-center space-x-3 min-w-0">
         <button
+          type="button"
           onClick={onToggleSidebar}
-          className="lg:hidden p-2 -ml-1 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer transition-colors shrink-0"
+          className="p-2 -ml-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer transition-colors shrink-0"
           title="Toggle Menu"
           aria-label="Toggle navigation"
         >
           <Menu className="h-5 w-5" />
         </button>
-        <h1 className="text-base sm:text-xl font-bold text-slate-900 tracking-tight truncate">
+        <h2 className="text-base sm:text-lg font-bold text-slate-800 tracking-tight truncate">
           {activeTab}
-        </h1>
+        </h2>
       </div>
 
       {/* Right: User Profile */}
@@ -64,7 +65,7 @@ export function Header({ activeTab, onToggleSidebar, user, onLogout, onNavigate 
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
             className="flex items-center space-x-2 sm:space-x-3 cursor-pointer select-none focus:outline-none p-1 sm:p-1.5 rounded-xl hover:bg-slate-50 transition-colors"
           >
-            <div className="h-9 w-9 rounded-full bg-[#00C49F] text-white font-bold text-xs flex items-center justify-center shadow-xs shrink-0">
+            <div className="h-9 w-9 rounded-full bg-[#01E3E5] text-[#060E1E] font-bold text-xs flex items-center justify-center shadow-xs shrink-0">
               {initials}
             </div>
             <div className="hidden sm:flex flex-col text-left">
@@ -99,7 +100,7 @@ export function Header({ activeTab, onToggleSidebar, user, onLogout, onNavigate 
                     navigate('/profile');
                     if (onNavigate) onNavigate('Profile');
                   }}
-                  className="w-full text-left px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-teal-50 hover:text-[#00A389] flex items-center space-x-2 cursor-pointer transition-colors"
+                  className="w-full text-left px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-[#01E3E5]/10 hover:text-[#008C8E] flex items-center space-x-2 cursor-pointer transition-colors"
                 >
                   <User className="h-4 w-4 text-slate-400" />
                   <span>My Profile</span>
