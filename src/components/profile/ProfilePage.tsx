@@ -193,7 +193,14 @@ export function ProfilePage({ onLogout, onNavigateGym, onNavigateGyms }: Profile
   const displayPhone = profile?.phone || authUser?.phone || '+91 98765 43210';
   const displayGymCount = profile?.stats?.totalGyms ?? gyms.length;
   const displayLeadsCount = profile?.stats?.totalLeads ?? 0;
-  const providerId = profile?.id || profile?._id || authUser?.id || authUser?._id || 'N/A';
+  const providerId =
+    profile?.providerId ||
+    authUser?.providerId ||
+    profile?.id ||
+    profile?._id ||
+    authUser?.id ||
+    authUser?._id ||
+    'N/A';
 
   const initials = displayName
     .split(' ')

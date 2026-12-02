@@ -2,9 +2,9 @@ import { useState, useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Sidebar } from './components/layout/Sidebar';
 import { Header } from './components/layout/Header';
-import { Footer } from './components/layout/Footer';
 import { Breadcrumbs } from './components/layout/Breadcrumbs';
 import { DashboardPage } from './components/dashboard/DashboardPage';
+import { AnalysisPage } from './components/analysis/AnalysisPage';
 import { LoginPage } from './components/auth/LoginPage';
 import { LogoutModal } from './components/auth/LogoutModal';
 import { MyGymsPage } from './components/gyms/MyGymsPage';
@@ -63,6 +63,7 @@ export default function App() {
     }
     const routesMap: Record<string, string> = {
       'Dashboard': '/dashboard',
+      'Analysis': '/analysis',
       'My Gyms': '/gyms',
       'My Gym': '/gyms',
       'Customer Leads': '/leads',
@@ -118,6 +119,7 @@ export default function App() {
   // Derive dynamic header title from URL pathname
   const getHeaderTitle = (pathname: string): string => {
     if (pathname === '/' || pathname === '/dashboard') return 'Dashboard';
+    if (pathname.startsWith('/analysis')) return 'Analysis';
     if (pathname === '/gyms') return 'My Gyms';
     if (pathname === '/gyms/new') return 'Create New Gym';
     if (pathname.includes('/gyms/') && pathname.endsWith('/edit')) return 'Edit Gym Details';
@@ -167,6 +169,9 @@ export default function App() {
                 element={<DashboardPage onNavigate={handleSelectTab} />}
               />
 
+              {/* 1B. Analysis */}
+              <Route path="/analysis" element={<AnalysisPage />} />
+
               {/* 2. My Gyms */}
               <Route path="/gyms" element={<MyGymsPage />} />
               <Route path="/gyms/new" element={<CreateGymPage />} />
@@ -201,7 +206,6 @@ export default function App() {
           </div>
 
           {/* FOOTER */}
-          <Footer />
         </main>
       </div>
 

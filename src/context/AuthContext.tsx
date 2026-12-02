@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
 import type { ProviderUser, LoginCredentials } from "../types";
 import { authService } from "../api/authService";
+import { profileService } from "../api/profileService";
 
 interface AuthContextType {
   user: ProviderUser | null;
@@ -28,6 +29,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (storedUser) {
         setUser(storedUser);
         setToken(storedToken);
+        if (storedToken && (!storedUser.providerId || !/^GNP-\d{2}-\d{5,}$/.test(storedUser.providerId))) {
+          profileService
+            .getProfile()
+            .then((prof) => {
+              if (prof?.providerId) {
+                const updated = { ...storedUser, providerId: prof.providerId };
+                setUser(updated);
+                authService.updateStoredUser(updated);
+              }
+            })
+            .catch(() => {});
+        }
       }
     } catch (err) {
       console.error("Error loading stored auth:", err);

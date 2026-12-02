@@ -202,6 +202,7 @@ function normalizeGym(raw: any): GymItem {
   return {
     _id: raw._id || raw.id,
     id: raw._id?.toString() || raw.id,
+    gymId: raw.gymId,
     provider: raw.provider,
     gymName: raw.gymName || 'Fitness Center',
     slug: raw.slug || (raw.gymName ? raw.gymName.toLowerCase().replace(/\s+/g, '-') : raw._id),

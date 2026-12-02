@@ -21,6 +21,7 @@ export const authService = {
       const user: ProviderUser = {
         _id: rawUser?._id,
         id: rawUser?._id || rawUser?.id,
+        providerId: rawUser?.providerId,
         name: rawUser?.name || "Provider",
         email: rawUser?.email || credentials.email,
         phone: rawUser?.phone,

@@ -21,7 +21,6 @@ import { gymService } from '../../api/gymService';
 import { leadService } from '../../api/leadService';
 import { useAuth } from '../../context/AuthContext';
 import { DashboardSkeleton } from '../skeletons/DashboardSkeleton';
-import { InfoBanner } from './InfoBanner';
 import { calculateNearbyAveragePrices } from '../../utils/geoUtils';
 
 interface DashboardPageProps {
@@ -39,7 +38,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
   const [isUpdatingStatus, setIsUpdatingStatus] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  // Load Dashboard Data (Gyms, Leads & All Platform Gyms for Nearby 3km Average)
+  // Load Dashboard Data (Gyms, Leads & All Platform Gyms for Nearby 10km Average)
   const loadDashboardData = async () => {
     try {
       setIsLoading(true);
@@ -116,12 +115,12 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
     return Math.round(validPrices.reduce((a, b) => a + b, 0) / validPrices.length);
   }, [gyms]);
 
-  // Helper to compute nearby 3 km average price for a specific gym
+  // Helper to compute nearby 10 km average price for a specific gym
   const getGymNearbyAvgPrice = (gym: GymItem) => {
     const lat = gym.gpsLocation?.latitude;
     const lng = gym.gpsLocation?.longitude;
     const pool = platformGyms.length > 0 ? platformGyms : gyms;
-    const stats = calculateNearbyAveragePrices(pool, lat, lng, 3);
+    const stats = calculateNearbyAveragePrices(pool, lat, lng, 10);
     return stats ? stats.dayPass : (gym.dayPassPrice || avgMarketPrice);
   };
 
@@ -286,258 +285,94 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
       {/* ============================================================== */}
       {/* 2. KPI OVERVIEW SECTION (Admin KpiCard Pattern)                */}
       {/* ============================================================== */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {/* Card 1: Monthly Revenue */}
-        <div className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-xs flex flex-col justify-between space-y-3">
-          <div className="flex items-start justify-between">
-            <div>
-              <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 shadow-xs flex flex-col justify-between space-y-2.5 sm:space-y-3">
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-wider leading-tight">
                 This Month Revenue
               </p>
-              <div className="mt-1.5 text-2xl font-black text-slate-900 tracking-tight">
+              <div className="mt-1 sm:mt-1.5 text-xl sm:text-2xl font-black text-slate-900 tracking-tight truncate">
                 ₹{thisMonthRevenue.toLocaleString('en-IN')}
               </div>
             </div>
-            <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
               <TrendingUp className="w-4 h-4" />
             </div>
           </div>
-          <div className="pt-2 border-t border-slate-100 text-[11px] text-slate-500 font-medium">
-            Calculated from closed (converted) leads
+          <div className="pt-2 border-t border-slate-100 text-[10px] sm:text-[11px] text-slate-500 font-medium leading-tight">
+            From closed leads
           </div>
         </div>
 
         {/* Card 2: Monthly Leads */}
-        <div className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-xs flex flex-col justify-between space-y-3">
-          <div className="flex items-start justify-between">
-            <div>
-              <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 shadow-xs flex flex-col justify-between space-y-2.5 sm:space-y-3">
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-wider leading-tight">
                 This Month Leads
               </p>
-              <div className="mt-1.5 text-2xl font-black text-slate-900 tracking-tight">
+              <div className="mt-1 sm:mt-1.5 text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
                 {thisMonthTotalLeadsCount}
               </div>
             </div>
-            <div className="w-9 h-9 rounded-xl bg-[#01E3E5]/12 border border-[#01E3E5]/30 text-[#008C8E] flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#01E3E5]/12 border border-[#01E3E5]/30 text-[#008C8E] flex items-center justify-center shrink-0">
               <Users className="w-4 h-4" />
             </div>
           </div>
-          <div className="pt-2 border-t border-slate-100 text-[11px] text-slate-500 font-medium">
-            Total inquiries across {gyms.length} {gyms.length === 1 ? 'facility' : 'facilities'}
+          <div className="pt-2 border-t border-slate-100 text-[10px] sm:text-[11px] text-slate-500 font-medium leading-tight">
+            Across {gyms.length} {gyms.length === 1 ? 'facility' : 'facilities'}
           </div>
         </div>
 
         {/* Card 3: Active Gyms */}
-        <div className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-xs flex flex-col justify-between space-y-3">
-          <div className="flex items-start justify-between">
-            <div>
-              <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 shadow-xs flex flex-col justify-between space-y-2.5 sm:space-y-3">
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-wider leading-tight">
                 Active Gyms
               </p>
-              <div className="mt-1.5 text-2xl font-black text-slate-900 tracking-tight">
+              <div className="mt-1 sm:mt-1.5 text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
                 {liveGymsCount}
-                <span className="text-sm font-bold text-slate-400 ml-1">/ {gyms.length}</span>
+                <span className="text-xs sm:text-sm font-bold text-slate-400 ml-1">/ {gyms.length}</span>
               </div>
             </div>
-            <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center shrink-0">
               <CheckCircle2 className="w-4 h-4" />
             </div>
           </div>
-          <div className="pt-2 border-t border-slate-100 text-[11px] text-slate-500 font-medium">
-            {pendingGymsCount > 0 ? `${pendingGymsCount} pending approval` : 'All active listings live'}
+          <div className="pt-2 border-t border-slate-100 text-[10px] sm:text-[11px] text-slate-500 font-medium leading-tight">
+            {pendingGymsCount > 0 ? `${pendingGymsCount} pending review` : 'All listings live'}
           </div>
         </div>
 
         {/* Card 4: Avg Day Pass Price */}
-        <div className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-xs flex flex-col justify-between space-y-3">
-          <div className="flex items-start justify-between">
-            <div>
-              <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 shadow-xs flex flex-col justify-between space-y-2.5 sm:space-y-3">
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-wider leading-tight">
                 Avg Day Pass
               </p>
-              <div className="mt-1.5 text-2xl font-black text-slate-900 tracking-tight">
+              <div className="mt-1 sm:mt-1.5 text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
                 ₹{avgMarketPrice}
               </div>
             </div>
-            <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-amber-50 border border-amber-100 text-amber-600 flex items-center justify-center shrink-0">
               <IndianRupee className="w-4 h-4" />
             </div>
           </div>
-          <div className="pt-2 border-t border-slate-100 text-[11px] text-slate-500 font-medium">
-            Average pricing benchmark across gyms
+          <div className="pt-2 border-t border-slate-100 text-[10px] sm:text-[11px] text-slate-500 font-medium leading-tight">
+            Pricing benchmark
           </div>
         </div>
       </div>
 
       {/* ============================================================== */}
-      {/* 3. WORKSPACE GRID: GYMS TABLE/CARDS (LEFT) + LEADS (RIGHT)     */}
+      {/* 3. WORKSPACE GRID: LEADS (LEFT/FIRST) + GYMS TABLE (RIGHT)     */}
       {/* ============================================================== */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* LEFT COLUMN: MY GYMS PERFORMANCE TABLE (lg:col-span-7) */}
-        <div className="lg:col-span-7 bg-white border border-slate-200/90 rounded-2xl p-5 shadow-xs space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-            <div className="flex items-center space-x-2.5">
-              <div className="w-8 h-8 rounded-xl bg-[#01E3E5]/12 border border-[#01E3E5]/30 text-[#008C8E] flex items-center justify-center shrink-0">
-                <Building2 className="w-4 h-4" />
-              </div>
-              <div>
-                <h3 className="text-sm font-black text-slate-900 tracking-tight">
-                  Your Gym Facilities
-                </h3>
-                <p className="text-[11px] text-slate-400 font-medium">
-                  Day pass pricing, local 3 km benchmark &amp; monthly lead inflow
-                </p>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => handleNavigateTab('My Gyms', '/gyms')}
-              className="text-xs font-bold text-[#008C8E] hover:underline flex items-center space-x-1 cursor-pointer shrink-0"
-            >
-              <span>Manage All</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
-
-          {gyms.length > 0 ? (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs min-w-[520px]">
-                <thead>
-                  <tr className="border-b border-slate-100 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                    <th className="py-2.5 px-3">Gym Facility</th>
-                    <th className="py-2.5 px-3">Pass / 3km Avg</th>
-                    <th className="py-2.5 px-3 text-center">Month Leads</th>
-                    <th className="py-2.5 px-3 text-center">Status</th>
-                    <th className="py-2.5 px-2 text-right">Action</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 font-medium">
-                  {gyms.map((gym) => {
-                    const gymSlug = gym.slug || gym.gymName.toLowerCase().replace(/\s+/g, '-');
-                    const gymId = gym._id || gym.id;
-
-                    const gymThisMonthLeadsCount = thisMonthLeads.filter((l) => {
-                      const leadGymId = typeof l.gym === 'object' ? l.gym?._id || l.gym?.id : l.gym;
-                      return (
-                        leadGymId === gymId ||
-                        l.gymSlug === gym.slug ||
-                        (l.gymName && gym.gymName && l.gymName.toLowerCase() === gym.gymName.toLowerCase())
-                      );
-                    }).length;
-
-                    const isLive = gym.status === 'Live' || gym.status === 'APPROVED';
-                    const isPending = gym.status === 'Pending' || gym.status === 'PENDING_APPROVAL';
-
-                    return (
-                      <tr key={gymId || gymSlug} className="hover:bg-slate-50/70 transition-colors">
-                        <td className="py-3 px-3">
-                          <div
-                            onClick={() => handleNavigateTab('My Gyms', `/gyms/${gymSlug}`)}
-                            className="font-bold text-slate-900 hover:text-[#008C8E] cursor-pointer transition-colors truncate max-w-[180px]"
-                            title={gym.gymName}
-                          >
-                            {gym.gymName}
-                          </div>
-                          <div className="flex items-center space-x-1 text-[11px] text-slate-400 mt-0.5 truncate max-w-[180px]">
-                            <MapPin className="h-3 w-3 shrink-0" />
-                            <span className="truncate">{gym.city || gym.address || 'Location'}</span>
-                          </div>
-                        </td>
-
-                        <td className="py-3 px-3 whitespace-nowrap">
-                          <span className="font-bold text-slate-900">₹{gym.dayPassPrice || 0}</span>
-                          <span className="text-slate-400 mx-1">/</span>
-                          <span
-                            className="text-[11px] font-semibold text-[#008C8E]"
-                            title="Average price of gyms within 3 km"
-                          >
-                            ₹{getGymNearbyAvgPrice(gym)} avg
-                          </span>
-                        </td>
-
-                        <td className="py-3 px-3 text-center">
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-lg bg-[#01E3E5]/10 text-[#007678] font-bold text-[11px]">
-                            {gymThisMonthLeadsCount}
-                          </span>
-                        </td>
-
-                        <td className="py-3 px-3 text-center">
-                          <span
-                            className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${
-                              isLive
-                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                                : isPending
-                                ? 'bg-amber-50 text-amber-700 border-amber-200'
-                                : 'bg-slate-100 text-slate-600 border-slate-200'
-                            }`}
-                          >
-                            <span
-                              className={`h-1.5 w-1.5 rounded-full ${
-                                isLive ? 'bg-emerald-500' : isPending ? 'bg-amber-500' : 'bg-slate-400'
-                              }`}
-                            />
-                            <span>{isLive ? 'Live' : isPending ? 'Pending' : 'Draft'}</span>
-                          </span>
-                        </td>
-
-                        <td className="py-3 px-2 text-right">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleNavigateTab(
-                                'Customer Leads',
-                                `/leads?gym=${encodeURIComponent(gym.slug || gym.gymName)}`
-                              )
-                            }
-                            className="text-[#008C8E] hover:underline font-bold text-[11px] cursor-pointer whitespace-nowrap"
-                          >
-                            View Leads
-                          </button>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          ) : (
-            <div className="py-10 text-center space-y-3">
-              <div className="w-11 h-11 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
-                <Building2 className="h-5 w-5" />
-              </div>
-              <div>
-                <h4 className="text-sm font-bold text-slate-800">No Gyms Registered Yet</h4>
-                <p className="text-xs text-slate-500 max-w-sm mx-auto mt-1">
-                  Add your gym facility to start getting discovered by customers and receiving pass bookings.
-                </p>
-              </div>
-              {canCreateGym && (
-                <button
-                  type="button"
-                  onClick={() => handleNavigateTab('My Gyms', '/gyms/new')}
-                  className="px-4 py-2 bg-[#01E3E5] text-[#060E1E] text-xs font-bold rounded-xl shadow-xs hover:bg-[#00C8CB] transition-colors cursor-pointer"
-                >
-                  + Add First Gym
-                </button>
-              )}
-            </div>
-          )}
-
-          <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] text-slate-400">
-            <span>{gyms.length} total registered {gyms.length === 1 ? 'facility' : 'facilities'}</span>
-            <button
-              type="button"
-              onClick={() => handleNavigateTab('My Gyms', '/gyms')}
-              className="text-slate-600 hover:text-slate-900 font-bold flex items-center space-x-1 cursor-pointer"
-            >
-              <span>View full gym list</span>
-              <ChevronRight className="h-3 w-3" />
-            </button>
-          </div>
-        </div>
-
-        {/* RIGHT COLUMN: RECENT CUSTOMER LEADS (lg:col-span-5) */}
+        {/* FIRST / LEFT COLUMN: RECENT CUSTOMER LEADS (lg:col-span-5) */}
         <div className="lg:col-span-5 bg-white border border-slate-200/90 rounded-2xl p-5 shadow-xs space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div className="flex items-center space-x-2.5">
@@ -673,10 +508,178 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
             </button>
           </div>
         </div>
-      </div>
 
-      {/* Bottom Information Tip Banner */}
-      <InfoBanner />
+        {/* SECOND / RIGHT COLUMN: MY GYMS PERFORMANCE TABLE (lg:col-span-7) */}
+        <div className="lg:col-span-7 bg-white border border-slate-200/90 rounded-2xl p-5 shadow-xs space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div className="flex items-center space-x-2.5">
+              <div className="w-8 h-8 rounded-xl bg-[#01E3E5]/12 border border-[#01E3E5]/30 text-[#008C8E] flex items-center justify-center shrink-0">
+                <Building2 className="w-4 h-4" />
+              </div>
+              <div>
+                <h3 className="text-sm font-black text-slate-900 tracking-tight">
+                  Your Gym Facilities
+                </h3>
+                <p className="text-[11px] text-slate-400 font-medium">
+                  Day pass pricing, local 10 km benchmark &amp; monthly lead inflow
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => handleNavigateTab('My Gyms', '/gyms')}
+              className="text-xs font-bold text-[#008C8E] hover:underline flex items-center space-x-1 cursor-pointer shrink-0"
+            >
+              <span>Manage All</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          {gyms.length > 0 ? (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs min-w-[520px]">
+                <thead>
+                  <tr className="border-b border-slate-100 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                    <th className="py-2.5 px-3">Gym Facility</th>
+                    <th className="py-2.5 px-3">Pass / 10km Avg</th>
+                    <th className="py-2.5 px-3 text-center">Month Leads</th>
+                    <th className="py-2.5 px-3 text-center">Status</th>
+                    <th className="py-2.5 px-2 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 font-medium">
+                  {gyms.map((gym) => {
+                    const gymSlug = gym.slug || gym.gymName.toLowerCase().replace(/\s+/g, '-');
+                    const gymId = gym._id || gym.id;
+
+                    const gymThisMonthLeadsCount = thisMonthLeads.filter((l) => {
+                      const leadGymId = typeof l.gym === 'object' ? l.gym?._id || l.gym?.id : l.gym;
+                      return (
+                        leadGymId === gymId ||
+                        l.gymSlug === gym.slug ||
+                        (l.gymName && gym.gymName && l.gymName.toLowerCase() === gym.gymName.toLowerCase())
+                      );
+                    }).length;
+
+                    const isLive = gym.status === 'Live' || gym.status === 'APPROVED';
+                    const isPending = gym.status === 'Pending' || gym.status === 'PENDING_APPROVAL';
+
+                    return (
+                      <tr key={gymId || gymSlug} className="hover:bg-slate-50/70 transition-colors">
+                        <td className="py-3 px-3">
+                          <div
+                            onClick={() => handleNavigateTab('My Gyms', `/gyms/${gymSlug}`)}
+                            className="font-bold text-slate-900 hover:text-[#008C8E] cursor-pointer transition-colors truncate max-w-[180px]"
+                            title={gym.gymName}
+                          >
+                            {gym.gymName}
+                          </div>
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-400 mt-0.5">
+                            <span className="inline-flex items-center space-x-1 truncate max-w-[120px]">
+                              <MapPin className="h-3 w-3 shrink-0" />
+                              <span className="truncate">{gym.city || gym.address || 'Location'}</span>
+                            </span>
+                            {gym.gymId && (
+                              <span className="font-mono font-bold text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">
+                                {gym.gymId}
+                              </span>
+                            )}
+                          </div>
+                        </td>
+
+                        <td className="py-3 px-3 whitespace-nowrap">
+                          <span className="font-bold text-slate-900">₹{gym.dayPassPrice || 0}</span>
+                          <span className="text-slate-400 mx-1">/</span>
+                          <span
+                            className="text-[11px] font-semibold text-[#008C8E]"
+                            title="Average price of gyms within 10 km"
+                          >
+                            ₹{getGymNearbyAvgPrice(gym)} avg
+                          </span>
+                        </td>
+
+                        <td className="py-3 px-3 text-center">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-lg bg-[#01E3E5]/10 text-[#007678] font-bold text-[11px]">
+                            {gymThisMonthLeadsCount}
+                          </span>
+                        </td>
+
+                        <td className="py-3 px-3 text-center">
+                          <span
+                            className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                              isLive
+                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                : isPending
+                                ? 'bg-amber-50 text-amber-700 border-amber-200'
+                                : 'bg-slate-100 text-slate-600 border-slate-200'
+                            }`}
+                          >
+                            <span
+                              className={`h-1.5 w-1.5 rounded-full ${
+                                isLive ? 'bg-emerald-500' : isPending ? 'bg-amber-500' : 'bg-slate-400'
+                              }`}
+                            />
+                            <span>{isLive ? 'Live' : isPending ? 'Pending' : 'Draft'}</span>
+                          </span>
+                        </td>
+
+                        <td className="py-3 px-2 text-right">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleNavigateTab(
+                                'Customer Leads',
+                                `/leads?gym=${encodeURIComponent(gym.slug || gym.gymName)}`
+                              )
+                            }
+                            className="text-[#008C8E] hover:underline font-bold text-[11px] cursor-pointer whitespace-nowrap"
+                          >
+                            View Leads
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <div className="py-10 text-center space-y-3">
+              <div className="w-11 h-11 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+                <Building2 className="h-5 w-5" />
+              </div>
+              <div>
+                <h4 className="text-sm font-bold text-slate-800">No Gyms Registered Yet</h4>
+                <p className="text-xs text-slate-500 max-w-sm mx-auto mt-1">
+                  Add your gym facility to start getting discovered by customers and receiving pass bookings.
+                </p>
+              </div>
+              {canCreateGym && (
+                <button
+                  type="button"
+                  onClick={() => handleNavigateTab('My Gyms', '/gyms/new')}
+                  className="px-4 py-2 bg-[#01E3E5] text-[#060E1E] text-xs font-bold rounded-xl shadow-xs hover:bg-[#00C8CB] transition-colors cursor-pointer"
+                >
+                  + Add First Gym
+                </button>
+              )}
+            </div>
+          )}
+
+          <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] text-slate-400">
+            <span>{gyms.length} total registered {gyms.length === 1 ? 'facility' : 'facilities'}</span>
+            <button
+              type="button"
+              onClick={() => handleNavigateTab('My Gyms', '/gyms')}
+              className="text-slate-600 hover:text-slate-900 font-bold flex items-center space-x-1 cursor-pointer"
+            >
+              <span>View full gym list</span>
+              <ChevronRight className="h-3 w-3" />
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

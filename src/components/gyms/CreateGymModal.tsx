@@ -15,6 +15,11 @@ import { gymService } from '../../api/gymService';
 import type { GymItem } from '../../types';
 import { LocationPickerMap } from '../common/LocationPickerMap';
 import { calculateNearbyAveragePrices } from '../../utils/geoUtils';
+import {
+  POPULAR_GYM_RULES,
+  DEFAULT_GYM_RULES,
+  formatGymRules,
+} from '../../utils/gymRules';
 
 interface CreateGymModalProps {
   isOpen: boolean;
@@ -73,7 +78,8 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
   const [latitude, setLatitude] = useState('12.9716');
   const [longitude, setLongitude] = useState('77.5946');
   const [description, setDescription] = useState('');
-  const [gymRules, setGymRules] = useState('');
+  const [gymRulesList, setGymRulesList] = useState<string[]>(DEFAULT_GYM_RULES);
+  const [customRule, setCustomRule] = useState('');
   const [rawTemplate, setRawTemplate] = useState('');
   const [templateId, setTemplateId] = useState<number | null>(null);
   const [isDescriptionManuallyEdited, setIsDescriptionManuallyEdited] = useState(false);
@@ -141,7 +147,7 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  // Average Price Suggestions State (computed from nearest 3 km gyms)
+  // Average Price Suggestions State (computed from nearest 10 km gyms)
   const [platformGyms, setPlatformGyms] = useState<GymItem[]>([]);
 
   useEffect(() => {
@@ -164,7 +170,7 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
   }, [isOpen]);
 
   const avgPrices = useMemo(() => {
-    return calculateNearbyAveragePrices(platformGyms, latitude, longitude, 3);
+    return calculateNearbyAveragePrices(platformGyms, latitude, longitude, 10);
   }, [platformGyms, latitude, longitude]);
 
   const handleApplyAllAverages = () => {
@@ -235,7 +241,7 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
         monthlyMembershipPrice: monthlyPrice ? Number(monthlyPrice) : undefined,
         threeMonthMembershipPrice: threeMonthPrice ? Number(threeMonthPrice) : undefined,
         description: description.trim(),
-        gymRules: gymRules.trim(),
+        gymRules: formatGymRules(gymRulesList),
         descriptionTemplateId: templateId || undefined,
         facilities,
         photos: selectedPhotos,
@@ -631,17 +637,95 @@ export function CreateGymModal({ isOpen, onClose, onGymCreated, providerId }: Cr
           </div>
 
           {/* Gym Rules */}
-          <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-slate-700 block">
-              Gym Rules
-            </label>
-            <textarea
-              rows={2}
-              value={gymRules}
-              onChange={(e) => setGymRules(e.target.value)}
-              placeholder="e.g. Carry clean indoor shoes, wipe down equipment after use, bring a workout towel..."
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#01E3E5] focus:bg-white transition-all"
-            />
+          <div className="space-y-3 pt-2 border-t border-slate-100">
+            <div className="flex items-center justify-between">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                Gym Rules
+              </h4>
+              <span className="text-[11px] text-slate-400 font-medium">
+                {gymRulesList.length} selected
+              </span>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {POPULAR_GYM_RULES.map((rule) => {
+                const isSelected = gymRulesList.includes(rule);
+                return (
+                  <button
+                    type="button"
+                    key={rule}
+                    onClick={() =>
+                      setGymRulesList((prev) =>
+                        prev.includes(rule) ? prev.filter((r) => r !== rule) : [...prev, rule]
+                      )
+                    }
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all flex items-center space-x-1.5 border ${
+                      isSelected
+                        ? 'bg-[#01E3E5] border-[#01E3E5] text-[#060E1E] font-bold'
+                        : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    <span>{isSelected ? '✓' : '+'}</span>
+                    <span>{rule}</span>
+                  </button>
+                );
+              })}
+
+              {gymRulesList
+                .filter((r) => !POPULAR_GYM_RULES.includes(r))
+                .map((custom) => (
+                  <span
+                    key={custom}
+                    className="px-3 py-1.5 rounded-full text-xs font-bold bg-[#01E3E5] text-[#060E1E] flex items-center space-x-1.5"
+                  >
+                    <span>✓</span>
+                    <span>{custom}</span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setGymRulesList((prev) => prev.filter((r) => r !== custom))
+                      }
+                      className="hover:bg-black/10 rounded-full p-0.5 ml-1 transition-colors cursor-pointer"
+                      title="Remove custom rule"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </span>
+                ))}
+            </div>
+
+            <div className="flex items-center gap-2 pt-1">
+              <input
+                type="text"
+                value={customRule}
+                onChange={(e) => setCustomRule(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const trimmed = customRule.trim();
+                    if (trimmed && !gymRulesList.includes(trimmed)) {
+                      setGymRulesList((prev) => [...prev, trimmed]);
+                    }
+                    setCustomRule('');
+                  }
+                }}
+                placeholder="Add your own, e.g. Keep bags in lockers"
+                className="flex-1 px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#01E3E5]"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  const trimmed = customRule.trim();
+                  if (trimmed && !gymRulesList.includes(trimmed)) {
+                    setGymRulesList((prev) => [...prev, trimmed]);
+                  }
+                  setCustomRule('');
+                }}
+                className="px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded-xl text-xs font-bold transition-all cursor-pointer shadow-2xs"
+              >
+                Add
+              </button>
+            </div>
           </div>
 
           {/* Photos */}

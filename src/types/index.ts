@@ -7,6 +7,7 @@ export interface RequestLead {
 
 export type TabType =
   | 'Dashboard'
+  | 'Analysis'
   | 'My Gyms'
   | 'My Gym'
   | 'Customer Leads'
@@ -174,6 +175,7 @@ export interface IPriceHistoryRecord {
 export interface GymItem {
   _id?: string;
   id?: string;
+  gymId?: string;
   provider?: string;
   gymName: string;
   slug: string;

@@ -15,7 +15,7 @@ export function DashboardSkeleton() {
       </div>
 
       {/* 4 KPI Cards Skeleton */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {[1, 2, 3, 4].map((i) => (
           <div
             key={i}
@@ -37,18 +37,6 @@ export function DashboardSkeleton() {
 
       {/* Main Grid Skeleton */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-7 bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-            <div className="h-5 w-40 bg-slate-200 rounded" />
-            <div className="h-4 w-20 bg-slate-100 rounded" />
-          </div>
-          <div className="space-y-3">
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="h-12 bg-slate-50 rounded-xl" />
-            ))}
-          </div>
-        </div>
-
         <div className="lg:col-span-5 bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div className="h-5 w-40 bg-slate-200 rounded" />
@@ -66,6 +54,18 @@ export function DashboardSkeleton() {
                 </div>
                 <div className="h-5 w-16 bg-slate-200 rounded-full" />
               </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="lg:col-span-7 bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div className="h-5 w-40 bg-slate-200 rounded" />
+            <div className="h-4 w-20 bg-slate-100 rounded" />
+          </div>
+          <div className="space-y-3">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="h-12 bg-slate-50 rounded-xl" />
             ))}
           </div>
         </div>

@@ -336,89 +336,89 @@ export function CustomerLeadsPage({
         </button>
       </div>
 
-      {/* 2. CLICKABLE KPI STATUS CARDS */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* 2. CLICKABLE KPI STATUS CARDS (2x2 on Mobile) */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {/* Card 1: Total Leads */}
         <div
           onClick={() => handleStatusChange('All')}
-          className={`bg-white rounded-2xl p-5 border shadow-xs flex items-center space-x-4 cursor-pointer transition-all ${
+          className={`bg-white rounded-2xl p-3.5 sm:p-5 border shadow-xs flex items-center space-x-3 sm:space-x-4 cursor-pointer transition-all ${
             selectedStatus === 'All'
               ? 'border-[#060E1E] ring-2 ring-[#060E1E]/10'
               : 'border-slate-200/80 hover:border-slate-300'
           }`}
         >
-          <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700 flex items-center justify-center shrink-0">
-            <Users className="w-5 h-5 stroke-[1.75]" />
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700 flex items-center justify-center shrink-0">
+            <Users className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.75]" />
           </div>
           <div className="min-w-0">
-            <div className="text-2xl font-black text-slate-900 leading-none">
+            <div className="text-xl sm:text-2xl font-black text-slate-900 leading-none">
               {isLoading && leads.length === 0 ? '-' : totalCount}
             </div>
-            <p className="text-xs font-bold text-slate-700 mt-1">Total Leads</p>
-            <p className="text-[11px] text-slate-400">Across all gyms</p>
+            <p className="text-[11px] sm:text-xs font-bold text-slate-700 mt-1 truncate">Total Leads</p>
+            <p className="text-[10px] sm:text-[11px] text-slate-400 truncate">All gyms</p>
           </div>
         </div>
 
         {/* Card 2: New */}
         <div
           onClick={() => handleStatusChange('NEW')}
-          className={`bg-white rounded-2xl p-5 border shadow-xs flex items-center space-x-4 cursor-pointer transition-all ${
+          className={`bg-white rounded-2xl p-3.5 sm:p-5 border shadow-xs flex items-center space-x-3 sm:space-x-4 cursor-pointer transition-all ${
             selectedStatus === 'NEW'
               ? 'border-sky-600 ring-2 ring-sky-500/20'
               : 'border-slate-200/80 hover:border-slate-300'
           }`}
         >
-          <div className="w-12 h-12 rounded-xl bg-sky-50 border border-sky-100 text-sky-600 flex items-center justify-center shrink-0">
-            <Clock className="w-5 h-5 stroke-[1.75]" />
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-sky-50 border border-sky-100 text-sky-600 flex items-center justify-center shrink-0">
+            <Clock className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.75]" />
           </div>
           <div className="min-w-0">
-            <div className="text-2xl font-black text-slate-900 leading-none">
+            <div className="text-xl sm:text-2xl font-black text-slate-900 leading-none">
               {isLoading && leads.length === 0 ? '-' : newCount}
             </div>
-            <p className="text-xs font-bold text-slate-700 mt-1">New Inquiries</p>
-            <p className="text-[11px] text-sky-600 font-medium">Needs action</p>
+            <p className="text-[11px] sm:text-xs font-bold text-slate-700 mt-1 truncate">New Inquiries</p>
+            <p className="text-[10px] sm:text-[11px] text-sky-600 font-medium truncate">Needs action</p>
           </div>
         </div>
 
         {/* Card 3: Contacted */}
         <div
           onClick={() => handleStatusChange('CONTACTED')}
-          className={`bg-white rounded-2xl p-5 border shadow-xs flex items-center space-x-4 cursor-pointer transition-all ${
+          className={`bg-white rounded-2xl p-3.5 sm:p-5 border shadow-xs flex items-center space-x-3 sm:space-x-4 cursor-pointer transition-all ${
             selectedStatus === 'CONTACTED'
               ? 'border-amber-600 ring-2 ring-amber-500/20'
               : 'border-slate-200/80 hover:border-slate-300'
           }`}
         >
-          <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-100 text-amber-600 flex items-center justify-center shrink-0">
-            <PhoneCall className="w-5 h-5 stroke-[1.75]" />
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-amber-50 border border-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+            <PhoneCall className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.75]" />
           </div>
           <div className="min-w-0">
-            <div className="text-2xl font-black text-slate-900 leading-none">
+            <div className="text-xl sm:text-2xl font-black text-slate-900 leading-none">
               {isLoading && leads.length === 0 ? '-' : contactedCount}
             </div>
-            <p className="text-xs font-bold text-slate-700 mt-1">Contacted</p>
-            <p className="text-[11px] text-amber-600 font-medium">In follow-up</p>
+            <p className="text-[11px] sm:text-xs font-bold text-slate-700 mt-1 truncate">Contacted</p>
+            <p className="text-[10px] sm:text-[11px] text-amber-600 font-medium truncate">In follow-up</p>
           </div>
         </div>
 
         {/* Card 4: Closed */}
         <div
           onClick={() => handleStatusChange('CLOSED')}
-          className={`bg-white rounded-2xl p-5 border shadow-xs flex items-center space-x-4 cursor-pointer transition-all ${
+          className={`bg-white rounded-2xl p-3.5 sm:p-5 border shadow-xs flex items-center space-x-3 sm:space-x-4 cursor-pointer transition-all ${
             selectedStatus === 'CLOSED'
               ? 'border-emerald-600 ring-2 ring-emerald-500/20'
               : 'border-slate-200/80 hover:border-slate-300'
           }`}
         >
-          <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
-            <CheckCircle2 className="w-5 h-5 stroke-[1.75]" />
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.75]" />
           </div>
           <div className="min-w-0">
-            <div className="text-2xl font-black text-emerald-700 leading-none">
+            <div className="text-xl sm:text-2xl font-black text-emerald-700 leading-none">
               {isLoading && leads.length === 0 ? '-' : closedCount}
             </div>
-            <p className="text-xs font-bold text-slate-700 mt-1">Closed / Joined</p>
-            <p className="text-[11px] text-slate-400">Converted visits</p>
+            <p className="text-[11px] sm:text-xs font-bold text-slate-700 mt-1 truncate">Closed / Joined</p>
+            <p className="text-[10px] sm:text-[11px] text-slate-400 truncate">Converted</p>
           </div>
         </div>
       </div>
@@ -460,7 +460,7 @@ export function CustomerLeadsPage({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Name, phone, or message..."
+                placeholder="Search by name or phone..."
                 className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-9 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#01E3E5] focus:bg-white transition-all"
               />
               {searchQuery && (
@@ -587,7 +587,6 @@ export function CustomerLeadsPage({
               <thead className="bg-slate-50/70 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider text-[11px]">
                 <tr>
                   <th className="px-3.5 sm:px-6 py-3 sm:py-4">Customer</th>
-                  <th className="px-3.5 sm:px-6 py-3 sm:py-4">Customer Message</th>
                   <th className="px-3.5 sm:px-6 py-3 sm:py-4">Status</th>
                   <th className="px-3.5 sm:px-6 py-3 sm:py-4 text-right">Actions</th>
                 </tr>
@@ -659,13 +658,6 @@ export function CustomerLeadsPage({
                             </div>
                           </div>
                         </div>
-                      </td>
-
-                      {/* Customer Message */}
-                      <td className="px-3.5 sm:px-6 py-3.5 sm:py-4 max-w-md">
-                        <p className="text-slate-700 line-clamp-2 text-xs leading-relaxed">
-                          {lead.message || 'Customer requested day-pass assistance.'}
-                        </p>
                       </td>
 
                       {/* Status Badge */}

@@ -2,11 +2,9 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
-  Phone,
   Building2,
   Calendar,
   AlertCircle,
-  MessageSquare,
   ExternalLink,
   User,
   ShieldCheck,
@@ -166,7 +164,6 @@ export function LeadDetailsPage({ leadId, onBack, onNavigateGym }: LeadDetailsPa
   }
 
   const activePhone = lead.editedPhone || lead.customerPhone || '';
-  const cleanPhone = activePhone.replace(/[^0-9]/g, '');
   const isEdited = Boolean(lead.editedPhone && lead.editedPhone !== (lead.originalPhone || lead.customerPhone));
   const initials = lead.customerName
     ? lead.customerName
@@ -181,7 +178,7 @@ export function LeadDetailsPage({ leadId, onBack, onNavigateGym }: LeadDetailsPa
   return (
     <div className="space-y-6">
       {/* 1. TOP NAVIGATION & BACK BUTTON */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+      <div className="flex items-center justify-between gap-3">
         <button
           onClick={handleBack}
           className="inline-flex items-center space-x-2 text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors cursor-pointer group self-start"
@@ -191,27 +188,6 @@ export function LeadDetailsPage({ leadId, onBack, onNavigateGym }: LeadDetailsPa
           </div>
           <span>Back to Customer Leads</span>
         </button>
-
-        {/* Action Shortcuts */}
-        <div className="flex items-center space-x-2.5 w-full sm:w-auto">
-          <a
-            href={`tel:${activePhone}`}
-            className="flex-1 sm:flex-initial px-4 py-2 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold rounded-xl transition-all shadow-xs flex items-center justify-center space-x-1.5"
-          >
-            <Phone className="h-3.5 w-3.5 text-[#008C8E]" />
-            <span>Call Customer</span>
-          </a>
-
-          <a
-            href={`https://wa.me/${cleanPhone}`}
-            target="_blank"
-            rel="noreferrer"
-            className="flex-1 sm:flex-initial px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition-all shadow-xs flex items-center justify-center space-x-1.5"
-          >
-            <MessageSquare className="h-3.5 w-3.5" />
-            <span>WhatsApp</span>
-          </a>
-        </div>
       </div>
 
       {/* 2. CUSTOMER LEAD HEADER BANNER */}
@@ -289,18 +265,14 @@ export function LeadDetailsPage({ leadId, onBack, onNavigateGym }: LeadDetailsPa
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
         {/* Left 2 Cols: Message, Inquiry Details, Notes */}
         <div className="lg:col-span-2 space-y-4 sm:space-y-6">
-          {/* Customer Message Card */}
+          {/* Inquiry Details Card */}
           <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-6 shadow-xs space-y-3">
             <h3 className="text-sm font-bold text-slate-900 flex items-center space-x-2">
-              <MessageSquare className="h-4 w-4 text-[#008C8E]" />
-              <span>Customer Message & Inquiry</span>
+              <Calendar className="h-4 w-4 text-[#008C8E]" />
+              <span>Inquiry Details</span>
             </h3>
 
-            <div className="p-3.5 sm:p-4 rounded-xl bg-slate-50/80 border border-slate-200/60 text-slate-700 text-xs leading-relaxed italic">
-              "{lead.message || 'No written message provided by customer.'}"
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-2 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-1 text-xs">
               <div>
                 <span className="text-[11px] font-semibold text-slate-400 uppercase block">Preferred Date</span>
                 <span className="font-bold text-slate-800 mt-0.5 block">{lead.preferredDate || 'Anytime'}</span>

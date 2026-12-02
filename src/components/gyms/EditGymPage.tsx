@@ -27,6 +27,11 @@ import { EditGymSkeleton } from '../skeletons';
 import { LocationPickerMap } from '../common/LocationPickerMap';
 import { OperatingScheduleManager } from '../common/OperatingScheduleManager';
 import { calculateNearbyAveragePrices } from '../../utils/geoUtils';
+import {
+  POPULAR_GYM_RULES,
+  parseGymRules,
+  formatGymRules,
+} from '../../utils/gymRules';
 
 const POPULAR_FACILITIES = [
   'Cardio Equipment',
@@ -93,9 +98,9 @@ export function EditGymPage() {
     });
   }, []);
 
-  // Compute nearby 3km average prices dynamically
+  // Compute nearby 10km average prices dynamically
   const avgPrices = useMemo(() => {
-    return calculateNearbyAveragePrices(platformGyms, latitude, longitude, 3);
+    return calculateNearbyAveragePrices(platformGyms, latitude, longitude, 10);
   }, [platformGyms, latitude, longitude]);
 
   const handleApplyAllAverages = () => {
@@ -105,7 +110,8 @@ export function EditGymPage() {
     setThreeMonthPrice(String(avgPrices.threeMonth));
   };
   const [description, setDescription] = useState<string>('');
-  const [gymRules, setGymRules] = useState<string>('');
+  const [gymRulesList, setGymRulesList] = useState<string[]>([]);
+  const [customRule, setCustomRule] = useState<string>('');
   const [facilities, setFacilities] = useState<string[]>([]);
   const [openingHours, setOpeningHours] = useState<IOpeningHour[]>([]);
 
@@ -175,7 +181,7 @@ export function EditGymPage() {
         setLatitude(gym.gpsLocation?.latitude ? String(gym.gpsLocation.latitude) : '');
         setLongitude(gym.gpsLocation?.longitude ? String(gym.gpsLocation.longitude) : '');
         setDescription(gym.description || '');
-        setGymRules(gym.gymRules || '');
+        setGymRulesList(parseGymRules(gym.gymRules));
         setFacilities(gym.facilities || []);
 
         if (gym.openingHours && gym.openingHours.length > 0) {
@@ -213,6 +219,22 @@ export function EditGymPage() {
     );
   };
 
+  // Gym rule toggle & custom add
+  const toggleRule = (rule: string) => {
+    setGymRulesList((prev) =>
+      prev.includes(rule) ? prev.filter((r) => r !== rule) : [...prev, rule]
+    );
+  };
+
+  const handleAddCustomRule = () => {
+    const trimmed = customRule.trim();
+    if (!trimmed) return;
+    if (!gymRulesList.includes(trimmed)) {
+      setGymRulesList((prev) => [...prev, trimmed]);
+    }
+    setCustomRule('');
+  };
+
   // Save Basic Details
   const handleSaveDetails = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -243,7 +265,7 @@ export function EditGymPage() {
       status,
       dayPassPrice: parseFloat(dayPassPrice) || 0,
       description: description.trim(),
-      gymRules: gymRules.trim(),
+      gymRules: formatGymRules(gymRulesList),
       facilities,
       openingHours,
     };
@@ -717,17 +739,85 @@ export function EditGymPage() {
           </div>
 
           {/* Sub-section C2: Gym Rules */}
-          <div className="pt-2 border-t border-slate-100 space-y-1.5">
-            <label className="block text-xs font-bold text-slate-900">
-              Gym Rules
-            </label>
-            <textarea
-              rows={3}
-              value={gymRules}
-              onChange={(e) => setGymRules(e.target.value)}
-              placeholder="e.g. Carry clean indoor shoes, wipe down equipment after use, bring a workout towel..."
-              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#01E3E5]/25 focus:border-[#01E3E5] leading-relaxed transition-all resize-y"
-            />
+          <div className="pt-2 border-t border-slate-100 space-y-3">
+            <div className="flex items-center justify-between">
+              <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+                Gym Rules
+              </h3>
+              <span className="text-[11px] text-slate-400 font-medium">
+                {gymRulesList.length} Selected
+              </span>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {POPULAR_GYM_RULES.map((rule) => {
+                const isSelected = gymRulesList.includes(rule);
+                return (
+                  <button
+                    key={rule}
+                    type="button"
+                    onClick={() => toggleRule(rule)}
+                    className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center space-x-1.5 cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#01E3E5] text-[#060E1E] font-bold shadow-xs'
+                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-800'
+                    }`}
+                  >
+                    {isSelected ? (
+                      <Check className="h-3.5 w-3.5 stroke-[3] text-[#060E1E]" />
+                    ) : (
+                      <span className="h-1.5 w-1.5 rounded-full bg-slate-300" />
+                    )}
+                    <span>{rule}</span>
+                  </button>
+                );
+              })}
+
+              {/* Custom gym rules */}
+              {gymRulesList
+                .filter((r) => !POPULAR_GYM_RULES.includes(r))
+                .map((rule) => (
+                  <span
+                    key={rule}
+                    className="px-3 py-2 rounded-xl text-xs font-bold flex items-center space-x-1.5 bg-[#01E3E5] text-[#060E1E] shadow-xs animate-in fade-in"
+                  >
+                    <Check className="h-3.5 w-3.5 stroke-[3] text-[#060E1E]" />
+                    <span>{rule}</span>
+                    <button
+                      type="button"
+                      onClick={() => toggleRule(rule)}
+                      className="ml-1 hover:bg-black/15 rounded-full p-0.5 transition-colors cursor-pointer"
+                      title={`Remove ${rule}`}
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </span>
+                ))}
+            </div>
+
+            {/* Add Custom Rule Input */}
+            <div className="flex items-center gap-2 pt-1">
+              <input
+                type="text"
+                value={customRule}
+                onChange={(e) => setCustomRule(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleAddCustomRule();
+                  }
+                }}
+                placeholder="Add your own, e.g. Keep bags in lockers"
+                className="flex-1 px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#01E3E5]/25 focus:border-[#01E3E5]"
+              />
+              <button
+                type="button"
+                onClick={handleAddCustomRule}
+                className="px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded-xl text-xs font-bold transition-all cursor-pointer shadow-2xs"
+              >
+                Add
+              </button>
+            </div>
           </div>
 
           {/* Sub-section D: Facilities & Amenities */}

@@ -15,6 +15,11 @@ import { useAuth } from '../../context/AuthContext';
 import { LocationPickerMap } from '../common/LocationPickerMap';
 import { OperatingScheduleManager } from '../common/OperatingScheduleManager';
 import { calculateNearbyAveragePrices } from '../../utils/geoUtils';
+import {
+  POPULAR_GYM_RULES,
+  DEFAULT_GYM_RULES,
+  formatGymRules,
+} from '../../utils/gymRules';
 
 const POPULAR_FACILITIES = [
   'Cardio Equipment',
@@ -29,16 +34,6 @@ const POPULAR_FACILITIES = [
   'Parking',
   'Yoga Studio',
   'Juice Bar & Café',
-];
-
-const DEFAULT_DAYS = [
-  'Monday',
-  'Tuesday',
-  'Wednesday',
-  'Thursday',
-  'Friday',
-  'Saturday',
-  'Sunday',
 ];
 
 const PHOTO_PRESETS = [
@@ -77,7 +72,7 @@ export function CreateGymPage() {
   const [gymName, setGymName] = useState<string>('');
   const [phoneNumber, setPhoneNumber] = useState<string>(user?.phone || '');
   const [address, setAddress] = useState<string>('');
-  const [city, setCity] = useState<string>('Bangalore');
+  const [city, setCity] = useState<string>('');
   const [facilityType, setFacilityType] = useState<string>('Unisex');
   const [status, setStatus] = useState<'APPROVED' | 'DRAFT'>('APPROVED');
   const [dayPassPrice, setDayPassPrice] = useState<string>('150');
@@ -105,9 +100,9 @@ export function CreateGymPage() {
     };
   }, []);
 
-  // Compute nearby 3km average prices dynamically
+  // Compute nearby 10km average prices dynamically
   const avgPrices = useMemo(() => {
-    return calculateNearbyAveragePrices(platformGyms, latitude, longitude, 3);
+    return calculateNearbyAveragePrices(platformGyms, latitude, longitude, 10);
   }, [platformGyms, latitude, longitude]);
 
   const handleApplyAllAverages = () => {
@@ -119,7 +114,8 @@ export function CreateGymPage() {
 
   // Gym Description & Template State
   const [description, setDescription] = useState<string>('');
-  const [gymRules, setGymRules] = useState<string>('');
+  const [gymRulesList, setGymRulesList] = useState<string[]>(DEFAULT_GYM_RULES);
+  const [customRule, setCustomRule] = useState<string>('');
   const [rawTemplate, setRawTemplate] = useState<string>('');
   const [templateId, setTemplateId] = useState<number | null>(null);
   const [isDescriptionManuallyEdited, setIsDescriptionManuallyEdited] = useState<boolean>(false);
@@ -174,14 +170,14 @@ export function CreateGymPage() {
   ]);
   const [customFacility, setCustomFacility] = useState<string>('');
 
-  const [openingHours, setOpeningHours] = useState<IOpeningHour[]>(
-    DEFAULT_DAYS.map((day) => ({
-      day,
+  const [openingHours, setOpeningHours] = useState<IOpeningHour[]>([
+    {
+      day: 'Monday',
       open: '06:00 AM',
       close: '10:00 PM',
-      isClosed: day === 'Sunday',
-    }))
-  );
+      isClosed: false,
+    },
+  ]);
 
   // Photos State
   const [photos, setPhotos] = useState<string[]>([
@@ -212,6 +208,22 @@ export function CreateGymPage() {
       setFacilities((prev) => [...prev, trimmed]);
     }
     setCustomFacility('');
+  };
+
+  // Toggle & Custom Gym Rules
+  const toggleRule = (rule: string) => {
+    setGymRulesList((prev) =>
+      prev.includes(rule) ? prev.filter((r) => r !== rule) : [...prev, rule]
+    );
+  };
+
+  const handleAddCustomRule = () => {
+    const trimmed = customRule.trim();
+    if (!trimmed) return;
+    if (!gymRulesList.includes(trimmed)) {
+      setGymRulesList((prev) => [...prev, trimmed]);
+    }
+    setCustomRule('');
   };
 
   // Handle S3 Direct File Upload
@@ -306,7 +318,7 @@ export function CreateGymPage() {
       dayPassPrice: dayPass,
       gymType: facilityType,
       description: description.trim(),
-      gymRules: gymRules.trim(),
+      gymRules: formatGymRules(gymRulesList),
       descriptionTemplateId: templateId || undefined,
       facilities,
       openingHours,
@@ -457,12 +469,6 @@ export function CreateGymPage() {
         </div>
       )}
 
-      {/* Cyan Banner: Pre-approved No Verification */}
-      <div className="p-3.5 bg-[#01E3E5]/10 border border-[#01E3E5]/30 rounded-xl flex items-center space-x-2.5 text-xs text-[#007678] font-medium">
-        <CheckCircle2 className="h-4 w-4 text-[#008C8E] shrink-0" />
-        <span>No verification needed. Gyms added are pre-approved and go live immediately.</span>
-      </div>
-
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* ============================================================== */}
         {/* CARD 1: BASIC DETAILS                                          */}
@@ -485,7 +491,7 @@ export function CreateGymPage() {
               </div>
             </div>
             <div className="px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-[11px] font-mono font-bold">
-              {user?.providerId || 'GYMON-PROID00007'}
+              {user?.providerId || 'GNP-26-00001'}
             </div>
           </div>
 
@@ -519,15 +525,14 @@ export function CreateGymPage() {
 
               <div className="space-y-1.5">
                 <label className="text-xs font-bold text-slate-700">City *</label>
-                <select
+                <input
+                  type="text"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:border-[#01E3E5] focus:ring-1 focus:ring-[#01E3E5] cursor-pointer"
-                >
-                  {['Bangalore', 'Kochi', 'Mumbai', 'Delhi', 'Hyderabad', 'Chennai', 'Pune', 'Kolkata', 'Ahmedabad', 'Trivandrum', 'Calicut', 'Goa'].map((c) => (
-                    <option key={c} value={c}>{c}</option>
-                  ))}
-                </select>
+                  placeholder="e.g. Bangalore"
+                  required
+                  className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#01E3E5] focus:ring-1 focus:ring-[#01E3E5]"
+                />
               </div>
 
               <div className="space-y-1.5">
@@ -537,7 +542,7 @@ export function CreateGymPage() {
                   onChange={(e) => setFacilityType(e.target.value)}
                   className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:border-[#01E3E5] focus:ring-1 focus:ring-[#01E3E5] cursor-pointer"
                 >
-                  {['Unisex', 'Men Only', 'Women Only', 'CrossFit & Functional', 'Powerlifting Gym', '24/7 Access Club', 'Premium Fitness Center'].map((t) => (
+                  {['Unisex', 'Men Only', 'Women Only'].map((t) => (
                     <option key={t} value={t}>{t}</option>
                   ))}
                 </select>
@@ -565,16 +570,25 @@ export function CreateGymPage() {
         <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="text-sm font-bold text-slate-900">Pricing (₹ INR)</h2>
-              <p className="text-xs text-slate-500">Based on the average of nearby gyms.</p>
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-sm font-bold text-slate-900">Pricing (₹ INR)</h2>
+                <span className="text-[10px] font-bold text-[#007678] bg-[#01E3E5]/10 px-2 py-0.5 rounded-full border border-[#01E3E5]/30">
+                  10 km Avg Benchmark
+                </span>
+              </div>
+              <p className="text-xs text-slate-500 mt-0.5">
+                {avgPrices
+                  ? avgPrices.label
+                  : 'Suggested prices are calculated from the average of gyms within a 10 km radius.'}
+              </p>
             </div>
             {avgPrices && (
               <button
                 type="button"
                 onClick={handleApplyAllAverages}
-                className="text-xs font-bold text-[#008C8E] hover:text-[#006B6D] bg-[#01E3E5]/10 hover:bg-[#01E3E5]/20 px-3.5 py-1.5 rounded-xl border border-[#01E3E5]/35 transition-all cursor-pointer self-start sm:self-auto"
+                className="text-xs font-bold text-[#008C8E] hover:text-[#006B6D] bg-[#01E3E5]/10 hover:bg-[#01E3E5]/20 px-3.5 py-1.5 rounded-xl border border-[#01E3E5]/35 transition-all cursor-pointer self-start sm:self-auto shrink-0"
               >
-                Apply suggested prices
+                Apply 10 km suggested prices
               </button>
             )}
           </div>
@@ -582,9 +596,14 @@ export function CreateGymPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
             {/* Monthly Card */}
             <div className="p-4 rounded-xl border border-slate-200/80 bg-slate-50/40 space-y-3">
-              <div>
-                <h3 className="text-xs font-bold text-slate-900">Monthly</h3>
-                <p className="text-[11px] text-slate-400">Regular 1-month plan</p>
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <h3 className="text-xs font-bold text-slate-900">Monthly</h3>
+                  <p className="text-[11px] text-slate-400">Regular 1-month membership plan</p>
+                </div>
+                <span className="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md shrink-0">
+                  Optional
+                </span>
               </div>
               <div className="relative">
                 <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">₹</span>
@@ -600,18 +619,27 @@ export function CreateGymPage() {
                 <button
                   type="button"
                   onClick={() => setMonthlyPrice(String(avgPrices.monthly))}
-                  className="text-[11px] font-bold text-[#007678] bg-[#01E3E5]/10 hover:bg-[#01E3E5]/20 border border-[#01E3E5]/30 px-2.5 py-1 rounded-lg transition-colors cursor-pointer w-full text-center"
+                  className="text-[11px] font-bold text-[#007678] bg-[#01E3E5]/10 hover:bg-[#01E3E5]/20 border border-[#01E3E5]/30 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer w-full text-center"
                 >
-                  Use ₹{avgPrices.monthly}
+                  {monthlyPrice !== '' && Number(monthlyPrice) === avgPrices.monthly
+                    ? `10 km Avg Applied: ₹${avgPrices.monthly} ✓`
+                    : `Suggested (10 km avg): ₹${avgPrices.monthly}`}
                 </button>
               )}
             </div>
 
             {/* Day pass Card */}
             <div className="p-4 rounded-xl border border-slate-200/80 bg-slate-50/40 space-y-3">
-              <div>
-                <h3 className="text-xs font-bold text-slate-900">Day pass</h3>
-                <p className="text-[11px] text-slate-400">Single entry walk-in fee</p>
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <h3 className="text-xs font-bold text-slate-900">
+                    Day pass <span className="text-rose-500">*</span>
+                  </h3>
+                  <p className="text-[11px] text-slate-400">Single-entry walk-in fee</p>
+                </div>
+                <span className="text-[10px] font-bold text-[#007678] bg-[#01E3E5]/15 px-2 py-0.5 rounded-md shrink-0">
+                  Required
+                </span>
               </div>
               <div className="relative">
                 <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">₹</span>
@@ -628,18 +656,25 @@ export function CreateGymPage() {
                 <button
                   type="button"
                   onClick={() => setDayPassPrice(String(avgPrices.dayPass))}
-                  className="text-[11px] font-bold text-[#007678] bg-[#01E3E5]/10 hover:bg-[#01E3E5]/20 border border-[#01E3E5]/30 px-2.5 py-1 rounded-lg transition-colors cursor-pointer w-full text-center"
+                  className="text-[11px] font-bold text-[#007678] bg-[#01E3E5]/10 hover:bg-[#01E3E5]/20 border border-[#01E3E5]/30 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer w-full text-center"
                 >
-                  Use ₹{avgPrices.dayPass}
+                  {dayPassPrice !== '' && Number(dayPassPrice) === avgPrices.dayPass
+                    ? `10 km Avg Applied: ₹${avgPrices.dayPass} ✓`
+                    : `Suggested (10 km avg): ₹${avgPrices.dayPass}`}
                 </button>
               )}
             </div>
 
             {/* Quarterly Card */}
             <div className="p-4 rounded-xl border border-slate-200/80 bg-slate-50/40 space-y-3">
-              <div>
-                <h3 className="text-xs font-bold text-slate-900">Quarterly</h3>
-                <p className="text-[11px] text-slate-400">3-month bundle</p>
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <h3 className="text-xs font-bold text-slate-900">Quarterly</h3>
+                  <p className="text-[11px] text-slate-400">3-month membership bundle</p>
+                </div>
+                <span className="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md shrink-0">
+                  Optional
+                </span>
               </div>
               <div className="relative">
                 <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">₹</span>
@@ -655,9 +690,11 @@ export function CreateGymPage() {
                 <button
                   type="button"
                   onClick={() => setThreeMonthPrice(String(avgPrices.threeMonth))}
-                  className="text-[11px] font-bold text-[#007678] bg-[#01E3E5]/10 hover:bg-[#01E3E5]/20 border border-[#01E3E5]/30 px-2.5 py-1 rounded-lg transition-colors cursor-pointer w-full text-center"
+                  className="text-[11px] font-bold text-[#007678] bg-[#01E3E5]/10 hover:bg-[#01E3E5]/20 border border-[#01E3E5]/30 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer w-full text-center"
                 >
-                  Use ₹{avgPrices.threeMonth}
+                  {threeMonthPrice !== '' && Number(threeMonthPrice) === avgPrices.threeMonth
+                    ? `10 km Avg Applied: ₹${avgPrices.threeMonth} ✓`
+                    : `Suggested (10 km avg): ₹${avgPrices.threeMonth}`}
                 </button>
               )}
             </div>
@@ -723,15 +760,78 @@ export function CreateGymPage() {
         {/* ============================================================== */}
         {/* CARD 4B: GYM RULES                                             */}
         {/* ============================================================== */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs space-y-3">
-          <h2 className="text-sm font-bold text-slate-900">Gym rules</h2>
-          <textarea
-            rows={3}
-            value={gymRules}
-            onChange={(e) => setGymRules(e.target.value)}
-            placeholder="e.g. Carry clean indoor shoes, wipe equipment after use, bring a workout towel..."
-            className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#01E3E5] focus:ring-1 focus:ring-[#01E3E5] leading-relaxed"
-          />
+        <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs space-y-4">
+          <div>
+            <h2 className="text-sm font-bold text-slate-900">Gym rules</h2>
+            <p className="text-xs text-slate-500">{gymRulesList.length} selected</p>
+          </div>
+
+          {/* Rules Pills */}
+          <div className="flex flex-wrap gap-2 pt-1">
+            {POPULAR_GYM_RULES.map((rule) => {
+              const isSelected = gymRulesList.includes(rule);
+              return (
+                <button
+                  key={rule}
+                  type="button"
+                  onClick={() => toggleRule(rule)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer flex items-center space-x-1.5 border ${
+                    isSelected
+                      ? 'bg-[#01E3E5] text-[#060E1E] font-bold border-[#01E3E5]'
+                      : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'
+                  }`}
+                >
+                  <span>{isSelected ? '✓' : '+'}</span>
+                  <span>{rule}</span>
+                </button>
+              );
+            })}
+
+            {/* Custom Rules rendered as active pills with remove button */}
+            {gymRulesList
+              .filter((r) => !POPULAR_GYM_RULES.includes(r))
+              .map((custom) => (
+                <span
+                  key={custom}
+                  className="px-3 py-1.5 rounded-full text-xs font-bold bg-[#01E3E5] text-[#060E1E] flex items-center space-x-1.5"
+                >
+                  <span>✓</span>
+                  <span>{custom}</span>
+                  <button
+                    type="button"
+                    onClick={() => toggleRule(custom)}
+                    className="hover:bg-black/10 rounded-full p-0.5 ml-1 transition-colors cursor-pointer"
+                    title="Remove custom rule"
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                </span>
+              ))}
+          </div>
+
+          {/* Add Custom Rule Input Row */}
+          <div className="flex items-center gap-2 pt-2">
+            <input
+              type="text"
+              value={customRule}
+              onChange={(e) => setCustomRule(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  handleAddCustomRule();
+                }
+              }}
+              placeholder="Add your own, e.g. Keep bags in lockers"
+              className="flex-1 px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#01E3E5] focus:ring-1 focus:ring-[#01E3E5]"
+            />
+            <button
+              type="button"
+              onClick={handleAddCustomRule}
+              className="px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded-xl text-xs font-bold transition-all cursor-pointer shadow-2xs"
+            >
+              Add
+            </button>
+          </div>
         </div>
 
         {/* ============================================================== */}

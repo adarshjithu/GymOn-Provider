@@ -20,6 +20,7 @@ import type { GymItem } from '../../types';
 import { gymService } from '../../api/gymService';
 import { useAuth } from '../../context/AuthContext';
 import { GymDetailsSkeleton } from '../skeletons';
+import { parseGymRules } from '../../utils/gymRules';
 
 interface GymDetailsPageProps {
   slug?: string;
@@ -198,6 +199,14 @@ export function GymDetailsPage({ slug, onBack, onEdit, onViewLeads }: GymDetails
                 <MapPin className="h-3.5 w-3.5 text-slate-400 mr-1 shrink-0" />
                 <span className="truncate">{gym.city || gym.address}</span>
               </span>
+              {gym.gymId && (
+                <>
+                  <span>&bull;</span>
+                  <span className="font-mono font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded text-[10px] sm:text-[11px] truncate">
+                    ID: {gym.gymId}
+                  </span>
+                </>
+              )}
               <span>&bull;</span>
               <span className="font-mono text-slate-400 bg-slate-100 px-2 py-0.5 rounded text-[10px] sm:text-[11px] truncate">
                 slug: {gym.slug}
@@ -282,10 +291,18 @@ export function GymDetailsPage({ slug, onBack, onEdit, onViewLeads }: GymDetails
               <AlertCircle className="h-4 w-4 text-[#008C8E]" />
               <span>Gym Rules</span>
             </h3>
-            {gym.gymRules && gym.gymRules.trim() ? (
-              <p className="text-xs text-slate-600 leading-relaxed whitespace-pre-line">
-                {gym.gymRules}
-              </p>
+            {gym.gymRules && parseGymRules(gym.gymRules).length > 0 ? (
+              <div className="flex flex-wrap gap-2 sm:gap-2.5">
+                {parseGymRules(gym.gymRules).map((rule, idx) => (
+                  <span
+                    key={idx}
+                    className="inline-flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs font-semibold text-slate-700"
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#008C8E]" />
+                    <span>{rule}</span>
+                  </span>
+                ))}
+              </div>
             ) : (
               <p className="text-xs text-slate-400 italic">No gym rules listed yet.</p>
             )}

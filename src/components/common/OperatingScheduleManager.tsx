@@ -75,27 +75,25 @@ const generateId = () => Math.random().toString(36).substring(2, 9);
  * Parses raw IOpeningHour[] into normalized 7-day schedule with multi-slots support
  */
 export function parseOpeningHoursToDaySchedules(openingHours?: IOpeningHour[]): IDaySchedule[] {
-  // Initialize standard 7-day schedule
+  // Initialize standard 7-day schedule without pre-populating Tue–Sun slots
   const schedulesMap: Record<string, IDaySchedule> = {};
   DAYS_OF_WEEK.forEach((day) => {
     schedulesMap[day] = {
       day,
-      isClosed: day === 'Sunday',
+      isClosed: false,
       slots: [],
     };
   });
 
   if (!openingHours || openingHours.length === 0) {
-    DAYS_OF_WEEK.forEach((day) => {
-      schedulesMap[day].slots = [
-        {
-          id: `${day}-slot-1`,
-          name: 'General',
-          open: '06:00 AM',
-          close: '10:00 PM',
-        },
-      ];
-    });
+    schedulesMap['Monday'].slots = [
+      {
+        id: 'Monday-slot-1',
+        name: 'General',
+        open: '06:00 AM',
+        close: '10:00 PM',
+      },
+    ];
     return DAYS_OF_WEEK.map((d) => schedulesMap[d]);
   }
 
@@ -169,17 +167,18 @@ export function parseOpeningHoursToDaySchedules(openingHours?: IOpeningHour[]): 
     }
   });
 
-  // Ensure every open day has at least 1 slot
-  DAYS_OF_WEEK.forEach((day) => {
-    if (!schedulesMap[day].isClosed && schedulesMap[day].slots.length === 0) {
-      schedulesMap[day].slots.push({
-        id: `${day}-slot-default`,
-        name: 'General',
-        open: '06:00 AM',
-        close: '10:00 PM',
-      });
-    }
-  });
+  // Ensure Monday has at least 1 default slot if nothing at all was configured
+  const hasAnyConfiguredDay =
+    customDays.length > 0 ||
+    DAYS_OF_WEEK.some((day) => schedulesMap[day].isClosed || schedulesMap[day].slots.length > 0);
+  if (!hasAnyConfiguredDay) {
+    schedulesMap['Monday'].slots.push({
+      id: 'Monday-slot-default',
+      name: 'General',
+      open: '06:00 AM',
+      close: '10:00 PM',
+    });
+  }
 
   return [...DAYS_OF_WEEK.map((d) => schedulesMap[d]), ...customDays];
 }
@@ -191,7 +190,12 @@ export function serializeSchedulesToOpeningHours(schedules: IDaySchedule[]): IOp
   const result: IOpeningHour[] = [];
 
   schedules.forEach((daySched) => {
-    if (daySched.isClosed || daySched.slots.length === 0) {
+    if (!daySched.isClosed && daySched.slots.length === 0) {
+      // Leave unconfigured days omitted so they aren't falsely saved as Closed
+      return;
+    }
+
+    if (daySched.isClosed) {
       result.push({
         day: daySched.day,
         open: '06:00 AM',
@@ -302,11 +306,15 @@ export const OperatingScheduleManager: React.FC<OperatingScheduleManagerProps> =
     const updated = [...schedules];
     const currentSlots = updated[dayIndex].slots;
     const slotNumber = currentSlots.length + 1;
-    let defaultOpen = '04:00 PM';
+    let defaultOpen = '06:00 AM';
     let defaultClose = '10:00 PM';
-    let defaultName = `Slot ${slotNumber}`;
+    let defaultName = 'General';
 
-    if (slotNumber === 2) {
+    if (slotNumber === 1) {
+      defaultName = 'General';
+      defaultOpen = '06:00 AM';
+      defaultClose = '10:00 PM';
+    } else if (slotNumber === 2) {
       defaultName = 'Evening';
       defaultOpen = '04:00 PM';
       defaultClose = '10:00 PM';
@@ -314,6 +322,10 @@ export const OperatingScheduleManager: React.FC<OperatingScheduleManagerProps> =
       defaultName = 'Afternoon';
       defaultOpen = '12:00 PM';
       defaultClose = '04:00 PM';
+    } else {
+      defaultName = `Slot ${slotNumber}`;
+      defaultOpen = '04:00 PM';
+      defaultClose = '10:00 PM';
     }
 
     updated[dayIndex] = {
@@ -628,6 +640,22 @@ export const OperatingScheduleManager: React.FC<OperatingScheduleManagerProps> =
                     {isClosed ? (
                       <div className="py-3 px-4 text-center text-xs font-semibold text-slate-400 bg-slate-50 rounded-xl border border-dashed border-slate-200">
                         Closed for visitors / maintenance
+                      </div>
+                    ) : daySched.slots.length === 0 ? (
+                      <div className="flex items-center justify-between gap-3 py-1">
+                        <span className="text-xs text-slate-400 font-medium">
+                          No slots configured yet
+                        </span>
+                        {!readOnly && (
+                          <button
+                            type="button"
+                            onClick={() => handleAddSlot(dayIdx)}
+                            className="text-[#008C8E] hover:text-[#006B6D] text-xs font-bold inline-flex items-center space-x-1 cursor-pointer"
+                          >
+                            <Plus className="h-3.5 w-3.5" />
+                            <span>+ Add time slot</span>
+                          </button>
+                        )}
                       </div>
                     ) : (
                       <div className="space-y-3">

@@ -35,13 +35,13 @@ export interface NearbyPriceStats {
 
 /**
  * Calculates average prices for Day Pass, 1 Month, and 3 Months
- * based on gyms within 3 km (or closest available gyms).
+ * based on gyms within 10 km (or closest available gyms).
  */
 export function calculateNearbyAveragePrices(
   gyms: GymItem[],
   latitude: number | string | null | undefined,
   longitude: number | string | null | undefined,
-  targetRadiusKm: number = 3
+  targetRadiusKm: number = 10
 ): NearbyPriceStats | null {
   if (!Array.isArray(gyms) || gyms.length === 0) return null;
 
@@ -76,7 +76,7 @@ export function calculateNearbyAveragePrices(
     }
   }
 
-  // 1. Gyms within the specified radius (e.g. 3 km)
+  // 1. Gyms within the specified radius (e.g. 10 km)
   const withinRadius = hasValidTarget
     ? gymsWithDistance.filter((item) => item.distance <= targetRadiusKm)
     : [];
@@ -88,15 +88,15 @@ export function calculateNearbyAveragePrices(
   if (withinRadius.length > 0) {
     targetGyms = withinRadius.map((item) => item.gym);
     const count = withinRadius.length;
-    label = `Based on average of nearest ${count} gym${count > 1 ? 's' : ''} (within 3 km)`;
+    label = `Based on average of nearest ${count} gym${count > 1 ? 's' : ''} (within ${targetRadiusKm} km)`;
     isNearby = true;
   } else if (hasValidTarget && gymsWithDistance.length > 0) {
-    // If no gyms strictly within 3 km, pick closest gyms
+    // If no gyms strictly within target radius, pick closest gyms
     const sorted = [...gymsWithDistance].sort((a, b) => a.distance - b.distance);
     const closest = sorted.slice(0, 5);
     targetGyms = closest.map((item) => item.gym);
     const minDist = sorted[0].distance;
-    label = `Based on average of nearest gyms (${minDist < 10 ? minDist.toFixed(1) + ' km away' : 'nearby'})`;
+    label = `Based on average of nearest gyms (${minDist < 25 ? minDist.toFixed(1) + ' km away' : 'nearby'})`;
     isNearby = true;
   } else {
     // Fallback to all available gyms

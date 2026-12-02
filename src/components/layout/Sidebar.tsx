@@ -1,6 +1,7 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
+  BarChart3,
   Building2,
   Users,
   User,
@@ -36,6 +37,7 @@ export function Sidebar({
 
   const menuItems: { name: TabType; path: string; icon: React.ElementType }[] = [
     { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
+    { name: 'Analysis', path: '/analysis', icon: BarChart3 },
     { name: 'My Gyms', path: '/gyms', icon: Building2 },
     { name: 'Customer Leads', path: '/leads', icon: Users },
     { name: 'Profile', path: '/profile', icon: User },
@@ -46,6 +48,7 @@ export function Sidebar({
 
   const currentTab = (): string => {
     if (pathname === '/' || pathname === '/dashboard') return 'Dashboard';
+    if (pathname.startsWith('/analysis')) return 'Analysis';
     if (pathname.startsWith('/gyms')) return 'My Gyms';
     if (pathname.startsWith('/leads')) return 'Customer Leads';
     if (pathname.startsWith('/profile')) return 'Profile';

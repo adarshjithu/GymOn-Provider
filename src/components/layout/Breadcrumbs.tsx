@@ -8,6 +8,7 @@ export function Breadcrumbs() {
   const isTopLevel =
     p === '/' ||
     p === '/dashboard' ||
+    p === '/analysis' ||
     p === '/gyms' ||
     p === '/leads' ||
     p === '/profile' ||

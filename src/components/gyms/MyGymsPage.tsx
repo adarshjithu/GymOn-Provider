@@ -113,12 +113,12 @@ export function MyGymsPage({ onViewDetails, onAddNewGym, onEditGym, onViewGymLea
     return d.getMonth() === currentMonth && d.getFullYear() === currentYear;
   };
 
-  // Helper to compute nearby 3 km average price for a specific gym
+  // Helper to compute nearby 10 km average price for a specific gym
   const getGymNearbyAvgPrice = (gym: GymItem) => {
     const lat = gym.gpsLocation?.latitude;
     const lng = gym.gpsLocation?.longitude;
     const pool = platformGyms.length > 0 ? platformGyms : gyms;
-    const stats = calculateNearbyAveragePrices(pool, lat, lng, 3);
+    const stats = calculateNearbyAveragePrices(pool, lat, lng, 10);
     if (stats && stats.dayPass > 0) return stats.dayPass;
     return gym.dayPassPrice || 150;
   };
@@ -272,89 +272,89 @@ export function MyGymsPage({ onViewDetails, onAddNewGym, onEditGym, onViewGymLea
         </div>
       </div>
 
-      {/* 2. CLICKABLE KPI METRIC CARDS (Admin 4-Column Row) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* 2. CLICKABLE KPI METRIC CARDS (Admin 4-Column Row, 2x2 on Mobile) */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {/* Card 1: Total Gyms */}
         <div
           onClick={() => setStatusFilter('All')}
-          className={`bg-white rounded-2xl p-5 border shadow-xs flex items-center space-x-4 cursor-pointer transition-all ${
+          className={`bg-white rounded-2xl p-3.5 sm:p-5 border shadow-xs flex items-center space-x-3 sm:space-x-4 cursor-pointer transition-all ${
             statusFilter === 'All'
               ? 'border-[#060E1E] ring-2 ring-[#060E1E]/10'
               : 'border-slate-200/80 hover:border-slate-300'
           }`}
         >
-          <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700 flex items-center justify-center shrink-0">
-            <Building2 className="w-5 h-5 stroke-[1.75]" />
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700 flex items-center justify-center shrink-0">
+            <Building2 className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.75]" />
           </div>
           <div className="min-w-0">
-            <div className="text-2xl font-black text-slate-900 leading-none">
+            <div className="text-xl sm:text-2xl font-black text-slate-900 leading-none">
               {isLoading ? '-' : totalGyms}
             </div>
-            <p className="text-xs font-bold text-slate-700 mt-1">Total Gyms</p>
-            <p className="text-[11px] text-slate-400">All registered facilities</p>
+            <p className="text-[11px] sm:text-xs font-bold text-slate-700 mt-1 truncate">Total Gyms</p>
+            <p className="text-[10px] sm:text-[11px] text-slate-400 truncate">All facilities</p>
           </div>
         </div>
 
         {/* Card 2: Live Facilities */}
         <div
           onClick={() => setStatusFilter('Live')}
-          className={`bg-white rounded-2xl p-5 border shadow-xs flex items-center space-x-4 cursor-pointer transition-all ${
+          className={`bg-white rounded-2xl p-3.5 sm:p-5 border shadow-xs flex items-center space-x-3 sm:space-x-4 cursor-pointer transition-all ${
             statusFilter === 'Live'
               ? 'border-[#008C8E] ring-2 ring-[#01E3E5]/30'
               : 'border-slate-200/80 hover:border-slate-300'
           }`}
         >
-          <div className="w-12 h-12 rounded-xl bg-[#01E3E5]/12 border border-[#01E3E5]/30 text-[#008C8E] flex items-center justify-center shrink-0">
-            <CheckCircle2 className="w-5 h-5 stroke-[1.75]" />
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#01E3E5]/12 border border-[#01E3E5]/30 text-[#008C8E] flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.75]" />
           </div>
           <div className="min-w-0">
-            <div className="text-2xl font-black text-slate-900 leading-none">
+            <div className="text-xl sm:text-2xl font-black text-slate-900 leading-none">
               {isLoading ? '-' : liveGyms}
             </div>
-            <p className="text-xs font-bold text-slate-700 mt-1">Live Gyms</p>
-            <p className="text-[11px] text-slate-400">Published on GymOn</p>
+            <p className="text-[11px] sm:text-xs font-bold text-slate-700 mt-1 truncate">Live Gyms</p>
+            <p className="text-[10px] sm:text-[11px] text-slate-400 truncate">Published</p>
           </div>
         </div>
 
         {/* Card 3: Pending Approval */}
         <div
           onClick={() => setStatusFilter('Pending')}
-          className={`bg-white rounded-2xl p-5 border shadow-xs flex items-center space-x-4 cursor-pointer transition-all ${
+          className={`bg-white rounded-2xl p-3.5 sm:p-5 border shadow-xs flex items-center space-x-3 sm:space-x-4 cursor-pointer transition-all ${
             statusFilter === 'Pending'
               ? 'border-amber-600 ring-2 ring-amber-500/20'
               : 'border-slate-200/80 hover:border-slate-300'
           }`}
         >
-          <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-100 text-amber-600 flex items-center justify-center shrink-0">
-            <Clock className="w-5 h-5 stroke-[1.75]" />
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-amber-50 border border-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+            <Clock className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.75]" />
           </div>
           <div className="min-w-0">
-            <div className="text-2xl font-black text-amber-700 leading-none">
+            <div className="text-xl sm:text-2xl font-black text-amber-700 leading-none">
               {isLoading ? '-' : pendingGyms}
             </div>
-            <p className="text-xs font-bold text-slate-700 mt-1">Pending Review</p>
-            <p className="text-[11px] text-amber-600 font-medium">Awaiting verification</p>
+            <p className="text-[11px] sm:text-xs font-bold text-slate-700 mt-1 truncate">Pending</p>
+            <p className="text-[10px] sm:text-[11px] text-amber-600 font-medium truncate">Under review</p>
           </div>
         </div>
 
         {/* Card 4: Draft & Offline */}
         <div
           onClick={() => setStatusFilter('Draft')}
-          className={`bg-white rounded-2xl p-5 border shadow-xs flex items-center space-x-4 cursor-pointer transition-all ${
+          className={`bg-white rounded-2xl p-3.5 sm:p-5 border shadow-xs flex items-center space-x-3 sm:space-x-4 cursor-pointer transition-all ${
             statusFilter === 'Draft' || statusFilter === 'Inactive'
               ? 'border-slate-800 ring-2 ring-slate-800/10'
               : 'border-slate-200/80 hover:border-slate-300'
           }`}
         >
-          <div className="w-12 h-12 rounded-xl bg-slate-100 border border-slate-200 text-slate-600 flex items-center justify-center shrink-0">
-            <PauseCircle className="w-5 h-5 stroke-[1.75]" />
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-slate-100 border border-slate-200 text-slate-600 flex items-center justify-center shrink-0">
+            <PauseCircle className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.75]" />
           </div>
           <div className="min-w-0">
-            <div className="text-2xl font-black text-slate-900 leading-none">
+            <div className="text-xl sm:text-2xl font-black text-slate-900 leading-none">
               {isLoading ? '-' : draftGyms + inactiveGyms}
             </div>
-            <p className="text-xs font-bold text-slate-700 mt-1">Draft / Offline</p>
-            <p className="text-[11px] text-slate-400">Saved or paused</p>
+            <p className="text-[11px] sm:text-xs font-bold text-slate-700 mt-1 truncate">Draft / Offline</p>
+            <p className="text-[10px] sm:text-[11px] text-slate-400 truncate">Saved or paused</p>
           </div>
         </div>
       </div>
@@ -586,9 +586,16 @@ export function MyGymsPage({ onViewDetails, onAddNewGym, onEditGym, onViewGymLea
                           >
                             {gym.gymName}
                           </button>
-                          <div className="flex items-center text-xs text-slate-500 font-medium mt-0.5 truncate">
-                            <MapPin className="h-3.5 w-3.5 text-slate-400 mr-1 shrink-0" />
-                            <span className="truncate">{gym.city || gym.address}</span>
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500 font-medium mt-0.5">
+                            <span className="flex items-center truncate max-w-[140px]">
+                              <MapPin className="h-3.5 w-3.5 text-slate-400 mr-1 shrink-0" />
+                              <span className="truncate">{gym.city || gym.address}</span>
+                            </span>
+                            {gym.gymId && (
+                              <span className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200/80 text-[10px] font-mono font-bold text-slate-600">
+                                {gym.gymId}
+                              </span>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -652,11 +659,11 @@ export function MyGymsPage({ onViewDetails, onAddNewGym, onEditGym, onViewGymLea
                           handleEditClick(gym, e);
                         }}
                         className="w-full flex items-center justify-between px-3.5 py-2 rounded-xl bg-[#01E3E5]/10 hover:bg-[#01E3E5]/20 text-slate-800 border border-[#01E3E5]/35 shadow-2xs transition-colors cursor-pointer"
-                        title="Suggested average price based on nearest 3 km gyms (Click to update pricing in Edit)"
+                        title="Suggested average price based on nearest 10 km gyms (Click to update pricing in Edit)"
                       >
                         <div className="flex items-center space-x-1.5 text-xs font-bold text-[#007678] whitespace-nowrap">
                           <Sparkles className="h-3.5 w-3.5 text-[#008C8E] shrink-0" />
-                          <span>Suggested price:</span>
+                          <span>10 km suggested:</span>
                         </div>
                         <span className="text-xs sm:text-sm font-black text-slate-900 ml-2 whitespace-nowrap">
                           ₹{suggestedPrice}
@@ -751,9 +758,14 @@ export function MyGymsPage({ onViewDetails, onAddNewGym, onEditGym, onViewGymLea
                             {initials}
                           </div>
                           <div>
-                            <span className="font-bold text-slate-900 group-hover:text-[#008C8E] transition-colors">
+                            <span className="font-bold text-slate-900 group-hover:text-[#008C8E] transition-colors block">
                               {gym.gymName}
                             </span>
+                            {gym.gymId && (
+                              <span className="inline-block mt-0.5 px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200/80 text-[10px] font-mono font-bold text-slate-600">
+                                {gym.gymId}
+                              </span>
+                            )}
                           </div>
                         </div>
                       </td>
